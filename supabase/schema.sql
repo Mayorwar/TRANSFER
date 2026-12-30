@@ -41,7 +41,13 @@ create index if not exists idx_transfer_sessions_user_id
   on public.transfer_sessions (user_id);
 
 -- Lock down tables with RLS so anon/browser clients cannot read other users' data.
--- Only the Vercel Serverless API using SUPABASE_SERVICE_ROLE_KEY can access these tables.
+-- Only the Vercel Serverless API using SUPABASE_SERVICE_ROLE_KEY (service_role) can access these tables.
 alter table public.transfer_users enable row level security;
 alter table public.transfer_sessions enable row level security;
 alter table public.transfer_states enable row level security;
+
+-- Explicitly grant full table privileges to service_role (required on newer Supabase projects)
+grant usage on schema public to service_role;
+grant all on table public.transfer_users to service_role;
+grant all on table public.transfer_sessions to service_role;
+grant all on table public.transfer_states to service_role;

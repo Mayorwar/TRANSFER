@@ -18,12 +18,21 @@ function getSupabase() {
       'Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables.'
     );
   }
+  if (serviceKey.startsWith('sb_publishable_')) {
+    throw new Error(
+      'SUPABASE_SERVICE_ROLE_KEY is set to a Publishable key (sb_publishable_...). Replace it in Vercel with your Secret key (sb_secret_...) or legacy service_role JWT.'
+    );
+  }
   if (!cachedSupabase) {
+    // New Supabase sb_secret_ keys must ONLY be sent in the `apikey` header (not Authorization Bearer).
+    // Legacy service_role JWTs (eyJ...) use both `apikey` and `Authorization: Bearer`.
+    const isSecretApiKey = serviceKey.startsWith('sb_secret_');
+    const headers = isSecretApiKey
+      ? { apikey: serviceKey }
+      : { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` };
+
     cachedSupabase = new PostgrestClient(`${url}/rest/v1`, {
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-      },
+      headers,
       schema: 'public',
     });
   }
