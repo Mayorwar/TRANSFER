@@ -4,9 +4,14 @@ import { createClient } from '@supabase/supabase-js';
 let cachedSupabase = null;
 
 function getSupabase() {
-  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey =
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+  const url = String(
+    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || ''
+  )
+    .trim()
+    .replace(/\/+$/, '');
+  const serviceKey = String(
+    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || ''
+  ).trim();
 
   if (!url || !serviceKey) {
     throw new Error(
@@ -97,6 +102,13 @@ function createCleanAccountState(user) {
 }
 
 async function readJsonBody(req) {
+  if (Buffer.isBuffer(req.body)) {
+    try {
+      return JSON.parse(req.body.toString('utf8'));
+    } catch {
+      return {};
+    }
+  }
   if (req.body && typeof req.body === 'object') return req.body;
   if (typeof req.body === 'string') {
     try {
@@ -132,6 +144,20 @@ function sendJson(res, status, payload) {
   res.status(status).end(JSON.stringify(payload));
 }
 
+function resolvePathname(req, urlObj) {
+  const fromSearch = urlObj.searchParams.get('__route');
+  const fromQuery = Array.isArray(req.query?.__route)
+    ? req.query.__route.join('/')
+    : req.query?.__route;
+  const rawRoute = fromSearch || fromQuery || '';
+
+  if (rawRoute) {
+    const cleaned = String(rawRoute).replace(/^\/+/, '').replace(/\/+$/, '');
+    return cleaned.startsWith('api/') ? `/${cleaned}` : `/api/${cleaned}`;
+  }
+  return urlObj.pathname.replace(/\/+$/, '') || '/';
+}
+
 async function getAuthSession(req, urlObj, supabase) {
   const header = req.headers.authorization || '';
   const bearer = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
@@ -160,7 +186,7 @@ async function getAuthSession(req, urlObj, supabase) {
 async function findUserByAccountOrPhone(supabase, rawDigits) {
   const last10 = rawDigits.slice(-10);
 
-  // First try exact 10-digit NUBAN match
+  // 1. Exact 10-digit NUBAN match
   const { data: byAcct } = await supabase
     .from('transfer_users')
     .select('*')
@@ -169,16 +195,25 @@ async function findUserByAccountOrPhone(supabase, rawDigits) {
 
   if (byAcct) return byAcct;
 
-  // Next try exact or suffix phone match (e.g. 080... or 23480...)
-  const { data: byPhone } = await supabase
+  // 2. Exact phone match
+  const { data: byExactPhone } = await supabase
     .from('transfer_users')
     .select('*')
-    .or(`phone.eq.${rawDigits},phone.like.%${last10}`)
+    .eq('phone', rawDigits)
+    .maybeSingle();
+
+  if (byExactPhone) return byExactPhone;
+
+  // 3. Suffix phone match (e.g. 080... or +23480...)
+  const { data: bySuffix } = await supabase
+    .from('transfer_users')
+    .select('*')
+    .ilike('phone', `%${last10}`)
     .limit(5);
 
-  if (!byPhone || byPhone.length === 0) return null;
+  if (!bySuffix || bySuffix.length === 0) return null;
   return (
-    byPhone.find((u) => String(u.phone || '').replace(/\D/g, '').endsWith(last10)) ||
+    bySuffix.find((u) => String(u.phone || '').replace(/\D/g, '').endsWith(last10)) ||
     null
   );
 }
@@ -192,13 +227,13 @@ export default async function handler(req, res) {
   }
 
   const urlObj = new URL(req.url || '/', `https://${req.headers.host || 'localhost'}`);
-  const pathname = urlObj.pathname.replace(/\/+$/, '') || '/';
+  const pathname = resolvePathname(req, urlObj);
 
   try {
     const supabase = getSupabase();
 
     // 1. HEALTH CHECK
-    if (req.method === 'GET' && pathname === '/api/health') {
+    if (req.method === 'GET' && (pathname === '/api/health' || pathname === '/api/index')) {
       const { count, error } = await supabase
         .from('transfer_users')
         .select('id', { count: 'exact', head: true });
@@ -222,19 +257,24 @@ export default async function handler(req, res) {
 
       if (!fullName || !email || !phone || password.length < 6) {
         return sendJson(res, 400, {
-          error: 'Please fill in full name, email, phone number, and a password (min 6 characters).',
+          error:
+            'Please fill in full name, email, phone number, and a password (min 6 characters).',
         });
       }
 
-      const { data: existing } = await supabase
-        .from('transfer_users')
-        .select('id')
-        .or(`email.eq.${email},phone.eq.${phone}`)
-        .limit(1);
+      // Safe parameterized duplicate checks (avoids PostgREST .or() parsing issues with + or dots)
+      const [emailCheck, phoneCheck] = await Promise.all([
+        supabase.from('transfer_users').select('id').eq('email', email).maybeSingle(),
+        supabase.from('transfer_users').select('id').eq('phone', phone).maybeSingle(),
+      ]);
 
-      if (existing && existing.length > 0) {
+      if (emailCheck.error) throw new Error(`Database error: ${emailCheck.error.message}`);
+      if (phoneCheck.error) throw new Error(`Database error: ${phoneCheck.error.message}`);
+
+      if (emailCheck.data || phoneCheck.data) {
         return sendJson(res, 409, {
-          error: 'An account with this email or phone number already exists. Please log in.',
+          error:
+            'An account with this email or phone number already exists. Please log in.',
         });
       }
 
@@ -257,21 +297,19 @@ export default async function handler(req, res) {
         .from('transfer_users')
         .insert(newUserRow);
       if (insertUserErr) {
-        throw new Error(insertUserErr.message);
+        throw new Error(`Could not create account: ${insertUserErr.message}`);
       }
 
       const mappedUser = mapUserRow(newUserRow);
       const cleanState = createCleanAccountState(mappedUser);
 
-      const { error: insertStateErr } = await supabase
-        .from('transfer_states')
-        .insert({
-          user_id: mappedUser.id,
-          state: cleanState,
-          updated_at: new Date().toISOString(),
-        });
+      const { error: insertStateErr } = await supabase.from('transfer_states').insert({
+        user_id: mappedUser.id,
+        state: cleanState,
+        updated_at: new Date().toISOString(),
+      });
       if (insertStateErr) {
-        throw new Error(insertStateErr.message);
+        throw new Error(`Could not initialize wallet: ${insertStateErr.message}`);
       }
 
       return sendJson(res, 201, {
@@ -292,13 +330,15 @@ export default async function handler(req, res) {
       }
 
       const cleanPhone = identifier.replace(/\s+/g, '');
-      const { data: users } = await supabase
-        .from('transfer_users')
-        .select('*')
-        .or(`email.eq.${identifier},phone.eq.${cleanPhone}`)
-        .limit(1);
+      const [byEmail, byPhone] = await Promise.all([
+        supabase.from('transfer_users').select('*').eq('email', identifier).maybeSingle(),
+        supabase.from('transfer_users').select('*').eq('phone', cleanPhone).maybeSingle(),
+      ]);
 
-      const userRow = users?.[0];
+      if (byEmail.error) throw new Error(`Database error: ${byEmail.error.message}`);
+      if (byPhone.error) throw new Error(`Database error: ${byPhone.error.message}`);
+
+      const userRow = byEmail.data || byPhone.data;
       if (!userRow || !verifyPassword(password, userRow.password_hash)) {
         return sendJson(res, 401, {
           error: 'Invalid credentials. Check your email/phone and password.',
@@ -657,20 +697,17 @@ export default async function handler(req, res) {
       }
       const nowIso = new Date().toISOString();
 
-      // Preserve any unread last_credit_alert while updating user state
-      const { error } = await supabase
-        .from('transfer_states')
-        .upsert({
-          user_id: auth.user.id,
-          state: body.state,
-          updated_at: nowIso,
-        });
+      const { error } = await supabase.from('transfer_states').upsert({
+        user_id: auth.user.id,
+        state: body.state,
+        updated_at: nowIso,
+      });
       if (error) throw new Error(error.message);
 
       return sendJson(res, 200, { ok: true, savedAt: nowIso });
     }
 
-    // 11. REALTIME TRANSPORT HANDSHAKE (Vercel Serverless uses live polling instead of long-lived SSE)
+    // 11. REALTIME TRANSPORT HANDSHAKE
     if (req.method === 'GET' && pathname === '/api/events') {
       return sendJson(res, 200, {
         ok: true,
@@ -679,7 +716,7 @@ export default async function handler(req, res) {
       });
     }
 
-    return sendJson(res, 404, { error: 'Route not found' });
+    return sendJson(res, 404, { error: `Route not found: ${pathname}` });
   } catch (err) {
     return sendJson(res, 500, {
       error: err?.message || 'Internal server error',
