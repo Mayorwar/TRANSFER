@@ -333,7 +333,7 @@ export const SendMoneyModal: React.FC<Props> = ({ open, onClose }) => {
             <button
               type="submit"
               disabled={!canSubmit}
-              className="w-full rounded-2xl bg-[#059669] py-3.5 text-[14px] font-bold text-white shadow-sm transition hover:bg-[#047857] active:scale-[0.99] disabled:opacity-45"
+              className="tf-btn-emerald w-full rounded-2xl py-3.5 text-[14px] font-bold text-white disabled:opacity-45"
             >
               {sending
                 ? 'Dispensing Instantly...'

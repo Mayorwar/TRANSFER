@@ -52,6 +52,7 @@ export const HomeTab: React.FC<Props> = ({
   const [showAllActivity, setShowAllActivity] = useState(false);
   const [selectedTx, setSelectedTx] = useState<ActivityItem | null>(null);
   const [historySheetOpen, setHistorySheetOpen] = useState(false);
+  const [copiedAcct, setCopiedAcct] = useState(false);
 
   const rawAcct = currentUser?.accountNumber || '8094412901';
   const formattedAcct = `${rawAcct.slice(0, 3)} ${rawAcct.slice(3, 6)} ${rawAcct.slice(6)}`;
@@ -89,6 +90,8 @@ export const HomeTab: React.FC<Props> = ({
 
   const copyAccountNumber = () => {
     navigator.clipboard?.writeText(rawAcct).catch(() => {});
+    setCopiedAcct(true);
+    window.setTimeout(() => setCopiedAcct(false), 1800);
     pushToast('Account Number Copied', `${formattedAcct} • ${state.brand} MFB`, 'info');
   };
 
@@ -102,31 +105,35 @@ export const HomeTab: React.FC<Props> = ({
 
   return (
     <div className="space-y-5 pb-4">
-      {/* 1. Primary Balance Hero */}
-      <section className="tf-metal-card relative overflow-hidden rounded-[26px] p-5.5 text-white">
-        <div className="flex items-center justify-between gap-2">
+      {/* 1. Signature Obsidian-Emerald Metal Balance Card */}
+      <section className="tf-metal-card relative overflow-hidden rounded-[28px] p-5.5 text-white">
+        {/* Subtle decorative metallic arcs */}
+        <div className="pointer-events-none absolute -top-16 -right-14 h-44 w-44 rounded-full border border-emerald-400/15" />
+        <div className="pointer-events-none absolute -top-8 -right-6 h-28 w-28 rounded-full border border-emerald-400/12" />
+
+        <div className="relative flex items-center justify-between gap-2">
           <button
             onClick={copyAccountNumber}
-            className="flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-mono-code text-[11px] font-medium text-white/85 transition hover:bg-white/15 active:scale-95"
+            className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 font-mono-code text-[11px] font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/16 active:scale-95"
           >
-            <CheckCircle2 className="h-3 w-3 text-[#34D399]" />
-            {formattedAcct}
-            <Copy className="h-3 w-3 text-[#34D399]" />
+            <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" />
+            <span>{copiedAcct ? 'Copied ✓' : formattedAcct}</span>
+            {!copiedAcct && <Copy className="h-3 w-3 text-[#34D399]" />}
           </button>
 
           <button
             onClick={() => setHistorySheetOpen(true)}
-            className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-white/18 active:scale-95"
+            className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/18 active:scale-95"
           >
             <History className="h-3 w-3 text-[#34D399]" />
-            Transactions
+            History
             <ChevronRight className="h-3 w-3 text-white/60" />
           </button>
         </div>
 
-        <div className="mt-5">
-          <div className="flex items-center gap-1.5 text-[12px] font-medium text-white/55">
-            <span>Main Balance</span>
+        <div className="relative mt-5">
+          <div className="flex items-center gap-1.5 text-[12px] font-medium text-white/60">
+            <span>Available Balance</span>
             <button
               onClick={toggleHideBalance}
               className="rounded-full p-1 text-white/60 transition hover:bg-white/10 hover:text-white"
@@ -135,22 +142,25 @@ export const HomeTab: React.FC<Props> = ({
               {state.hideBalance ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
             </button>
           </div>
-          <div className="tabular-nums font-display mt-1 text-[34px] font-extrabold leading-none tracking-tight text-white">
+          <div className="tabular-nums font-display mt-1 text-[36px] font-extrabold leading-none tracking-tight text-white">
             {state.hideBalance ? '₦ ••••••••' : formatNaira(state.balance, true)}
           </div>
+          <p className="mt-2 text-[10.5px] font-medium text-emerald-300/80">
+            Tier 3 Verified • Tap account number above to receive money
+          </p>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-2.5">
+        <div className="relative mt-5 grid grid-cols-2 gap-2.5">
           <button
             onClick={onOpenSend}
-            className="flex items-center justify-center gap-2 rounded-2xl bg-[#10B981] py-3 text-[13px] font-bold text-[#052E1F] transition hover:bg-[#34D399] active:scale-[0.98]"
+            className="tf-btn-emerald flex items-center justify-center gap-2 rounded-2xl py-3.5 text-[13.5px] font-bold text-white"
           >
             <Send className="h-4 w-4" />
             Send Money
           </button>
           <button
             onClick={() => onNavigate('pay')}
-            className="flex items-center justify-center gap-2 rounded-2xl bg-white/12 py-3 text-[13px] font-bold text-white transition hover:bg-white/18 active:scale-[0.98]"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-white/12 py-3.5 text-[13.5px] font-bold text-white ring-1 ring-white/12 transition hover:bg-white/18 active:scale-[0.98]"
           >
             <SmartphoneNfc className="h-4 w-4 text-[#34D399]" />
             SoftPOS Tap
@@ -158,25 +168,47 @@ export const HomeTab: React.FC<Props> = ({
         </div>
       </section>
 
-      {/* 2. Unified Quick Shortcuts Bar (One neat strip, zero fragmentation) */}
-      <section className="tf-card grid grid-cols-4 divide-x divide-zinc-100 py-3">
+      {/* 2. Fast-Scanning Color-Coded Quick Actions */}
+      <section className="tf-card grid grid-cols-4 gap-1 p-2.5">
         {[
-          { label: 'Vaults', icon: Users, onClick: () => onNavigate('vaults') },
-          { label: 'Shield', icon: ShieldCheck, onClick: () => onNavigate('shield') },
-          { label: '*955#', icon: Hash, onClick: onOpenUssd },
-          { label: 'Verify', icon: ShieldAlert, onClick: onOpenScamChecker },
+          {
+            label: 'Vaults',
+            icon: Users,
+            bg: 'bg-emerald-50 text-[#059669] ring-emerald-500/15',
+            onClick: () => onNavigate('vaults'),
+          },
+          {
+            label: 'Shield',
+            icon: ShieldCheck,
+            bg: 'bg-sky-50 text-sky-600 ring-sky-500/15',
+            onClick: () => onNavigate('shield'),
+          },
+          {
+            label: '*955#',
+            icon: Hash,
+            bg: 'bg-amber-50 text-amber-600 ring-amber-500/15',
+            onClick: onOpenUssd,
+          },
+          {
+            label: 'Verify',
+            icon: ShieldAlert,
+            bg: 'bg-violet-50 text-violet-600 ring-violet-500/15',
+            onClick: onOpenScamChecker,
+          },
         ].map((item) => {
           const Icon = item.icon;
           return (
             <button
               key={item.label}
               onClick={item.onClick}
-              className="flex flex-col items-center justify-center gap-1.5 transition hover:text-[#059669] active:scale-95"
+              className="group flex flex-col items-center justify-center gap-1.5 rounded-2xl py-2 transition hover:bg-[#F4F6F9] active:scale-95"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-[#059669]">
-                <Icon className="h-4.5 w-4.5" />
+              <div
+                className={`flex h-11 w-11 items-center justify-center rounded-2xl ring-1 transition-transform group-hover:scale-105 ${item.bg}`}
+              >
+                <Icon className="h-5 w-5" />
               </div>
-              <span className="text-[11px] font-semibold text-[#09090B]">{item.label}</span>
+              <span className="text-[11px] font-bold text-[#09090B]">{item.label}</span>
             </button>
           );
         })}

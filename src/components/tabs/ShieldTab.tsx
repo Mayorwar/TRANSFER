@@ -241,8 +241,24 @@ export const ShieldTab: React.FC = () => {
       {role === 'buyer' && (
         <div className="space-y-3.5">
           {displayedOrders.length === 0 ? (
-            <div className="tf-card p-8 text-center text-[13px] text-[#71717A]">
-              No deals in this section yet.
+            <div className="tf-card p-7 text-center">
+              <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl bg-sky-50 text-sky-600 ring-4 ring-sky-50/70">
+                <ShoppingBag className="h-6 w-6" />
+              </div>
+              <h3 className="font-display mt-3 text-[15px] font-extrabold text-[#09090B]">
+                No Buyer Shield Deals Yet
+              </h3>
+              <p className="mt-1 text-[12px] leading-relaxed text-[#71717A]">
+                Funds stay safely locked in TRANSFER Escrow until delivery is verified — backed by a 7-day inspection
+                window and 15-day dispute protection.
+              </p>
+              <button
+                onClick={() => setLookupOpen(true)}
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#09090B] px-4 py-2.5 text-[12px] font-bold text-white transition hover:bg-zinc-800 active:scale-95"
+              >
+                <Search className="h-3.5 w-3.5 text-[#34D399]" />
+                Verify a Vendor First
+              </button>
             </div>
           ) : (
             displayedOrders.map((order) => {
@@ -460,8 +476,24 @@ export const ShieldTab: React.FC = () => {
       {role === 'vendor' && (
         <div className="space-y-3.5">
           {displayedOrders.length === 0 ? (
-            <div className="tf-card p-8 text-center text-[13px] text-[#71717A]">
-              No vendor orders here. Tap &ldquo;+ Send Request&rdquo; to bill a buyer.
+            <div className="tf-card p-7 text-center">
+              <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl bg-emerald-50 text-[#059669] ring-4 ring-emerald-50/70">
+                <Store className="h-6 w-6" />
+              </div>
+              <h3 className="font-display mt-3 text-[15px] font-extrabold text-[#09090B]">
+                Start Getting Paid via Shield
+              </h3>
+              <p className="mt-1 text-[12px] leading-relaxed text-[#71717A]">
+                Send a Shield Pay request to your buyer. Once confirmed, funds release straight to your wallet with ₦0
+                release fee.
+              </p>
+              <button
+                onClick={() => setSendReqOpen(true)}
+                className="tf-btn-emerald mt-4 inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12px] font-bold text-white"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Send Shield Request
+              </button>
             </div>
           ) : (
             displayedOrders.map((order) => {

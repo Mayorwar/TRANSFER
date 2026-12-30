@@ -4,7 +4,7 @@
   :root {
     --tf-ink: #09090B;
     --tf-slate: #52525B;
-    --tf-bg: #F3F5F7;
+    --tf-bg: #F4F6F9;
     --tf-card: #FFFFFF;
     --tf-border: #E4E7EC;
     --tf-emerald: #059669;
@@ -20,10 +20,12 @@
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #E7ECF0;
+    background-color: #E8EEF3;
     color: #09090B;
     margin: 0;
     padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -40,21 +42,77 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Crisp elevated card with subtle hairline border (Wise / Stripe / Mercury craft) */
+/* Crisp elevated card with subtle hairline border & soft layered depth */
 .tf-card {
   background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  border-radius: 20px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 18px -6px rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.065);
+  border-radius: 22px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 8px 24px -8px rgba(15, 23, 42, 0.06);
 }
 
-/* Obsidian-Emerald Metal Balance Card */
+.tf-card-interactive {
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+.tf-card-interactive:hover {
+  border-color: rgba(5, 150, 105, 0.22);
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    0 12px 28px -10px rgba(5, 150, 105, 0.12);
+}
+
+/* Signature Obsidian-Emerald Brushed Metal Balance Card */
 .tf-metal-card {
   background:
-    radial-gradient(110% 100% at 96% 4%, rgba(52, 211, 153, 0.24) 0%, rgba(6, 78, 59, 0) 52%),
-    radial-gradient(85% 90% at 0% 100%, rgba(16, 185, 129, 0.16) 0%, rgba(9, 9, 11, 0) 58%),
-    linear-gradient(155deg, #0D1614 0%, #09090B 56%, #051B14 100%);
-  box-shadow: 0 20px 38px -16px rgba(6, 36, 26, 0.55);
+    radial-gradient(115% 95% at 96% 2%, rgba(52, 211, 153, 0.3) 0%, rgba(6, 78, 59, 0.06) 44%, rgba(9, 9, 11, 0) 70%),
+    radial-gradient(90% 90% at 2% 100%, rgba(16, 185, 129, 0.2) 0%, rgba(9, 9, 11, 0) 60%),
+    linear-gradient(150deg, #101A17 0%, #090A0D 52%, #041C14 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 22px 44px -18px rgba(4, 32, 23, 0.62);
+}
+
+/* Tactile Auth Hero Gradient Banner */
+.tf-auth-hero {
+  background:
+    radial-gradient(120% 100% at 92% 8%, rgba(52, 211, 153, 0.28) 0%, rgba(6, 78, 59, 0) 56%),
+    radial-gradient(90% 90% at 8% 100%, rgba(16, 185, 129, 0.18) 0%, rgba(9, 9, 11, 0) 58%),
+    linear-gradient(155deg, #111917 0%, #09090B 58%, #052017 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 18px 36px -16px rgba(6, 36, 26, 0.5);
+}
+
+/* Primary emerald button with crisp depth */
+.tf-btn-emerald {
+  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 8px 18px -6px rgba(5, 150, 105, 0.45);
+  transition: transform 0.14s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+.tf-btn-emerald:hover:not(:disabled) {
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 10px 22px -6px rgba(5, 150, 105, 0.55);
+}
+.tf-btn-emerald:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Consistent focus styling for inputs */
+.tf-input {
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.tf-input:focus {
+  border-color: #059669;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+  outline: none;
 }
 
 /* Hide scrollbars cleanly */
@@ -124,7 +182,7 @@
 }
 
 .animate-toast-in {
-  animation: toastIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: toastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Modal sheet rise */
@@ -154,5 +212,5 @@
 }
 
 .animate-tab-in {
-  animation: fadeSlide 0.16s ease-out;
+  animation: fadeSlide 0.18s ease-out;
 }
