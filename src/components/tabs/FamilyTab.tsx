@@ -52,6 +52,7 @@ export const FamilyTab: React.FC = () => {
     triggerFamilyDripNow,
     createFamilyWallet,
     lookupTransferAccount,
+    requestPinVerification,
   } = useApp();
 
   const [selectedId, setSelectedId] = useState<string>(state.familyWallets[0]?.id ?? 'fam-mom');
@@ -137,11 +138,17 @@ export const FamilyTab: React.FC = () => {
     setEditingRule(false);
   };
 
-  const handleTopUpSubmit = (e: React.FormEvent) => {
+  const handleTopUpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!wallet) return;
     const amt = Number(topUpAmountStr.replace(/[^\d]/g, '')) || 0;
     if (amt <= 0) return;
+    const pinOk = await requestPinVerification({
+      title: `Lock Funds in ${wallet.name}`,
+      subtitle: `Non-withdrawable Auto-Drip Vault`,
+      amount: amt,
+    });
+    if (!pinOk) return;
     const ok = topUpFamilyWallet(wallet.id, amt);
     if (ok) {
       setTopUpOpen(false);
@@ -149,9 +156,16 @@ export const FamilyTab: React.FC = () => {
     }
   };
 
-  const handleCreateSubmit = (e: React.FormEvent) => {
+  const handleCreateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newName.trim() || !resolvedBeneficiaryName || previewLockAmt <= 0 || previewDripAmt <= 0) return;
+
+    const pinOk = await requestPinVerification({
+      title: `Create Auto-Drip: ${newName.trim()}`,
+      subtitle: `${resolvedBeneficiaryName} • ${newBank}`,
+      amount: previewLockAmt,
+    });
+    if (!pinOk) return;
 
     const createdId = createFamilyWallet({
       name: newName,
@@ -193,7 +207,7 @@ export const FamilyTab: React.FC = () => {
               onClick={() => setHistorySheetOpen(true)}
               className="flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-2 text-[11.5px] font-bold text-[#09090B] shadow-2xs transition hover:border-[#B91C1C] active:scale-95"
             >
-              <History className="h-3.5 w-3.5 text-[#059669]" />
+              <History className="h-3.5 w-3.5 text-[#991B1B]" />
               Transactions
             </button>
           )}
@@ -201,7 +215,7 @@ export const FamilyTab: React.FC = () => {
             onClick={() => setCreateOpen(true)}
             className="flex items-center gap-1 rounded-full bg-[#09090B] px-3 py-2 text-[11.5px] font-bold text-white transition hover:bg-zinc-800 active:scale-95"
           >
-            <Plus className="h-3.5 w-3.5 text-[#34D399]" />
+            <Plus className="h-3.5 w-3.5 text-[#F87171]" />
             New
           </button>
         </div>
@@ -257,7 +271,7 @@ export const FamilyTab: React.FC = () => {
         {/* Top: Balance & Lock Status */}
         <div className="p-5">
           <div className="flex items-center justify-between text-[11px]">
-            <span className="inline-flex items-center gap-1 font-semibold text-[#059669]">
+            <span className="inline-flex items-center gap-1 font-semibold text-[#991B1B]">
               <Lock className="h-3 w-3" />
               Non-Withdrawable Back
             </span>
@@ -275,7 +289,7 @@ export const FamilyTab: React.FC = () => {
               aria-checked={wallet.autoDripEnabled}
               onClick={() => toggleFamilyAutoDrip(wallet.id)}
               className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-                wallet.autoDripEnabled ? 'bg-[#059669]' : 'bg-zinc-300'
+                wallet.autoDripEnabled ? 'bg-[#991B1B]' : 'bg-zinc-300'
               }`}
               aria-label={`Toggle Auto-Dispense for ${wallet.name}`}
             >
@@ -315,7 +329,7 @@ export const FamilyTab: React.FC = () => {
               <p className="text-[10.5px] font-semibold text-[#52525B]">Schedule</p>
               <button
                 onClick={() => (editingRule ? setEditingRule(false) : openRuleEditor())}
-                className="inline-flex items-center gap-0.5 text-[10.5px] font-bold text-[#059669]"
+                className="inline-flex items-center gap-0.5 text-[10.5px] font-bold text-[#991B1B]"
               >
                 <SlidersHorizontal className="h-2.5 w-2.5" />
                 {editingRule ? 'Close' : 'Edit'}
@@ -339,7 +353,7 @@ export const FamilyTab: React.FC = () => {
                   onClick={() => setRuleFreq(f.id)}
                   className={`rounded-lg py-1.5 text-[11px] font-bold transition ${
                     ruleFreq === f.id
-                      ? 'bg-[#09090B] text-[#34D399]'
+                      ? 'bg-[#09090B] text-[#F87171]'
                       : 'border border-slate-200 bg-white text-[#52525B]'
                   }`}
                 >
@@ -386,7 +400,7 @@ export const FamilyTab: React.FC = () => {
             </div>
             <button
               onClick={handleSaveRule}
-              className="w-full rounded-xl bg-[#059669] py-2 text-[12px] font-bold text-white"
+              className="w-full rounded-xl bg-[#991B1B] py-2 text-[12px] font-bold text-white"
             >
               Save {freqLabel(ruleFreq)} Schedule
             </button>
@@ -398,7 +412,7 @@ export const FamilyTab: React.FC = () => {
           <button
             onClick={() => triggerFamilyDripNow(wallet.id)}
             disabled={wallet.balance <= 0}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-[#059669] py-2.5 text-[12.5px] font-bold text-white transition hover:bg-[#047857] active:scale-[0.98] disabled:opacity-45"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-[#991B1B] py-2.5 text-[12.5px] font-bold text-white transition hover:bg-[#7F1D1D] active:scale-[0.98] disabled:opacity-45"
           >
             <Play className="h-3.5 w-3.5" />
             Dispense Now
@@ -410,7 +424,7 @@ export const FamilyTab: React.FC = () => {
             }}
             className="flex items-center justify-center gap-1 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-[12.5px] font-bold text-[#09090B] transition hover:bg-zinc-50 active:scale-[0.98]"
           >
-            <Plus className="h-3.5 w-3.5 text-[#059669]" />
+            <Plus className="h-3.5 w-3.5 text-[#991B1B]" />
             Lock Funds
           </button>
         </div>
@@ -467,15 +481,15 @@ export const FamilyTab: React.FC = () => {
                 <button
                   onClick={() => setHistoryFilter('lock')}
                   className={`px-3 py-2.5 text-left transition ${
-                    historyFilter === 'lock' ? 'bg-[#059669] text-white' : 'bg-white text-[#09090B] hover:bg-zinc-50'
+                    historyFilter === 'lock' ? 'bg-[#991B1B] text-white' : 'bg-white text-[#09090B] hover:bg-zinc-50'
                   }`}
                 >
-                  <p className={`text-[10px] font-semibold uppercase ${historyFilter === 'lock' ? 'text-emerald-100' : 'text-[#52525B]'}`}>
+                  <p className={`text-[10px] font-semibold uppercase ${historyFilter === 'lock' ? 'text-red-100' : 'text-[#52525B]'}`}>
                     In
                   </p>
                   <p
                     className={`tabular-nums mt-0.5 truncate text-[12.5px] font-extrabold ${
-                      historyFilter === 'lock' ? 'text-white' : 'text-[#059669]'
+                      historyFilter === 'lock' ? 'text-white' : 'text-[#991B1B]'
                     }`}
                   >
                     +{formatNaira(totalIn)}
@@ -516,7 +530,7 @@ export const FamilyTab: React.FC = () => {
                       <div className="flex min-w-0 items-center gap-3">
                         <div
                           className={`flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl ${
-                            isLock ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-[#059669]'
+                            isLock ? 'bg-amber-50 text-amber-700' : 'bg-red-50 text-[#991B1B]'
                           }`}
                         >
                           {isLock ? <Lock className="h-3.5 w-3.5" /> : <ArrowUpRight className="h-4 w-4" />}
@@ -533,7 +547,7 @@ export const FamilyTab: React.FC = () => {
                       <div className="shrink-0 text-right">
                         <p
                           className={`tabular-nums text-[13px] font-bold ${
-                            isLock ? 'text-amber-700' : 'text-[#059669]'
+                            isLock ? 'text-amber-700' : 'text-[#991B1B]'
                           }`}
                         >
                           {isLock ? '+' : '-'}
@@ -563,7 +577,7 @@ export const FamilyTab: React.FC = () => {
             return (
               <div key={cat.key} className="flex items-center justify-between px-4 py-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-[#059669]">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-red-50 text-[#991B1B]">
                     <Icon className="h-4 w-4" />
                   </div>
                   <p className="text-[13px] font-semibold text-[#09090B]">{cat.label}</p>
@@ -572,7 +586,7 @@ export const FamilyTab: React.FC = () => {
                   role="switch"
                   aria-checked={enabled}
                   onClick={() => toggleFamilyCategory(wallet.id, cat.key)}
-                  className={`relative h-6 w-11 rounded-full transition ${enabled ? 'bg-[#059669]' : 'bg-zinc-300'}`}
+                  className={`relative h-6 w-11 rounded-full transition ${enabled ? 'bg-[#991B1B]' : 'bg-zinc-300'}`}
                 >
                   <span
                     className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-xs transition-transform ${
@@ -637,7 +651,7 @@ export const FamilyTab: React.FC = () => {
             <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F6F5F6] shadow-2xl sm:rounded-3xl">
               <div className="flex items-center justify-between bg-[#09090B] px-5 py-4 text-white">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#059669]/20 text-[#34D399]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#991B1B]/20 text-[#F87171]">
                     <Lock className="h-4 w-4" />
                   </div>
                   <div>
@@ -694,8 +708,8 @@ export const FamilyTab: React.FC = () => {
                     />
                   </div>
                   {liveTransferBeneficiary && (
-                    <div className="flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-[11.5px] font-semibold text-emerald-800">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" />
+                    <div className="flex items-center gap-1.5 rounded-lg bg-red-50 px-2.5 py-1.5 text-[11.5px] font-semibold text-[#991B1B]">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#991B1B]" />
                       {liveTransferBeneficiary} • Verified TRANSFER Account
                     </div>
                   )}
@@ -726,7 +740,7 @@ export const FamilyTab: React.FC = () => {
                         onClick={() => setNewFreq(f.id)}
                         className={`rounded-xl py-2 text-[12px] font-bold transition ${
                           newFreq === f.id
-                            ? 'bg-[#09090B] text-[#34D399]'
+                            ? 'bg-[#09090B] text-[#F87171]'
                             : 'border border-slate-200 bg-white text-[#52525B]'
                         }`}
                       >
@@ -758,7 +772,7 @@ export const FamilyTab: React.FC = () => {
                       required
                       value={newDripStr}
                       onChange={(e) => setNewDripStr(e.target.value.replace(/[^\d]/g, ''))}
-                      className="tabular-nums mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[15px] font-extrabold text-[#059669]"
+                      className="tabular-nums mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[15px] font-extrabold text-[#991B1B]"
                     />
                   </div>
                 </div>
@@ -777,7 +791,7 @@ export const FamilyTab: React.FC = () => {
                 <button
                   type="submit"
                   disabled={!newName.trim() || !resolvedBeneficiaryName || previewLockAmt <= 0 || previewDripAmt <= 0}
-                  className="w-full rounded-2xl bg-[#059669] py-3.5 text-[14px] font-bold text-white shadow-sm transition hover:bg-[#047857] active:scale-[0.98] disabled:opacity-45"
+                  className="w-full rounded-2xl bg-[#991B1B] py-3.5 text-[14px] font-bold text-white shadow-sm transition hover:bg-[#7F1D1D] active:scale-[0.98] disabled:opacity-45"
                 >
                   Lock {formatNaira(previewLockAmt)} &amp; Start {freqLabel(newFreq)} Drip
                 </button>
@@ -838,7 +852,7 @@ export const FamilyTab: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full rounded-2xl bg-[#059669] py-3.5 text-[14px] font-bold text-white shadow-sm transition hover:bg-[#047857] active:scale-[0.98]"
+                  className="w-full rounded-2xl bg-[#991B1B] py-3.5 text-[14px] font-bold text-white shadow-sm transition hover:bg-[#7F1D1D] active:scale-[0.98]"
                 >
                   Lock {formatNaira(Number(topUpAmountStr) || 0)} Permanently
                 </button>

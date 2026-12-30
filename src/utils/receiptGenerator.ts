@@ -153,13 +153,13 @@ export function renderReceiptCanvas(receipt: PaymentReceiptData): HTMLCanvasElem
 
   // Verified Pill on Right of Header
   drawRoundedRect(ctx, cardX + cardW - 238, cardY + 70, 186, 44, 22);
-  ctx.fillStyle = 'rgba(16, 185, 129, 0.18)';
+  ctx.fillStyle = 'rgba(220, 38, 38, 0.2)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+  ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.fillStyle = '#34D399';
+  ctx.fillStyle = '#FCA5A5';
   ctx.font = '700 20px "Inter", system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('✓ VERIFIED', cardX + cardW - 145, cardY + 99);
@@ -168,16 +168,16 @@ export function renderReceiptCanvas(receipt: PaymentReceiptData): HTMLCanvasElem
   const centerX = W / 2;
   const badgeY = cardY + headerH + 86;
 
-  // Soft outer emerald halo
+  // Soft outer crimson halo
   ctx.beginPath();
   ctx.arc(centerX, badgeY, 54, 0, Math.PI * 2);
-  ctx.fillStyle = '#ECFDF5';
+  ctx.fillStyle = '#FEF2F2';
   ctx.fill();
 
-  // Solid emerald inner circle
+  // Solid crimson inner circle
   ctx.beginPath();
   ctx.arc(centerX, badgeY, 38, 0, Math.PI * 2);
-  ctx.fillStyle = '#059669';
+  ctx.fillStyle = '#991B1B';
   ctx.fill();
 
   // Crisp White Checkmark
@@ -193,7 +193,7 @@ export function renderReceiptCanvas(receipt: PaymentReceiptData): HTMLCanvasElem
 
   // Status Title
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#059669';
+  ctx.fillStyle = '#991B1B';
   ctx.font = '700 26px "Inter", system-ui, sans-serif';
   ctx.fillText(receipt.status.toUpperCase(), centerX, badgeY + 96);
 
@@ -280,7 +280,7 @@ export function renderReceiptCanvas(receipt: PaymentReceiptData): HTMLCanvasElem
 
     // Value
     ctx.textAlign = 'right';
-    ctx.fillStyle = row.highlight && idx === rows.length - 1 ? '#059669' : '#09090B';
+    ctx.fillStyle = row.highlight && idx === rows.length - 1 ? '#991B1B' : '#09090B';
     ctx.font = row.mono
       ? '700 23px "JetBrains Mono", "Consolas", monospace'
       : row.highlight

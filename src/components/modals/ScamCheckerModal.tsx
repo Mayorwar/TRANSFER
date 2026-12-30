@@ -51,7 +51,7 @@ export const ScamCheckerModal: React.FC<Props> = ({ open, onClose }) => {
       <div className="animate-sheet-up flex max-h-[88vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-3xl bg-[#F6F5F6] shadow-2xl sm:rounded-3xl">
         <div className="flex items-center justify-between bg-[#09090B] px-5 py-4 text-white">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#059669]/20 text-[#34D399]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#991B1B]/20 text-[#F87171]">
               <ShieldAlert className="h-5 w-5" />
             </div>
             <div>
@@ -91,7 +91,7 @@ export const ScamCheckerModal: React.FC<Props> = ({ open, onClose }) => {
                     setInput(sample.value);
                     runCheck(sample.value);
                   }}
-                  className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#09090B] transition hover:border-[#B91C1C] hover:text-[#047857]"
+                  className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#09090B] transition hover:border-[#B91C1C] hover:text-[#7F1D1D]"
                 >
                   {sample.label}
                 </button>
@@ -124,14 +124,14 @@ export const ScamCheckerModal: React.FC<Props> = ({ open, onClose }) => {
                 result.verdict === 'FAKE'
                   ? 'border-red-200 bg-red-50'
                   : result.verdict === 'REAL'
-                  ? 'border-emerald-200 bg-emerald-50'
+                  ? 'border-red-200 bg-red-50'
                   : 'border-amber-200 bg-amber-50'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
                   {result.verdict === 'FAKE' && <ShieldAlert className="h-5 w-5 text-red-600" />}
-                  {result.verdict === 'REAL' && <ShieldCheck className="h-5 w-5 text-emerald-600" />}
+                  {result.verdict === 'REAL' && <ShieldCheck className="h-5 w-5 text-[#B91C1C]" />}
                   {result.verdict === 'CAUTION' && <AlertTriangle className="h-5 w-5 text-amber-600" />}
                   <div>
                     <span
@@ -139,7 +139,7 @@ export const ScamCheckerModal: React.FC<Props> = ({ open, onClose }) => {
                         result.verdict === 'FAKE'
                           ? 'bg-red-600 text-white'
                           : result.verdict === 'REAL'
-                          ? 'bg-emerald-600 text-white'
+                          ? 'bg-[#B91C1C] text-white'
                           : 'bg-amber-500 text-white'
                       }`}
                     >
@@ -168,7 +168,7 @@ export const ScamCheckerModal: React.FC<Props> = ({ open, onClose }) => {
                         result.verdict === 'FAKE'
                           ? 'text-red-600'
                           : result.verdict === 'REAL'
-                          ? 'text-emerald-600'
+                          ? 'text-[#B91C1C]'
                           : 'text-amber-600'
                       }`}
                     />
@@ -178,7 +178,7 @@ export const ScamCheckerModal: React.FC<Props> = ({ open, onClose }) => {
               </div>
 
               <div className="mt-3 rounded-xl bg-[#09090B] px-3 py-2.5 text-[11.5px] text-white/90">
-                <span className="font-semibold text-[#34D399]">Safety Tip: </span>
+                <span className="font-semibold text-[#F87171]">Safety Tip: </span>
                 {result.actionTip}
               </div>
             </div>

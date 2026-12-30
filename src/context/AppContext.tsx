@@ -17,6 +17,7 @@ import {
 import { INITIAL_STATE, createCleanUserState } from '../data/initialState';
 import { formatNaira, generateJoinCode, generateReceiptCode, getSoundboxPhrase } from '../utils/format';
 import { formatReceiptTimestamp, PaymentReceiptData } from '../utils/receiptGenerator';
+import { hashTransactionPin, verifyTransactionPin } from '../utils/pinSecurity';
 import {
   apiDispenseTransfer,
   apiGetHealth,
@@ -34,6 +35,12 @@ import {
 const STORAGE_KEY = 'transfer_realtime_cache_v1';
 const TOKEN_KEY = 'transfer_auth_token_v1';
 
+export interface PinPromptSummary {
+  title: string;
+  subtitle: string;
+  amount?: number;
+}
+
 interface AppContextValue {
   state: AppState;
   toasts: ToastMessage[];
@@ -42,6 +49,12 @@ interface AppContextValue {
   lastSignedUpIdentifier: string;
   isRealtimeConnected: boolean;
   lastSyncedAt: string | null;
+  hasTransactionPin: boolean;
+  pinPrompt: PinPromptSummary | null;
+  setupTransactionPin: (pin: string) => Promise<boolean>;
+  requestPinVerification: (summary: PinPromptSummary) => Promise<boolean>;
+  submitPinVerification: (pin: string) => Promise<boolean>;
+  cancelPinVerification: () => void;
   activeReceipt: PaymentReceiptData | null;
   openPaymentReceipt: (receipt: PaymentReceiptData) => void;
   clearPaymentReceipt: () => void;
@@ -187,6 +200,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isRealtimeConnected, setIsRealtimeConnected] = useState(false);
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
   const [activeReceipt, setActiveReceipt] = useState<PaymentReceiptData | null>(null);
+  const [pinPrompt, setPinPrompt] = useState<PinPromptSummary | null>(null);
+  const pinResolverRef = useRef<((ok: boolean) => void) | null>(null);
+
+  const hasTransactionPin = Boolean(state.transactionPinHash);
 
   const openPaymentReceipt = useCallback((receipt: PaymentReceiptData) => {
     setActiveReceipt(receipt);
@@ -194,6 +211,68 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const clearPaymentReceipt = useCallback(() => {
     setActiveReceipt(null);
+  }, []);
+
+  const setupTransactionPin = useCallback(
+    async (pin: string) => {
+      const clean = pin.replace(/\D/g, '').slice(0, 4);
+      if (clean.length !== 4 || !currentUser) return false;
+      const hash = await hashTransactionPin(clean, currentUser.id);
+      const nextState: AppState = { ...state, transactionPinHash: hash };
+      skipNextRemoteSaveRef.current = true;
+      setState(nextState);
+      if (authToken) {
+        try {
+          const saved = await apiSaveState(authToken, nextState, clientIdRef.current);
+          lastRemoteUpdatedAtRef.current = saved.savedAt;
+          setLastSyncedAt(saved.savedAt);
+        } catch {
+          // local state already updated; next sync will persist
+        }
+      }
+      pushToast('4-Digit Transaction PIN Active', 'Your PIN will authorize all future transactions', 'success');
+      return true;
+    },
+    [currentUser, state, authToken, pushToast]
+  );
+
+  const requestPinVerification = useCallback(
+    (summary: PinPromptSummary): Promise<boolean> => {
+      if (!state.transactionPinHash) {
+        return Promise.resolve(true);
+      }
+      return new Promise<boolean>((resolve) => {
+        if (pinResolverRef.current) {
+          pinResolverRef.current(false);
+        }
+        pinResolverRef.current = resolve;
+        setPinPrompt(summary);
+      });
+    },
+    [state.transactionPinHash]
+  );
+
+  const submitPinVerification = useCallback(
+    async (pin: string) => {
+      if (!currentUser || !state.transactionPinHash) return false;
+      const valid = await verifyTransactionPin(pin, currentUser.id, state.transactionPinHash);
+      if (valid) {
+        setPinPrompt(null);
+        const resolve = pinResolverRef.current;
+        pinResolverRef.current = null;
+        resolve?.(true);
+        return true;
+      }
+      return false;
+    },
+    [currentUser, state.transactionPinHash]
+  );
+
+  const cancelPinVerification = useCallback(() => {
+    setPinPrompt(null);
+    const resolve = pinResolverRef.current;
+    pinResolverRef.current = null;
+    resolve?.(false);
   }, []);
 
   const clientIdRef = useRef(`cli-${Math.random().toString(36).slice(2, 10)}`);
@@ -622,6 +701,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         pushToast('Transfer Declined', 'Amount exceeds your available balance', 'danger');
         return false;
       }
+      const pinOk = await requestPinVerification({
+        title: `Send to ${payload.recipientName}`,
+        subtitle: `${payload.bank} • ${payload.accountNumber}`,
+        amount: payload.amount,
+      });
+      if (!pinOk) return false;
       try {
         const res = await apiDispenseTransfer(authToken, {
           source: 'main_wallet',
@@ -671,7 +756,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return false;
       }
     },
-    [authToken, state.balance, state.brand, currentUser, pushToast]
+    [authToken, state.balance, state.brand, currentUser, requestPinVerification, pushToast]
   );
 
   const setActiveVaultId = useCallback((id: string) => {
@@ -1571,6 +1656,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       if (!authToken) return false;
 
+      const dispensePreview = Math.min(wallet.dripAmount, wallet.balance);
+      const pinOk = await requestPinVerification({
+        title: `Auto-Drip: ${wallet.name}`,
+        subtitle: `${wallet.beneficiaryAccountName} • ${wallet.beneficiaryBank}`,
+        amount: dispensePreview,
+      });
+      if (!pinOk) return false;
+
       try {
         // Ensure latest vault state is saved before atomic dispense
         await apiSaveState(authToken, state, clientIdRef.current);
@@ -1613,7 +1706,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return false;
       }
     },
-    [authToken, state, currentUser, pushToast]
+    [authToken, state, currentUser, requestPinVerification, pushToast]
   );
 
   const createFamilyWallet = useCallback(
@@ -1830,6 +1923,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         lastSignedUpIdentifier,
         isRealtimeConnected,
         lastSyncedAt,
+        hasTransactionPin,
+        pinPrompt,
+        setupTransactionPin,
+        requestPinVerification,
+        submitPinVerification,
+        cancelPinVerification,
         activeReceipt,
         openPaymentReceipt,
         clearPaymentReceipt,

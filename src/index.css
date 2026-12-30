@@ -11,7 +11,7 @@
     --tf-bg: #F5F4F4;
     --tf-card: #FFFFFF;
     --tf-border: #E7E4E5;
-    --tf-emerald: #059669;
+    --tf-crimson-accent: #991B1B;
   }
 
   * {
@@ -105,7 +105,7 @@
 
 /* Refined Deep Crimson Metallic Primary Button (Executive, Not Neon) */
 .tf-btn-primary,
-.tf-btn-emerald,
+.tf-btn-crimson,
 .tf-btn-crimson {
   background: linear-gradient(180deg, #B91C1C 0%, #881313 100%);
   color: #ffffff;
@@ -116,7 +116,7 @@
   transition: transform 0.15s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
 .tf-btn-primary:hover:not(:disabled),
-.tf-btn-emerald:hover:not(:disabled),
+.tf-btn-crimson:hover:not(:disabled),
 .tf-btn-crimson:hover:not(:disabled) {
   filter: brightness(1.07);
   box-shadow:
@@ -124,7 +124,7 @@
     0 14px 26px -10px rgba(185, 28, 28, 0.72);
 }
 .tf-btn-primary:active:not(:disabled),
-.tf-btn-emerald:active:not(:disabled),
+.tf-btn-crimson:active:not(:disabled),
 .tf-btn-crimson:active:not(:disabled) {
   transform: scale(0.985);
 }

@@ -6,6 +6,7 @@ import {
   CalendarClock,
   SmartphoneNfc,
   Radar,
+  Headset,
   LogOut,
   Loader2,
 } from 'lucide-react';
@@ -21,8 +22,11 @@ import { ScamCheckerModal } from './components/modals/ScamCheckerModal';
 import { UssdModal } from './components/modals/UssdModal';
 import { SendMoneyModal } from './components/modals/SendMoneyModal';
 import { PaymentReceiptModal } from './components/modals/PaymentReceiptModal';
+import { PinConfirmModal } from './components/modals/PinConfirmModal';
+import { CustomerServiceModal } from './components/modals/CustomerServiceModal';
 import { AuthFlow } from './components/auth/AuthFlow';
 import { FaceVerificationScreen } from './components/auth/FaceVerificationScreen';
+import { PinSetupScreen } from './components/auth/PinSetupScreen';
 
 const NAV_TABS: { id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'home', label: 'Home', icon: Home },
@@ -47,9 +51,10 @@ function getInitials(fullName?: string): string {
 }
 
 export default function App() {
-  const { state, authStage, currentUser, isRealtimeConnected, logoutUser } = useApp();
+  const { state, authStage, currentUser, isRealtimeConnected, hasTransactionPin, logoutUser } = useApp();
   const [activeTab, setActiveTab] = useState<TabId>('home');
   const [scamOpen, setScamOpen] = useState(false);
+  const [supportOpen, setSupportOpen] = useState(false);
   const [ussdOpen, setUssdOpen] = useState(false);
   const [sendOpen, setSendOpen] = useState(false);
   const mainRef = useRef<HTMLDivElement>(null);
@@ -106,20 +111,27 @@ export default function App() {
           </main>
         )}
 
+        {/* Step 3 Gate: First-Time 4-Digit Transaction PIN Creation */}
+        {authStage === 'authenticated' && !hasTransactionPin && (
+          <main className="no-scrollbar flex flex-1 flex-col overflow-y-auto">
+            <PinSetupScreen />
+          </main>
+        )}
+
         {/* Authenticated Executive Banking App */}
-        {authStage === 'authenticated' && (
+        {authStage === 'authenticated' && hasTransactionPin && (
           <>
-            <header className="z-30 flex shrink-0 items-center justify-between border-b border-black/[0.06] bg-white/92 px-5 py-3.5 backdrop-blur-xl">
+            <header className="z-30 flex shrink-0 items-center justify-between border-b border-black/[0.06] bg-white/92 px-4.5 py-3.5 backdrop-blur-xl">
               <button
                 onClick={() => setActiveTab('home')}
-                className="flex items-center gap-3 text-left transition active:scale-[0.98]"
+                className="flex items-center gap-2.5 text-left transition active:scale-[0.98]"
               >
                 <div className="relative flex h-9.5 w-9.5 items-center justify-center rounded-xl bg-gradient-to-br from-[#0B0B0E] via-[#1B0B0D] to-[#7F1D1D] font-display text-[12px] font-extrabold tracking-wide text-white shadow-sm ring-1 ring-black/15">
                   {initials}
                   <span
                     title={isRealtimeConnected ? 'Realtime DB Sync Connected' : 'Syncing...'}
                     className={`absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-[1.5px] border-white ${
-                      isRealtimeConnected ? 'bg-emerald-500' : 'bg-zinc-400'
+                      isRealtimeConnected ? 'bg-[#B91C1C]' : 'bg-zinc-400'
                     }`}
                   />
                 </div>
@@ -127,26 +139,34 @@ export default function App() {
                   <p className="text-[10.5px] font-medium tracking-wide text-[#5A5A66]">
                     {getGreeting()}
                   </p>
-                  <div className="flex items-center gap-2">
-                    <span className="font-display text-[15px] font-extrabold leading-tight text-[#0B0B0E]">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-display text-[14.5px] font-extrabold leading-tight text-[#0B0B0E]">
                       {firstName}
                     </span>
                     <span className="h-3 w-px bg-zinc-200" />
-                    <span className="font-display text-[9.5px] font-extrabold tracking-[0.14em] text-[#991B1B]">
+                    <span className="font-display text-[9px] font-extrabold tracking-[0.14em] text-[#991B1B]">
                       {state.brand}
                     </span>
                   </div>
                 </div>
               </button>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                <button
+                  onClick={() => setSupportOpen(true)}
+                  className="flex items-center gap-1 rounded-xl border border-black/[0.08] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#0B0B0E] shadow-2xs transition hover:border-[#991B1B]/40 hover:bg-red-50/40 active:scale-95"
+                  title="Customer Service (Automated AI)"
+                >
+                  <Headset className="h-3.5 w-3.5 text-[#991B1B]" />
+                  Support
+                </button>
                 <button
                   onClick={() => setScamOpen(true)}
-                  className="flex items-center gap-1.5 rounded-xl border border-black/[0.08] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-[#0B0B0E] shadow-2xs transition hover:border-[#991B1B]/40 hover:bg-red-50/40 active:scale-95"
+                  className="flex h-8.5 w-8.5 items-center justify-center rounded-xl border border-black/[0.08] bg-white text-[#991B1B] shadow-2xs transition hover:border-[#991B1B]/40 hover:bg-red-50/40 active:scale-95"
                   title="Real-Time Scam Radar"
+                  aria-label="Verify Scam"
                 >
-                  <Radar className="h-3.5 w-3.5 text-[#991B1B]" />
-                  Verify
+                  <Radar className="h-3.5 w-3.5" />
                 </button>
                 <button
                   onClick={() => logoutUser()}
@@ -231,9 +251,11 @@ export default function App() {
             </nav>
 
             <ScamCheckerModal open={scamOpen} onClose={() => setScamOpen(false)} />
+            <CustomerServiceModal open={supportOpen} onClose={() => setSupportOpen(false)} />
             <UssdModal open={ussdOpen} onClose={() => setUssdOpen(false)} />
             <SendMoneyModal open={sendOpen} onClose={() => setSendOpen(false)} />
             <PaymentReceiptModal />
+            <PinConfirmModal />
           </>
         )}
       </div>

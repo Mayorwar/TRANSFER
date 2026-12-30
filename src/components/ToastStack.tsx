@@ -11,13 +11,13 @@ export const ToastStack: React.FC = () => {
     <div className="pointer-events-none fixed bottom-[86px] left-1/2 z-50 flex w-full max-w-[396px] -translate-x-1/2 flex-col gap-2 px-4 sm:absolute sm:bottom-[84px]">
       {toasts.slice(0, 1).map((t) => {
         const accentBar = {
-          success: 'bg-emerald-500',
+          success: 'bg-[#B91C1C]',
           info: 'bg-[#B91C1C]',
           warning: 'bg-amber-500',
           danger: 'bg-red-500',
         };
         const iconMap = {
-          success: <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />,
+          success: <CheckCircle2 className="h-4 w-4 shrink-0 text-red-400" />,
           info: <Info className="h-4 w-4 shrink-0 text-red-400" />,
           warning: <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />,
           danger: <XCircle className="h-4 w-4 shrink-0 text-red-400" />,

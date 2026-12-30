@@ -92,7 +92,7 @@ export const VaultsTab: React.FC = () => {
             onClick={() => setCreateOpen(true)}
             className="flex items-center gap-1 rounded-full bg-[#09090B] px-3.5 py-2 text-[12px] font-bold text-white transition hover:bg-zinc-800 active:scale-95"
           >
-            <Plus className="h-3.5 w-3.5 text-[#34D399]" />
+            <Plus className="h-3.5 w-3.5 text-[#F87171]" />
             New
           </button>
         </div>
@@ -144,7 +144,7 @@ export const VaultsTab: React.FC = () => {
               Join
             </button>
           </div>
-          {emptyJoinMsg && <p className="mt-1.5 text-[11px] font-semibold text-[#059669]">{emptyJoinMsg}</p>}
+          {emptyJoinMsg && <p className="mt-1.5 text-[11px] font-semibold text-[#991B1B]">{emptyJoinMsg}</p>}
         </form>
 
         <CreateVaultModal open={createOpen} onClose={() => setCreateOpen(false)} />
@@ -171,7 +171,7 @@ export const VaultsTab: React.FC = () => {
           onClick={() => setCreateOpen(true)}
           className="flex items-center gap-1 rounded-full bg-[#09090B] px-3.5 py-2 text-[12px] font-bold text-white transition hover:bg-zinc-800 active:scale-95"
         >
-          <Plus className="h-3.5 w-3.5 text-[#34D399]" />
+          <Plus className="h-3.5 w-3.5 text-[#F87171]" />
           New
         </button>
       </div>
@@ -203,7 +203,7 @@ export const VaultsTab: React.FC = () => {
       {/* 3. Serene Glass Box Summary Card */}
       <section className="tf-card p-5">
         <div className="flex items-center justify-between gap-2 text-[11px]">
-          <span className="inline-flex items-center gap-1 font-semibold text-[#059669]">
+          <span className="inline-flex items-center gap-1 font-semibold text-[#991B1B]">
             <Lock className="h-3 w-3" />
             {activeVault.mode === 'ajo'
               ? `${ajoFreq === 'weekly' ? 'Weekly' : 'Monthly'} Ajo • Smart-Locked`
@@ -225,7 +225,7 @@ export const VaultsTab: React.FC = () => {
               / {formatNaira(activeVault.targetAmount)}
             </span>
           </div>
-          <span className="tabular-nums text-[13px] font-extrabold text-[#059669]">{pct}%</span>
+          <span className="tabular-nums text-[13px] font-extrabold text-[#991B1B]">{pct}%</span>
         </div>
 
         <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-zinc-100">
@@ -238,7 +238,7 @@ export const VaultsTab: React.FC = () => {
         {/* Clean Filter Stat Strip (Unified hairline row instead of 3 noisy boxes) */}
         <div className="mt-4 grid grid-cols-3 divide-x divide-slate-100 rounded-xl bg-[#F6F5F6] py-2">
           {[
-            { key: 'paid' as const, count: stats.paid, label: 'Paid', color: 'text-emerald-700' },
+            { key: 'paid' as const, count: stats.paid, label: 'Paid', color: 'text-[#991B1B]' },
             { key: 'due_today' as const, count: stats.due, label: 'Due Today', color: 'text-amber-700' },
             { key: 'overdue' as const, count: stats.overdue, label: 'Overdue', color: 'text-red-600' },
           ].map((item) => {
@@ -259,7 +259,7 @@ export const VaultsTab: React.FC = () => {
         <div className="mt-4 flex gap-2">
           <button
             onClick={() => setSimOpen(true)}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-[#059669] py-2.5 text-[12.5px] font-bold text-white transition hover:bg-[#047857] active:scale-[0.98]"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-[#991B1B] py-2.5 text-[12.5px] font-bold text-white transition hover:bg-[#7F1D1D] active:scale-[0.98]"
           >
             <Building2 className="h-3.5 w-3.5" />
             Simulate Bank Transfer
@@ -268,7 +268,7 @@ export const VaultsTab: React.FC = () => {
             onClick={() => setInviteOpen(true)}
             className="flex items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-[12.5px] font-bold text-[#09090B] transition hover:bg-zinc-50 active:scale-[0.98]"
           >
-            <UserPlus className="h-3.5 w-3.5 text-[#059669]" />
+            <UserPlus className="h-3.5 w-3.5 text-[#991B1B]" />
             Code / QR
           </button>
         </div>
@@ -347,7 +347,7 @@ export const VaultsTab: React.FC = () => {
               filteredMembers.map((member) => {
                 const statusStyle =
                   member.status === 'paid'
-                    ? { dot: 'bg-emerald-500', text: 'text-emerald-700', label: 'Paid' }
+                    ? { dot: 'bg-[#B91C1C]', text: 'text-[#991B1B]', label: 'Paid' }
                     : member.status === 'due_today'
                     ? { dot: 'bg-amber-500', text: 'text-amber-700', label: 'Due Today' }
                     : { dot: 'bg-red-500', text: 'text-red-600', label: 'Overdue' };
@@ -395,7 +395,7 @@ export const VaultsTab: React.FC = () => {
           <div className="tf-card space-y-3 p-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="flex h-8.5 w-8.5 items-center justify-center rounded-xl bg-emerald-50 text-[#059669]">
+                <div className="flex h-8.5 w-8.5 items-center justify-center rounded-xl bg-red-50 text-[#991B1B]">
                   <CalendarClock className="h-4 w-4" />
                 </div>
                 <div>
@@ -413,7 +413,7 @@ export const VaultsTab: React.FC = () => {
                 type="button"
                 onClick={() => updateVaultAjoPlan(activeVault.id, 'weekly', 'Every Friday')}
                 className={`rounded-lg py-1.5 text-[12px] font-bold transition ${
-                  ajoFreq === 'weekly' ? 'bg-[#09090B] text-[#34D399]' : 'text-[#52525B]'
+                  ajoFreq === 'weekly' ? 'bg-[#09090B] text-[#F87171]' : 'text-[#52525B]'
                 }`}
               >
                 Weekly Plan
@@ -422,7 +422,7 @@ export const VaultsTab: React.FC = () => {
                 type="button"
                 onClick={() => updateVaultAjoPlan(activeVault.id, 'monthly', '28th of every month')}
                 className={`rounded-lg py-1.5 text-[12px] font-bold transition ${
-                  ajoFreq === 'monthly' ? 'bg-[#09090B] text-[#34D399]' : 'text-[#52525B]'
+                  ajoFreq === 'monthly' ? 'bg-[#09090B] text-[#F87171]' : 'text-[#52525B]'
                 }`}
               >
                 Monthly Plan
@@ -439,7 +439,7 @@ export const VaultsTab: React.FC = () => {
                 </p>
               </div>
               <div>
-                <p className="tabular-nums text-[12px] font-extrabold text-[#059669]">
+                <p className="tabular-nums text-[12px] font-extrabold text-[#991B1B]">
                   {formatNaira(activeVault.targetAmount)}
                 </p>
                 <p className="text-[10px] text-[#52525B]">Payout / Turn</p>
@@ -455,7 +455,7 @@ export const VaultsTab: React.FC = () => {
 
           <div className="tf-card flex items-center justify-between gap-3 p-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#059669]">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#991B1B]">
                 <ShieldCheck className="h-4.5 w-4.5" />
               </div>
               <div>
@@ -468,7 +468,7 @@ export const VaultsTab: React.FC = () => {
               aria-checked={activeVault.defaultInsuranceEnabled}
               onClick={() => toggleDefaultInsurance(activeVault.id)}
               className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-                activeVault.defaultInsuranceEnabled ? 'bg-[#059669]' : 'bg-zinc-300'
+                activeVault.defaultInsuranceEnabled ? 'bg-[#991B1B]' : 'bg-zinc-300'
               }`}
               aria-label="Toggle default insurance"
             >
@@ -491,16 +491,16 @@ export const VaultsTab: React.FC = () => {
                 <div
                   key={m.id}
                   className={`flex items-center justify-between gap-3 px-4 py-3 ${
-                    isNext ? 'bg-emerald-50/60' : ''
+                    isNext ? 'bg-red-50/60' : ''
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
                       className={`tabular-nums flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[11.5px] font-extrabold ${
                         isNext
-                          ? 'bg-[#059669] text-white'
+                          ? 'bg-[#991B1B] text-white'
                           : isDone
-                          ? 'bg-emerald-50 text-emerald-700'
+                          ? 'bg-red-50 text-[#991B1B]'
                           : 'bg-zinc-100 text-[#09090B]'
                       }`}
                     >
@@ -519,9 +519,9 @@ export const VaultsTab: React.FC = () => {
                     <span
                       className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                         isDone
-                          ? 'bg-emerald-50 text-emerald-700'
+                          ? 'bg-red-50 text-[#991B1B]'
                           : isNext
-                          ? 'bg-[#09090B] text-[#34D399]'
+                          ? 'bg-[#09090B] text-[#F87171]'
                           : 'bg-zinc-100 text-[#52525B]'
                       }`}
                     >
@@ -546,7 +546,7 @@ export const VaultsTab: React.FC = () => {
               <div
                 className={`mt-0.5 flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-xl ${
                   entry.type === 'match'
-                    ? 'bg-emerald-50 text-[#059669]'
+                    ? 'bg-red-50 text-[#991B1B]'
                     : 'bg-zinc-100 text-[#09090B]'
                 }`}
               >

@@ -83,7 +83,7 @@ export const SendShieldRequestModal: React.FC<{
         <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F6F5F6] shadow-2xl sm:rounded-3xl">
           <div className="flex items-center justify-between bg-[#09090B] px-5 py-4 text-white">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#059669]/20 text-[#34D399]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#991B1B]/20 text-[#F87171]">
                 <Send className="h-4 w-4" />
               </div>
               <div>
@@ -119,7 +119,7 @@ export const SendShieldRequestModal: React.FC<{
                 className="font-mono-code mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] font-semibold text-[#09090B] focus:border-[#B91C1C] focus:outline-none"
               />
               {resolvedBuyer ? (
-                <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-[#059669]">
+                <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-[#991B1B]">
                   <CheckCircle2 className="h-3.5 w-3.5" /> {resolvedBuyer.fullName} ({resolvedBuyer.accountNumber})
                 </p>
               ) : buyerDigits.length >= 10 ? (
@@ -169,7 +169,7 @@ export const SendShieldRequestModal: React.FC<{
               </div>
             </div>
 
-            <div className="rounded-xl bg-emerald-50 px-3 py-2.5 text-[11px] leading-relaxed text-emerald-900">
+            <div className="rounded-xl bg-red-50 px-3 py-2.5 text-[11px] leading-relaxed text-[#7F1D1D]">
               Buyer gets <strong>24 hours</strong> to pay into escrow, then a <strong>7-day inspection window</strong>{' '}
               after you submit proof of delivery. <strong>₦0 release fee</strong> on confirmation.
             </div>
@@ -177,7 +177,7 @@ export const SendShieldRequestModal: React.FC<{
             <button
               type="submit"
               disabled={!itemName.trim() || !resolvedBuyer || (Number(amountStr) || 0) <= 0}
-              className="w-full rounded-2xl bg-[#059669] py-3.5 text-[14px] font-bold text-white shadow-sm transition hover:bg-[#047857] active:scale-[0.98] disabled:opacity-45"
+              className="w-full rounded-2xl bg-[#991B1B] py-3.5 text-[14px] font-bold text-white shadow-sm transition hover:bg-[#7F1D1D] active:scale-[0.98] disabled:opacity-45"
             >
               Send {formatNaira(Number(amountStr) || 0)} Shield Request
             </button>
@@ -212,7 +212,7 @@ export const SubmitProofModal: React.FC<{
         <div className="animate-sheet-up w-full max-w-[430px] overflow-hidden rounded-t-3xl bg-[#F6F5F6] shadow-2xl sm:rounded-3xl">
           <div className="flex items-center justify-between bg-[#09090B] px-5 py-4 text-white">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#059669]/20 text-[#34D399]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#991B1B]/20 text-[#F87171]">
                 <Upload className="h-4 w-4" />
               </div>
               <div>
@@ -232,7 +232,7 @@ export const SubmitProofModal: React.FC<{
             <div className="tf-card p-3.5">
               <p className="text-[11px] text-[#52525B]">Held Safely in TRANSFER Escrow</p>
               <p className="text-[13.5px] font-bold text-[#09090B]">{order.itemName}</p>
-              <p className="tabular-nums mt-0.5 text-[18px] font-extrabold text-[#059669]">
+              <p className="tabular-nums mt-0.5 text-[18px] font-extrabold text-[#991B1B]">
                 {formatNaira(order.amount)}
               </p>
             </div>
@@ -292,7 +292,7 @@ export const SubmitProofModal: React.FC<{
 
             <button
               type="submit"
-              className="w-full rounded-2xl bg-[#059669] py-3.5 text-[14px] font-bold text-white shadow-sm transition hover:bg-[#047857] active:scale-[0.98]"
+              className="w-full rounded-2xl bg-[#991B1B] py-3.5 text-[14px] font-bold text-white shadow-sm transition hover:bg-[#7F1D1D] active:scale-[0.98]"
             >
               Upload Proof &amp; Notify Buyer
             </button>
@@ -385,7 +385,7 @@ export const OpenDisputeModal: React.FC<{
             </div>
 
             <div className="rounded-xl bg-zinc-900 px-3.5 py-2.5 text-[11px] text-white/85">
-              Both you and the vendor will get <strong className="text-[#34D399]">48 hours</strong> to upload receipts,
+              Both you and the vendor will get <strong className="text-[#F87171]">48 hours</strong> to upload receipts,
               chat screenshots, photos, or delivery logs for TRANSFER review.
             </div>
 
@@ -495,7 +495,7 @@ export const EvidenceLockerModal: React.FC<{
               <button
                 type="submit"
                 disabled={!note.trim()}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#059669] py-2.5 text-[12.5px] font-bold text-white disabled:opacity-45"
+                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#991B1B] py-2.5 text-[12.5px] font-bold text-white disabled:opacity-45"
               >
                 <Upload className="h-3.5 w-3.5" />
                 Submit {evidenceType}
@@ -516,7 +516,7 @@ export const EvidenceLockerModal: React.FC<{
                   <div key={ev.id} className="tf-card flex items-start gap-2.5 p-3">
                     <FileCheck2
                       className={`mt-0.5 h-4 w-4 shrink-0 ${
-                        ev.party === 'buyer' ? 'text-[#059669]' : 'text-amber-600'
+                        ev.party === 'buyer' ? 'text-[#991B1B]' : 'text-amber-600'
                       }`}
                     />
                     <div className="min-w-0 flex-1">
@@ -524,7 +524,7 @@ export const EvidenceLockerModal: React.FC<{
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
                             ev.party === 'buyer'
-                              ? 'bg-emerald-50 text-emerald-700'
+                              ? 'bg-red-50 text-[#991B1B]'
                               : 'bg-amber-50 text-amber-800'
                           }`}
                         >
@@ -549,7 +549,7 @@ export const EvidenceLockerModal: React.FC<{
                     resolveShieldDispute(order.id, 'refund_buyer');
                     onClose();
                   }}
-                  className="rounded-xl bg-[#059669] py-2 text-[11.5px] font-bold text-white"
+                  className="rounded-xl bg-[#991B1B] py-2 text-[11.5px] font-bold text-white"
                 >
                   Refund Buyer
                 </button>

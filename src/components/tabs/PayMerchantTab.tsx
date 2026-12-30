@@ -39,6 +39,7 @@ export const PayMerchantTab: React.FC = () => {
     setSoundboxLang,
     speakSoundbox,
     completeSoftPosPayment,
+    requestPinVerification,
   } = useApp();
 
   const [section, setSection] = useState<'softpos' | 'receipts'>('softpos');
@@ -78,11 +79,17 @@ export const PayMerchantTab: React.FC = () => {
     setCustomerPin('');
   };
 
-  const handleSimulateNfcTap = () => {
+  const handleSimulateNfcTap = async () => {
     if (requiresPin) {
       setStage('pin_required');
       return;
     }
+    const pinOk = await requestPinVerification({
+      title: 'SoftPOS Contactless Tap',
+      subtitle: itemLabel.trim() || 'In-Store SoftPOS Sale',
+      amount,
+    });
+    if (!pinOk) return;
     const res = completeSoftPosPayment({ amount, itemLabel, pinUsed: false });
     setLastAnnouncement({ amount, receiptCode: res.receiptCode });
     setStage('approved');
@@ -112,7 +119,7 @@ export const PayMerchantTab: React.FC = () => {
           onClick={toggleSoundbox}
           className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-bold transition ${
             state.soundboxEnabled
-              ? 'bg-emerald-50 text-emerald-700'
+              ? 'bg-red-50 text-[#991B1B]'
               : 'bg-zinc-200/80 text-[#52525B]'
           }`}
         >
@@ -151,7 +158,7 @@ export const PayMerchantTab: React.FC = () => {
               <div className="space-y-4">
                 <div className="flex items-center justify-between text-[11.5px]">
                   <span className="font-medium text-[#52525B]">Charge Customer</span>
-                  <span className="tabular-nums font-bold text-[#059669]">
+                  <span className="tabular-nums font-bold text-[#991B1B]">
                     Today: {formatNaira(state.merchantDailyTotal)}
                   </span>
                 </div>
@@ -176,7 +183,7 @@ export const PayMerchantTab: React.FC = () => {
                         onClick={() => setAmountStr(String(v))}
                         className={`tabular-nums rounded-full px-3 py-1 text-[11.5px] font-bold transition ${
                           amount === v
-                            ? 'bg-[#09090B] text-[#34D399]'
+                            ? 'bg-[#09090B] text-[#F87171]'
                             : 'border border-slate-200 bg-white text-[#52525B]'
                         }`}
                       >
@@ -196,13 +203,13 @@ export const PayMerchantTab: React.FC = () => {
 
                 <div
                   className={`flex items-center gap-2 rounded-xl px-3 py-2 text-[11.5px] font-semibold ${
-                    requiresPin ? 'bg-amber-50 text-amber-800' : 'bg-emerald-50 text-emerald-800'
+                    requiresPin ? 'bg-amber-50 text-amber-800' : 'bg-red-50 text-[#991B1B]'
                   }`}
                 >
                   {requiresPin ? (
                     <AlertCircle className="h-4 w-4 shrink-0 text-amber-600" />
                   ) : (
-                    <ShieldCheck className="h-4 w-4 shrink-0 text-[#059669]" />
+                    <ShieldCheck className="h-4 w-4 shrink-0 text-[#991B1B]" />
                   )}
                   <span>
                     {requiresPin
@@ -214,7 +221,7 @@ export const PayMerchantTab: React.FC = () => {
                 <button
                   onClick={handleStartTap}
                   disabled={amount <= 0}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#059669] py-3.5 text-[14px] font-bold text-white transition hover:bg-[#047857] active:scale-[0.98] disabled:opacity-45"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#991B1B] py-3.5 text-[14px] font-bold text-white transition hover:bg-[#7F1D1D] active:scale-[0.98] disabled:opacity-45"
                 >
                   <SmartphoneNfc className="h-5 w-5" />
                   Tap to Accept {amount > 0 ? formatNaira(amount) : ''}
@@ -224,7 +231,7 @@ export const PayMerchantTab: React.FC = () => {
 
             {stage === 'listening' && (
               <div className="py-3 text-center">
-                <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-800">
+                <span className="inline-block rounded-full bg-red-50 px-3 py-1 text-[11px] font-bold text-[#991B1B]">
                   {requiresPin ? 'CBN Tap + PIN' : 'CBN Fast Tap • No PIN'}
                 </span>
                 <p className="tabular-nums font-display mt-2 text-[34px] font-extrabold text-[#09090B]">
@@ -233,14 +240,14 @@ export const PayMerchantTab: React.FC = () => {
                 <p className="text-[12px] text-[#52525B]">Hold card or phone near back of device</p>
 
                 <div className="relative mx-auto my-8 flex h-36 w-36 items-center justify-center">
-                  <span className="animate-nfc-1 absolute inset-0 rounded-full border-2 border-[#059669]/40" />
-                  <span className="animate-nfc-2 absolute inset-0 rounded-full border-2 border-[#34D399]/65" />
-                  <span className="animate-nfc-3 absolute inset-0 rounded-full border-2 border-[#059669]/25" />
+                  <span className="animate-nfc-1 absolute inset-0 rounded-full border-2 border-[#991B1B]/40" />
+                  <span className="animate-nfc-2 absolute inset-0 rounded-full border-2 border-[#F87171]/65" />
+                  <span className="animate-nfc-3 absolute inset-0 rounded-full border-2 border-[#991B1B]/25" />
                   <button
                     onClick={handleSimulateNfcTap}
                     className="relative z-10 flex h-24 w-24 flex-col items-center justify-center rounded-full bg-[#09090B] text-white shadow-xl transition hover:scale-105 active:scale-95"
                   >
-                    <Wifi className="h-7 w-7 rotate-90 text-[#34D399]" />
+                    <Wifi className="h-7 w-7 rotate-90 text-[#F87171]" />
                     <span className="mt-1 text-[10px] font-extrabold tracking-wider uppercase">Tap Card</span>
                   </button>
                 </div>
@@ -248,7 +255,7 @@ export const PayMerchantTab: React.FC = () => {
                 <div className="flex gap-2">
                   <button
                     onClick={handleSimulateNfcTap}
-                    className="flex-1 rounded-2xl bg-[#059669] py-3 text-[13px] font-bold text-white"
+                    className="flex-1 rounded-2xl bg-[#991B1B] py-3 text-[13px] font-bold text-white"
                   >
                     Simulate Customer Tap
                   </button>
@@ -296,7 +303,7 @@ export const PayMerchantTab: React.FC = () => {
                   <button
                     type="submit"
                     disabled={customerPin.length !== 4}
-                    className="flex-1 rounded-2xl bg-[#059669] py-3 text-[13.5px] font-bold text-white disabled:opacity-45"
+                    className="flex-1 rounded-2xl bg-[#991B1B] py-3 text-[13.5px] font-bold text-white disabled:opacity-45"
                   >
                     Authorize {formatNaira(amount)}
                   </button>
@@ -306,11 +313,11 @@ export const PayMerchantTab: React.FC = () => {
 
             {stage === 'approved' && lastAnnouncement && (
               <div className="space-y-3 py-3 text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-[#059669]">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-[#991B1B]">
                   <CheckCircle2 className="h-8 w-8" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold tracking-wider text-[#059669] uppercase">
+                  <p className="text-[11px] font-bold tracking-wider text-[#991B1B] uppercase">
                     Approved • Settled
                   </p>
                   <p className="tabular-nums font-display mt-1 text-[32px] font-extrabold text-[#09090B]">
@@ -347,12 +354,12 @@ export const PayMerchantTab: React.FC = () => {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="flex h-3.5 items-end gap-0.5">
-                  <span className={`w-1 rounded-full bg-[#34D399] ${state.soundboxEnabled ? 'h-3.5 animate-sound-1' : 'h-1.5 opacity-35'}`} />
-                  <span className={`w-1 rounded-full bg-[#10B981] ${state.soundboxEnabled ? 'h-3.5 animate-sound-2' : 'h-1.5 opacity-35'}`} />
-                  <span className={`w-1 rounded-full bg-[#34D399] ${state.soundboxEnabled ? 'h-3.5 animate-sound-3' : 'h-1.5 opacity-35'}`} />
-                  <span className={`w-1 rounded-full bg-[#10B981] ${state.soundboxEnabled ? 'h-3.5 animate-sound-4' : 'h-1.5 opacity-35'}`} />
+                  <span className={`w-1 rounded-full bg-[#F87171] ${state.soundboxEnabled ? 'h-3.5 animate-sound-1' : 'h-1.5 opacity-35'}`} />
+                  <span className={`w-1 rounded-full bg-[#B91C1C] ${state.soundboxEnabled ? 'h-3.5 animate-sound-2' : 'h-1.5 opacity-35'}`} />
+                  <span className={`w-1 rounded-full bg-[#F87171] ${state.soundboxEnabled ? 'h-3.5 animate-sound-3' : 'h-1.5 opacity-35'}`} />
+                  <span className={`w-1 rounded-full bg-[#B91C1C] ${state.soundboxEnabled ? 'h-3.5 animate-sound-4' : 'h-1.5 opacity-35'}`} />
                 </div>
-                <span className="text-[10.5px] font-bold tracking-wider text-[#34D399] uppercase">
+                <span className="text-[10.5px] font-bold tracking-wider text-[#F87171] uppercase">
                   Soundbox
                 </span>
               </div>
@@ -361,7 +368,7 @@ export const PayMerchantTab: React.FC = () => {
                 onClick={() => speakSoundbox(lastAnnouncement?.amount ?? (amount || 8500))}
                 className="flex items-center gap-1 rounded-full bg-white/12 px-2.5 py-1 text-[10.5px] font-bold text-white hover:bg-white/20"
               >
-                <Play className="h-2.5 w-2.5 text-[#34D399]" />
+                <Play className="h-2.5 w-2.5 text-[#F87171]" />
                 Replay
               </button>
             </div>
@@ -375,7 +382,7 @@ export const PayMerchantTab: React.FC = () => {
                   onClick={() => setSoundboxLang(lang.id)}
                   className={`shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-bold transition ${
                     state.soundboxLang === lang.id
-                      ? 'bg-[#10B981] text-[#052E1F]'
+                      ? 'bg-[#B91C1C] text-[#0B0B0E]'
                       : 'bg-white/10 text-white/70 hover:bg-white/18'
                   }`}
                 >
@@ -392,7 +399,7 @@ export const PayMerchantTab: React.FC = () => {
         <div className="space-y-3.5">
           <div className="tf-card flex items-center justify-between gap-3 px-4 py-3">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl bg-[#09090B] text-[#34D399]">
+              <div className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl bg-[#09090B] text-[#F87171]">
                 <Phone className="h-4 w-4" />
               </div>
               <div>
@@ -405,7 +412,7 @@ export const PayMerchantTab: React.FC = () => {
               aria-checked={ussdMode}
               onClick={() => setUssdMode((s) => !s)}
               className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-                ussdMode ? 'bg-[#059669]' : 'bg-zinc-300'
+                ussdMode ? 'bg-[#991B1B]' : 'bg-zinc-300'
               }`}
             >
               <span
@@ -422,14 +429,14 @@ export const PayMerchantTab: React.FC = () => {
                 <span className="flex items-center gap-1">
                   <Signal className="h-3 w-3" /> NOKIA 105
                 </span>
-                <span className="font-bold text-[#34D399]">
+                <span className="font-bold text-[#F87171]">
                   *955*{activeUssdReceipt.warrantyCode.replace('RCP-', '')}#
                 </span>
                 <BatteryFull className="h-3.5 w-3.5" />
               </div>
 
               <div className="font-mono-code space-y-1 text-[11.5px] leading-relaxed">
-                <p className="font-bold text-[#34D399]">{state.brand} WARRANTY PASS</p>
+                <p className="font-bold text-[#F87171]">{state.brand} WARRANTY PASS</p>
                 <p>CODE: {activeUssdReceipt.warrantyCode}</p>
                 <p>ITEM: {activeUssdReceipt.itemName}</p>
                 <p className="tabular-nums">PAID: {formatNaira(activeUssdReceipt.amount)}</p>
@@ -460,7 +467,7 @@ export const PayMerchantTab: React.FC = () => {
                 key={r.id}
                 onClick={() => setSelectedReceiptId(r.id)}
                 className={`cursor-pointer p-4 transition ${
-                  ussdMode && activeUssdReceipt?.id === r.id ? 'bg-emerald-50/50' : 'hover:bg-zinc-50/60'
+                  ussdMode && activeUssdReceipt?.id === r.id ? 'bg-red-50/50' : 'hover:bg-zinc-50/60'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -469,7 +476,7 @@ export const PayMerchantTab: React.FC = () => {
                       <span className="font-mono-code rounded-full bg-[#09090B] px-2 py-0.5 text-[10px] font-bold text-red-400">
                         {r.warrantyCode}
                       </span>
-                      <span className="inline-flex items-center gap-0.5 text-[10.5px] font-bold text-[#059669]">
+                      <span className="inline-flex items-center gap-0.5 text-[10.5px] font-bold text-[#991B1B]">
                         <TrendingUp className="h-3 w-3" />
                         {r.warrantyMonths}m Warranty
                       </span>
@@ -486,7 +493,7 @@ export const PayMerchantTab: React.FC = () => {
 
                 <div className="mt-2.5 flex items-center justify-between text-[11px]">
                   <span className="text-[#52525B]">Expires {r.warrantyExpires}</span>
-                  <span className="font-mono-code font-bold text-[#059669]">
+                  <span className="font-mono-code font-bold text-[#991B1B]">
                     *955*{r.warrantyCode.replace('RCP-', '')}#
                   </span>
                 </div>

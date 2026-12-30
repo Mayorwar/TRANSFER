@@ -88,7 +88,7 @@ export const TransactionHistoryModal: React.FC<Props> = ({
           {/* Header */}
           <div className="flex items-center justify-between bg-[#09090B] px-5 py-4 text-white">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#059669]/20 text-[#34D399]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#991B1B]/20 text-[#F87171]">
                 <ReceiptText className="h-4.5 w-4.5" />
               </div>
               <div>
@@ -112,7 +112,7 @@ export const TransactionHistoryModal: React.FC<Props> = ({
             /* Receipt Detail View */
             <div className="space-y-4 overflow-y-auto p-5">
               <div className="tf-card p-5 text-center">
-                <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-bold text-emerald-700 uppercase">
+                <span className="inline-block rounded-full bg-red-50 px-2.5 py-0.5 text-[10.5px] font-bold text-[#991B1B] uppercase">
                   {getFlow(activeRow) === 'in' ? inLabel : outLabel}
                 </span>
                 <p className="tabular-nums font-display mt-2 text-[30px] font-extrabold text-[#09090B]">
@@ -126,7 +126,7 @@ export const TransactionHistoryModal: React.FC<Props> = ({
               <div className="tf-card divide-y divide-slate-100 text-[12.5px]">
                 <div className="flex justify-between px-4 py-3">
                   <span className="text-[#52525B]">Status</span>
-                  <span className="font-bold text-[#059669]">Completed ✓</span>
+                  <span className="font-bold text-[#991B1B]">Completed ✓</span>
                 </div>
                 <div className="flex justify-between px-4 py-3">
                   <span className="text-[#52525B]">Timestamp</span>
@@ -166,15 +166,15 @@ export const TransactionHistoryModal: React.FC<Props> = ({
                 <button
                   onClick={() => setFilter('in')}
                   className={`px-2.5 py-3 text-left transition ${
-                    filter === 'in' ? 'bg-emerald-600 text-white' : 'bg-white text-[#09090B] hover:bg-zinc-50'
+                    filter === 'in' ? 'bg-[#B91C1C] text-white' : 'bg-white text-[#09090B] hover:bg-zinc-50'
                   }`}
                 >
-                  <p className={`text-[10px] font-semibold uppercase ${filter === 'in' ? 'text-emerald-100' : 'text-[#52525B]'}`}>
+                  <p className={`text-[10px] font-semibold uppercase ${filter === 'in' ? 'text-red-100' : 'text-[#52525B]'}`}>
                     {inLabel}
                   </p>
                   <p
                     className={`tabular-nums mt-0.5 truncate text-[13px] font-extrabold ${
-                      filter === 'in' ? 'text-white' : 'text-[#059669]'
+                      filter === 'in' ? 'text-white' : 'text-[#991B1B]'
                     }`}
                   >
                     +{formatNaira(totals.totalIn)}
@@ -221,7 +221,7 @@ export const TransactionHistoryModal: React.FC<Props> = ({
                   <button
                     onClick={() => setFilter('in')}
                     className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
-                      filter === 'in' ? 'bg-[#059669] text-white' : 'border border-slate-200 bg-white text-[#52525B]'
+                      filter === 'in' ? 'bg-[#991B1B] text-white' : 'border border-slate-200 bg-white text-[#52525B]'
                     }`}
                   >
                     {inLabel}
@@ -266,7 +266,7 @@ export const TransactionHistoryModal: React.FC<Props> = ({
                           <div
                             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                               flow === 'in' && !isLocked
-                                ? 'bg-emerald-50 text-[#059669]'
+                                ? 'bg-red-50 text-[#991B1B]'
                                 : isLocked
                                 ? 'bg-amber-50 text-amber-700'
                                 : 'bg-zinc-100 text-[#09090B]'
@@ -287,7 +287,7 @@ export const TransactionHistoryModal: React.FC<Props> = ({
                           <div className="shrink-0 text-right">
                             <p
                               className={`tabular-nums text-[13px] font-bold ${
-                                flow === 'in' ? 'text-[#059669]' : 'text-[#09090B]'
+                                flow === 'in' ? 'text-[#991B1B]' : 'text-[#09090B]'
                               }`}
                             >
                               {flow === 'in' ? '+' : '-'}

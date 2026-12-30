@@ -24,7 +24,7 @@ const MONTHLY_PAYOUT_DAYS = ['1st of every month', '15th of every month', '25th 
 
 /* ---------- 1. Create Vault Modal ---------- */
 export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => {
-  const { createVault } = useApp();
+  const { createVault, requestPinVerification } = useApp();
   const [mode, setMode] = useState<VaultMode>('ajo');
   const [ajoFrequency, setAjoFrequency] = useState<AjoFrequency>('monthly');
   const [ajoPayoutDay, setAjoPayoutDay] = useState<string>('28th of every month');
@@ -43,9 +43,15 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
     setAjoPayoutDay(next === 'weekly' ? 'Every Friday' : '28th of every month');
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || contribution <= 0) return;
+    const pinOk = await requestPinVerification({
+      title: `Create Vault: ${name.trim()}`,
+      subtitle: mode === 'ajo' ? `Rotational Ajo • ${ajoFrequency}` : 'Shared Target Pool',
+      amount: contribution,
+    });
+    if (!pinOk) return;
     createVault({
       name,
       mode,
@@ -90,7 +96,7 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
                     : 'border-slate-200 bg-white text-[#09090B]'
                 }`}
               >
-                <Users className={`h-4 w-4 ${mode === 'ajo' ? 'text-[#34D399]' : 'text-[#059669]'}`} />
+                <Users className={`h-4 w-4 ${mode === 'ajo' ? 'text-[#F87171]' : 'text-[#991B1B]'}`} />
                 <p className="mt-1.5 text-[12.5px] font-bold">Rotational Circle</p>
                 <p className={`text-[10.5px] ${mode === 'ajo' ? 'text-white/65' : 'text-[#52525B]'}`}>
                   Ajo / Esusu payout turns
@@ -106,7 +112,7 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
                     : 'border-slate-200 bg-white text-[#09090B]'
                 }`}
               >
-                <Target className={`h-4 w-4 ${mode === 'target' ? 'text-[#34D399]' : 'text-[#059669]'}`} />
+                <Target className={`h-4 w-4 ${mode === 'target' ? 'text-[#F87171]' : 'text-[#991B1B]'}`} />
                 <p className="mt-1.5 text-[12.5px] font-bold">Target Pool</p>
                 <p className={`text-[10.5px] ${mode === 'target' ? 'text-white/65' : 'text-[#52525B]'}`}>
                   Aso-ebi, Estate Bills, Trips
@@ -169,7 +175,7 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
                     onClick={() => handleFrequencyChange(opt.id)}
                     className={`rounded-xl border px-3 py-2 text-left transition ${
                       ajoFrequency === opt.id
-                        ? 'border-[#059669] bg-emerald-50 text-emerald-900'
+                        ? 'border-[#991B1B] bg-red-50 text-[#7F1D1D]'
                         : 'border-slate-200 bg-[#F6F5F6] text-[#52525B]'
                     }`}
                   >
@@ -196,9 +202,9 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
             </div>
           )}
 
-          <div className="flex items-center justify-between rounded-xl bg-emerald-50 px-3.5 py-2.5">
+          <div className="flex items-center justify-between rounded-xl bg-red-50 px-3.5 py-2.5">
             <div>
-              <span className="block text-[11.5px] font-semibold text-emerald-900">
+              <span className="block text-[11.5px] font-semibold text-[#7F1D1D]">
                 {mode === 'ajo'
                   ? `Pot per ${ajoFrequency === 'weekly' ? 'Week' : 'Month'} (${count} ${
                       ajoFrequency === 'weekly' ? 'weeks' : 'months'
@@ -206,10 +212,10 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
                   : 'Total Smart-Locked Pot'}
               </span>
               {mode === 'ajo' && (
-                <span className="text-[10.5px] text-emerald-800/80">Payouts: {ajoPayoutDay}</span>
+                <span className="text-[10.5px] text-[#991B1B]/80">Payouts: {ajoPayoutDay}</span>
               )}
             </div>
-            <span className="tabular-nums text-[15px] font-extrabold text-emerald-800">
+            <span className="tabular-nums text-[15px] font-extrabold text-[#991B1B]">
               {formatNaira(contribution * count)}
             </span>
           </div>
@@ -218,7 +224,7 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
             <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3">
               <div className="pr-3">
                 <p className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#09090B]">
-                  <ShieldCheck className="h-4 w-4 text-[#059669]" />
+                  <ShieldCheck className="h-4 w-4 text-[#991B1B]" />
                   Default Insurance (+1.5%)
                 </p>
                 <p className="text-[11px] text-[#52525B]">
@@ -231,7 +237,7 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
                 aria-checked={insurance}
                 onClick={() => setInsurance((s) => !s)}
                 className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-                  insurance ? 'bg-[#059669]' : 'bg-zinc-300'
+                  insurance ? 'bg-[#991B1B]' : 'bg-zinc-300'
                 }`}
               >
                 <span
@@ -246,7 +252,7 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
           <button
             type="submit"
             disabled={!name.trim() || contribution <= 0}
-            className="w-full rounded-2xl bg-[#059669] py-3.5 text-[14px] font-bold text-white shadow-sm transition hover:bg-[#047857] active:scale-[0.99] disabled:opacity-45"
+            className="w-full rounded-2xl bg-[#991B1B] py-3.5 text-[14px] font-bold text-white shadow-sm transition hover:bg-[#7F1D1D] active:scale-[0.99] disabled:opacity-45"
           >
             Launch Vault &amp; Generate 6-Digit Code
           </button>
@@ -316,7 +322,7 @@ export const InviteVaultModal: React.FC<{
         <div className="flex items-center justify-between bg-[#09090B] px-5 py-4 text-white">
           <div>
             <h3 className="text-[15px] font-bold">Add / Join Members</h3>
-            <p className="text-[11px] text-[#34D399]">Anti-Phishing Policy: Zero Invite Links</p>
+            <p className="text-[11px] text-[#F87171]">Anti-Phishing Policy: Zero Invite Links</p>
           </div>
           <button onClick={onClose} className="rounded-full bg-white/10 p-1.5 text-white/80 hover:bg-white/20">
             <X className="h-4 w-4" />
@@ -324,8 +330,8 @@ export const InviteVaultModal: React.FC<{
         </div>
 
         <div className="p-5">
-          <div className="mb-4 flex items-center gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-[11px] font-medium text-emerald-800">
-            <ShieldAlert className="h-4 w-4 shrink-0 text-[#059669]" />
+          <div className="mb-4 flex items-center gap-2 rounded-xl bg-red-50 px-3 py-2 text-[11px] font-medium text-[#991B1B]">
+            <ShieldAlert className="h-4 w-4 shrink-0 text-[#991B1B]" />
             No clickable URLs are ever generated. Scammers cannot clone your invite.
           </div>
 
@@ -368,7 +374,7 @@ export const InviteVaultModal: React.FC<{
                     onClick={handleCopyCode}
                     className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#09090B] py-2.5 text-[12.5px] font-bold text-white transition active:scale-95"
                   >
-                    <Copy className="h-3.5 w-3.5 text-[#34D399]" />
+                    <Copy className="h-3.5 w-3.5 text-[#F87171]" />
                     Copy Code
                   </button>
                   <button
@@ -395,12 +401,12 @@ export const InviteVaultModal: React.FC<{
                   />
                   <button
                     type="submit"
-                    className="rounded-xl bg-[#059669] px-4 py-2 text-[12.5px] font-bold text-white transition active:scale-95"
+                    className="rounded-xl bg-[#991B1B] px-4 py-2 text-[12.5px] font-bold text-white transition active:scale-95"
                   >
                     Join
                   </button>
                 </div>
-                {joinMsg && <p className="mt-1.5 text-[11px] font-semibold text-[#059669]">{joinMsg}</p>}
+                {joinMsg && <p className="mt-1.5 text-[11px] font-semibold text-[#991B1B]">{joinMsg}</p>}
               </form>
             </div>
           )}
@@ -434,7 +440,7 @@ export const InviteVaultModal: React.FC<{
               </p>
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#059669] py-3 text-[13px] font-bold text-white transition active:scale-[0.99]"
+                className="w-full rounded-xl bg-[#991B1B] py-3 text-[13px] font-bold text-white transition active:scale-[0.99]"
               >
                 Verify &amp; Add Contact
               </button>
@@ -463,7 +469,7 @@ export const InviteVaultModal: React.FC<{
                 <span className="font-mono-code rounded-full bg-zinc-100 px-3 py-1 text-[12px] font-bold text-[#09090B]">
                   PIN: {vault.joinCode}
                 </span>
-                <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+                <span className="rounded-full bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-[#991B1B]">
                   10m TTL
                 </span>
               </div>
@@ -517,7 +523,7 @@ export const ExternalTransferSimModal: React.FC<{
       <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F6F5F6] shadow-2xl sm:rounded-3xl">
         <div className="flex items-center justify-between bg-[#09090B] px-5 py-4 text-white">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#059669]/20 text-[#34D399]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#991B1B]/20 text-[#F87171]">
               <Building2 className="h-4 w-4" />
             </div>
             <div>
@@ -532,8 +538,8 @@ export const ExternalTransferSimModal: React.FC<{
 
         <div className="space-y-4 p-5">
           {pendingMembers.length === 0 ? (
-            <div className="rounded-2xl bg-emerald-50 p-5 text-center">
-              <CheckCircle2 className="mx-auto h-8 w-8 text-[#059669]" />
+            <div className="rounded-2xl bg-red-50 p-5 text-center">
+              <CheckCircle2 className="mx-auto h-8 w-8 text-[#991B1B]" />
               <p className="mt-2 text-[14px] font-bold text-[#09090B]">Every member has paid!</p>
               <p className="mt-1 text-[12px] text-[#52525B]">
                 All {vault.members.length} contributions in this vault have been received.
@@ -543,7 +549,7 @@ export const ExternalTransferSimModal: React.FC<{
             <>
               <div className="tf-metal-card rounded-2xl p-4 text-white">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10.5px] font-semibold tracking-wider text-[#34D399] uppercase">
+                  <span className="text-[10.5px] font-semibold tracking-wider text-[#F87171] uppercase">
                     Temporary Virtual Account
                   </span>
                   <button
@@ -568,7 +574,7 @@ export const ExternalTransferSimModal: React.FC<{
                       navigator.clipboard?.writeText(virtualDetails.accountNumber.replace(/\s+/g, '')).catch(() => {});
                       pushToast('Virtual Account Copied', `${virtualDetails.accountNumber} • Ref ${virtualDetails.refTag}`, 'info');
                     }}
-                    className="rounded-xl bg-white/10 p-2 text-[#34D399] hover:bg-white/20"
+                    className="rounded-xl bg-white/10 p-2 text-[#F87171] hover:bg-white/20"
                   >
                     <Copy className="h-4 w-4" />
                   </button>
@@ -576,7 +582,7 @@ export const ExternalTransferSimModal: React.FC<{
 
                 <div className="mt-3 flex items-center justify-between rounded-xl bg-white/8 px-3 py-2">
                   <span className="text-[11px] text-white/70">Mandatory 4-Char Reference Tag</span>
-                  <span className="font-mono-code rounded-md bg-[#10B981] px-2 py-0.5 text-[13px] font-extrabold text-[#052E1F]">
+                  <span className="font-mono-code rounded-md bg-[#B91C1C] px-2 py-0.5 text-[13px] font-extrabold text-[#0B0B0E]">
                     {virtualDetails.refTag}
                   </span>
                 </div>
@@ -625,7 +631,7 @@ export const ExternalTransferSimModal: React.FC<{
                 type="button"
                 onClick={handleSimulate}
                 disabled={matching}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#059669] py-3.5 text-[13.5px] font-bold text-white shadow-sm transition hover:bg-[#047857] active:scale-[0.99] disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#991B1B] py-3.5 text-[13.5px] font-bold text-white shadow-sm transition hover:bg-[#7F1D1D] active:scale-[0.99] disabled:opacity-60"
               >
                 <Zap className="h-4 w-4" />
                 {matching

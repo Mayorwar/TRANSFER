@@ -206,6 +206,7 @@ export interface AppState {
   hideBalance: boolean;
   roundUpSaved: number;
   roundUpEnabled: boolean;
+  transactionPinHash?: string;
   vaults: Vault[];
   activeVaultId: string;
   escrows: EscrowOrder[];

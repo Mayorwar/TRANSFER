@@ -30,7 +30,7 @@ export const UssdModal: React.FC<Props> = ({ open, onClose }) => {
       <div className="animate-sheet-up w-full max-w-[430px] overflow-hidden rounded-t-3xl bg-[#09090B] text-white shadow-2xl sm:rounded-3xl">
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#059669]/20 text-[#34D399]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#991B1B]/20 text-[#F87171]">
               <PhoneCall className="h-4 w-4" />
             </div>
             <div>
@@ -48,7 +48,7 @@ export const UssdModal: React.FC<Props> = ({ open, onClose }) => {
         </div>
 
         <div className="p-5">
-          <div className="rounded-2xl border border-[#34D399]/25 bg-[#0F1713] p-4 shadow-inner">
+          <div className="rounded-2xl border border-[#F87171]/25 bg-[#0F1713] p-4 shadow-inner">
             <div className="mb-3 flex items-center justify-between border-b border-[#A7F3D0]/15 pb-2 font-mono-code text-[10px] text-[#A7F3D0]/70">
               <span className="flex items-center gap-1">
                 <Signal className="h-3 w-3" /> MTN-NG / AIRTEL
@@ -61,24 +61,24 @@ export const UssdModal: React.FC<Props> = ({ open, onClose }) => {
 
             {screen === 'main' && (
               <div className="font-mono-code text-[12.5px] leading-relaxed text-[#D1FAE5]">
-                <p className="font-bold text-[#34D399]">Welcome to {state.brand} (*955#)</p>
+                <p className="font-bold text-[#F87171]">Welcome to {state.brand} (*955#)</p>
                 <p className="mt-1 text-white/70">Select an option (No Internet Needed):</p>
                 <div className="mt-3 space-y-2">
                   <button
                     onClick={() => setScreen('balance')}
-                    className="block w-full rounded-xl border border-[#10B981]/25 bg-[#10B981]/10 px-3 py-2 text-left transition hover:bg-[#10B981]/20"
+                    className="block w-full rounded-xl border border-[#B91C1C]/25 bg-[#B91C1C]/10 px-3 py-2 text-left transition hover:bg-[#B91C1C]/20"
                   >
                     1. Check Balance &amp; Round-Up Vault
                   </button>
                   <button
                     onClick={() => setScreen('vault')}
-                    className="block w-full rounded-xl border border-[#10B981]/25 bg-[#10B981]/10 px-3 py-2 text-left transition hover:bg-[#10B981]/20"
+                    className="block w-full rounded-xl border border-[#B91C1C]/25 bg-[#B91C1C]/10 px-3 py-2 text-left transition hover:bg-[#B91C1C]/20"
                   >
                     2. Group Vault Status &amp; Join Code
                   </button>
                   <button
                     onClick={() => setScreen('receipt')}
-                    className="block w-full rounded-xl border border-[#10B981]/25 bg-[#10B981]/10 px-3 py-2 text-left transition hover:bg-[#10B981]/20"
+                    className="block w-full rounded-xl border border-[#B91C1C]/25 bg-[#B91C1C]/10 px-3 py-2 text-left transition hover:bg-[#B91C1C]/20"
                   >
                     3. Retrieve Micro-Receipt / Warranty
                   </button>
@@ -94,7 +94,7 @@ export const UssdModal: React.FC<Props> = ({ open, onClose }) => {
 
             {screen === 'balance' && (
               <div className="font-mono-code text-[12.5px] leading-relaxed text-[#D1FAE5]">
-                <p className="font-bold text-[#34D399]">ACCOUNT SUMMARY</p>
+                <p className="font-bold text-[#F87171]">ACCOUNT SUMMARY</p>
                 <p className="mt-2 tabular-nums">Main Bal: {formatNaira(state.balance, true)}</p>
                 <p className="tabular-nums">Inflation Round-Up: {formatNaira(state.roundUpSaved)}</p>
                 <p className="mt-2 text-[11px] text-[#A7F3D0]/75">Acct: 8094412901 • Tier 3 BVN/NIN</p>
@@ -109,7 +109,7 @@ export const UssdModal: React.FC<Props> = ({ open, onClose }) => {
 
             {screen === 'vault' && (
               <div className="font-mono-code text-[12px] leading-relaxed text-[#D1FAE5]">
-                <p className="font-bold text-[#34D399]">GLASS BOX VAULT LEDGER</p>
+                <p className="font-bold text-[#F87171]">GLASS BOX VAULT LEDGER</p>
                 {activeVault ? (
                   <>
                     <p className="mt-1.5">Vault: {activeVault.name}</p>
@@ -133,16 +133,16 @@ export const UssdModal: React.FC<Props> = ({ open, onClose }) => {
 
             {screen === 'receipt' && (
               <div className="font-mono-code text-[12px] leading-relaxed text-[#D1FAE5]">
-                <p className="font-bold text-[#34D399]">USSD WARRANTY RECEIPT (*955*CODE#)</p>
+                <p className="font-bold text-[#F87171]">USSD WARRANTY RECEIPT (*955*CODE#)</p>
                 <input
                   type="text"
                   value={receiptCodeInput}
                   onChange={(e) => setReceiptCodeInput(e.target.value)}
-                  className="mt-2 w-full rounded-lg border border-[#10B981]/40 bg-black/50 px-2.5 py-1.5 font-mono-code text-[12px] text-white focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-[#B91C1C]/40 bg-black/50 px-2.5 py-1.5 font-mono-code text-[12px] text-white focus:outline-none"
                   placeholder="Enter RCP-84920"
                 />
                 {matchedReceipt ? (
-                  <div className="mt-2.5 rounded-lg border border-[#10B981]/30 bg-[#10B981]/10 p-2.5 text-[11.5px]">
+                  <div className="mt-2.5 rounded-lg border border-[#B91C1C]/30 bg-[#B91C1C]/10 p-2.5 text-[11.5px]">
                     <p className="font-bold text-white">VALID WARRANTY • {matchedReceipt.warrantyCode}</p>
                     <p>Item: {matchedReceipt.itemName}</p>
                     <p>Store: {matchedReceipt.merchant}</p>

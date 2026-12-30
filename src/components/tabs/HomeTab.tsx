@@ -46,7 +46,7 @@ export const HomeTab: React.FC<Props> = ({
   onOpenUssd,
   onOpenSend,
 }) => {
-  const { state, currentUser, toggleHideBalance, toggleRoundUp, boostRoundUp, pushToast } = useApp();
+  const { state, currentUser, toggleHideBalance, toggleRoundUp, boostRoundUp, requestPinVerification, pushToast } = useApp();
   const [roundUpOpen, setRoundUpOpen] = useState(false);
   const [txFilter, setTxFilter] = useState<'all' | 'in' | 'out'>('all');
   const [showAllActivity, setShowAllActivity] = useState(false);
@@ -154,7 +154,7 @@ export const HomeTab: React.FC<Props> = ({
               </button>
             </div>
             <span className="inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.1em] text-zinc-400 uppercase">
-              <CheckCircle2 className="h-3 w-3 text-emerald-400" />
+              <CheckCircle2 className="h-3 w-3 text-red-400" />
               Tier 3
             </span>
           </div>
@@ -289,7 +289,14 @@ export const HomeTab: React.FC<Props> = ({
                   {[1000, 2500].map((amt) => (
                     <button
                       key={amt}
-                      onClick={() => boostRoundUp(amt)}
+                      onClick={async () => {
+                        const ok = await requestPinVerification({
+                          title: 'Treasury Deposit',
+                          subtitle: '18.5% p.a. Anti-Inflation Round-Up',
+                          amount: amt,
+                        });
+                        if (ok) boostRoundUp(amt);
+                      }}
                       className="tabular-nums rounded-lg bg-[#0B0B0E] px-3 py-1 text-[11px] font-bold text-white transition hover:bg-[#991B1B] active:scale-95"
                     >
                       +{formatNaira(amt)}
@@ -394,15 +401,15 @@ export const HomeTab: React.FC<Props> = ({
           <button
             onClick={() => setTxFilter('in')}
             className={`relative px-3.5 py-3 text-left transition ${
-              txFilter === 'in' ? 'bg-emerald-50/45' : 'bg-white hover:bg-zinc-50/50'
+              txFilter === 'in' ? 'bg-red-50/45' : 'bg-white hover:bg-zinc-50/50'
             }`}
           >
             <p className="text-[9.5px] font-bold tracking-[0.1em] text-[#5A5A66] uppercase">In</p>
-            <p className="tabular-nums mt-0.5 truncate text-[13px] font-extrabold text-[#059669]">
+            <p className="tabular-nums mt-0.5 truncate text-[13px] font-extrabold text-[#991B1B]">
               +{formatNaira(homeTxTotals.totalIn)}
             </p>
             {txFilter === 'in' && (
-              <span className="absolute right-3 bottom-0 left-3 h-[2.5px] rounded-t-full bg-[#059669]" />
+              <span className="absolute right-3 bottom-0 left-3 h-[2.5px] rounded-t-full bg-[#991B1B]" />
             )}
           </button>
 
@@ -440,7 +447,7 @@ export const HomeTab: React.FC<Props> = ({
                   <div
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                       isCredit
-                        ? 'bg-emerald-50 text-[#059669]'
+                        ? 'bg-red-50 text-[#991B1B]'
                         : isLocked
                         ? 'bg-amber-50 text-amber-700'
                         : 'bg-zinc-100 text-[#09090B]'
@@ -463,7 +470,7 @@ export const HomeTab: React.FC<Props> = ({
                   <div className="shrink-0 text-right">
                     <p
                       className={`tabular-nums text-[13px] font-bold ${
-                        isCredit ? 'text-[#059669]' : isLocked ? 'text-amber-700' : 'text-[#09090B]'
+                        isCredit ? 'text-[#991B1B]' : isLocked ? 'text-amber-700' : 'text-[#09090B]'
                       }`}
                     >
                       {isCredit ? '+' : isLocked ? '' : '-'}
@@ -486,7 +493,7 @@ export const HomeTab: React.FC<Props> = ({
               <div className="flex items-center justify-between bg-[#09090B] px-5 py-4 text-white">
                 <div>
                   <h3 className="text-[15px] font-bold">Transaction Receipt</h3>
-                  <p className="text-[11px] text-[#34D399]">Verified • {state.brand} Ledger</p>
+                  <p className="text-[11px] text-[#F87171]">Verified • {state.brand} Ledger</p>
                 </div>
                 <button
                   onClick={() => setSelectedTx(null)}
@@ -497,7 +504,7 @@ export const HomeTab: React.FC<Props> = ({
               </div>
               <div className="space-y-4 p-5">
                 <div className="tf-card p-5 text-center">
-                  <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-bold text-emerald-700 uppercase">
+                  <span className="inline-block rounded-full bg-red-50 px-2.5 py-0.5 text-[10.5px] font-bold text-[#991B1B] uppercase">
                     {selectedTx.direction === 'credit'
                       ? 'Credit Received'
                       : selectedTx.direction === 'locked'
@@ -515,7 +522,7 @@ export const HomeTab: React.FC<Props> = ({
                 <div className="tf-card divide-y divide-slate-100 text-[12.5px]">
                   <div className="flex justify-between px-4 py-3">
                     <span className="text-[#52525B]">Status</span>
-                    <span className="font-bold text-[#059669]">Completed ✓</span>
+                    <span className="font-bold text-[#991B1B]">Completed ✓</span>
                   </div>
                   <div className="flex justify-between px-4 py-3">
                     <span className="text-[#52525B]">Time</span>

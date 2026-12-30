@@ -157,11 +157,11 @@ export const AuthFlow: React.FC = () => {
         </div>
 
         {!isSignup && justSignedUp && (
-          <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50/80 p-3.5 text-[12px] text-emerald-950">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
+          <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50/80 p-3.5 text-[12px] text-[#450A0A]">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#991B1B]" />
             <div>
               <p className="font-bold">Account ready with ₦3,000.00</p>
-              <p className="mt-0.5 text-[11.5px] text-emerald-800">
+              <p className="mt-0.5 text-[11.5px] text-[#991B1B]">
                 Sign in below to complete Face Verification and access your wallet.
               </p>
             </div>
@@ -326,7 +326,7 @@ export const AuthFlow: React.FC = () => {
                   <span
                     className={`text-[10.5px] font-bold ${
                       signupPassword.length >= 8
-                        ? 'text-[#059669]'
+                        ? 'text-[#991B1B]'
                         : signupPassword.length >= 6
                         ? 'text-amber-700'
                         : 'text-[#B91C1C]'

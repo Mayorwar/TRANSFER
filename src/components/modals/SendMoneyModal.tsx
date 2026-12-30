@@ -206,12 +206,12 @@ export const SendMoneyModal: React.FC<Props> = ({ open, onClose }) => {
               )}
 
               {!lookupLoading && !isSelfMatch && transferMatch && (
-                <div className="mt-1.5 flex items-center justify-between rounded-lg bg-emerald-50 px-2.5 py-1.5 text-[11.5px] font-semibold text-emerald-800">
+                <div className="mt-1.5 flex items-center justify-between rounded-lg bg-red-50 px-2.5 py-1.5 text-[11.5px] font-semibold text-[#991B1B]">
                   <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#991B1B]" />
                     {transferMatch.fullName}
                   </span>
-                  <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#059669]">
+                  <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#991B1B]">
                     <Zap className="h-3 w-3" /> Verified TRANSFER
                   </span>
                 </div>
@@ -256,7 +256,7 @@ export const SendMoneyModal: React.FC<Props> = ({ open, onClose }) => {
                     key={val}
                     type="button"
                     onClick={() => setAmountStr(String(val))}
-                    className="tabular-nums flex-1 rounded-xl border border-slate-200 bg-white py-1.5 text-[11.5px] font-semibold text-[#09090B] hover:border-[#B91C1C] hover:text-[#047857]"
+                    className="tabular-nums flex-1 rounded-xl border border-slate-200 bg-white py-1.5 text-[11.5px] font-semibold text-[#09090B] hover:border-[#B91C1C] hover:text-[#7F1D1D]"
                   >
                     {formatNaira(val)}
                   </button>
@@ -327,7 +327,7 @@ export const SendMoneyModal: React.FC<Props> = ({ open, onClose }) => {
               )}
               <div className="mt-1.5 flex items-center justify-between border-t border-zinc-100 pt-1.5 font-bold">
                 <span>{insufficient ? 'Insufficient Funds' : 'Balance After Send'}</span>
-                <span className={`tabular-nums ${insufficient ? 'text-red-600' : 'text-[#059669]'}`}>
+                <span className={`tabular-nums ${insufficient ? 'text-red-600' : 'text-[#991B1B]'}`}>
                   {insufficient ? 'Exceeds balance' : formatNaira(Math.max(0, remainingBalance), true)}
                 </span>
               </div>
@@ -336,7 +336,7 @@ export const SendMoneyModal: React.FC<Props> = ({ open, onClose }) => {
             <button
               type="submit"
               disabled={!canSubmit}
-              className="tf-btn-emerald w-full rounded-2xl py-3.5 text-[14px] font-bold text-white disabled:opacity-45"
+              className="tf-btn-crimson w-full rounded-2xl py-3.5 text-[14px] font-bold text-white disabled:opacity-45"
             >
               {sending
                 ? 'Dispensing Instantly...'

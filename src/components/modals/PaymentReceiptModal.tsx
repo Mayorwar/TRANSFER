@@ -120,11 +120,11 @@ export const PaymentReceiptModal: React.FC = () => {
               <X className="h-4 w-4" />
             </button>
 
-            <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl border border-emerald-400/25 bg-emerald-500/15">
-              <CheckCircle2 className="h-7 w-7 text-emerald-400" />
+            <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl border border-red-400/25 bg-[#B91C1C]/15">
+              <CheckCircle2 className="h-7 w-7 text-red-400" />
             </div>
 
-            <p className="mt-3 text-[10.5px] font-bold tracking-[0.14em] text-emerald-400 uppercase">
+            <p className="mt-3 text-[10.5px] font-bold tracking-[0.14em] text-red-400 uppercase">
               {activeReceipt.status}
             </p>
             <h3 className="tabular-nums font-display mt-1 text-[34px] font-extrabold leading-none tracking-tight text-white">
@@ -146,7 +146,7 @@ export const PaymentReceiptModal: React.FC = () => {
                   viewMode === 'summary' ? 'bg-white text-[#09090B] shadow-xs' : 'text-[#52525B]'
                 }`}
               >
-                <ReceiptText className="h-3.5 w-3.5 text-[#059669]" />
+                <ReceiptText className="h-3.5 w-3.5 text-[#991B1B]" />
                 Details
               </button>
               <button
@@ -156,7 +156,7 @@ export const PaymentReceiptModal: React.FC = () => {
                   viewMode === 'preview' ? 'bg-white text-[#09090B] shadow-xs' : 'text-[#52525B]'
                 }`}
               >
-                <Eye className="h-3.5 w-3.5 text-[#059669]" />
+                <Eye className="h-3.5 w-3.5 text-[#991B1B]" />
                 Receipt Preview
               </button>
             </div>
@@ -188,7 +188,7 @@ export const PaymentReceiptModal: React.FC = () => {
                 {activeReceipt.roundUpAmount && activeReceipt.roundUpAmount > 0 ? (
                   <div className="flex items-center justify-between gap-2 px-4 py-3">
                     <span className="text-[#52525B]">Optional Round-Up</span>
-                    <span className="tabular-nums font-semibold text-[#059669]">
+                    <span className="tabular-nums font-semibold text-[#991B1B]">
                       +{formatNaira(activeReceipt.roundUpAmount, true)} saved
                     </span>
                   </div>
@@ -198,10 +198,10 @@ export const PaymentReceiptModal: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCopyRef}
-                    className="font-mono-code inline-flex items-center gap-1 font-bold text-[#09090B] hover:text-[#059669]"
+                    className="font-mono-code inline-flex items-center gap-1 font-bold text-[#09090B] hover:text-[#991B1B]"
                   >
                     {activeReceipt.reference}
-                    <Copy className="h-3 w-3 text-[#059669]" />
+                    <Copy className="h-3 w-3 text-[#991B1B]" />
                   </button>
                 </div>
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
@@ -211,9 +211,9 @@ export const PaymentReceiptModal: React.FC = () => {
                   </span>
                 </div>
                 {typeof activeReceipt.newBalance === 'number' && (
-                  <div className="flex items-center justify-between gap-2 bg-emerald-50/60 px-4 py-3">
-                    <span className="font-semibold text-emerald-900">Updated Balance</span>
-                    <span className="tabular-nums font-extrabold text-[#059669]">
+                  <div className="flex items-center justify-between gap-2 bg-red-50/60 px-4 py-3">
+                    <span className="font-semibold text-[#7F1D1D]">Updated Balance</span>
+                    <span className="tabular-nums font-extrabold text-[#991B1B]">
                       {formatNaira(activeReceipt.newBalance, true)}
                     </span>
                   </div>
@@ -270,7 +270,7 @@ export const PaymentReceiptModal: React.FC = () => {
                 onClick={handleShare}
                 className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white py-3 text-[13px] font-bold text-[#09090B] transition hover:border-[#B91C1C] active:scale-[0.98]"
               >
-                <Share2 className="h-4 w-4 text-[#059669]" />
+                <Share2 className="h-4 w-4 text-[#991B1B]" />
                 Share
               </button>
               <button

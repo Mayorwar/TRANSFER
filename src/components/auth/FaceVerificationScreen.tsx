@@ -134,7 +134,7 @@ export const FaceVerificationScreen: React.FC = () => {
               cy="112"
               r={radius}
               fill="none"
-              stroke={phase === 'verified' ? '#10B981' : '#DC2626'}
+              stroke={phase === 'verified' ? '#B91C1C' : '#DC2626'}
               strokeWidth="6"
               strokeLinecap="round"
               strokeDasharray={circumference}
@@ -154,8 +154,8 @@ export const FaceVerificationScreen: React.FC = () => {
                 className="h-full w-full -scale-x-100 object-cover"
               />
             ) : phase === 'verified' ? (
-              <div className="flex flex-col items-center justify-center bg-emerald-950/90 p-4 text-center">
-                <CheckCircle2 className="h-14 w-14 text-[#34D399]" />
+              <div className="flex flex-col items-center justify-center bg-[#2A080C]/92 p-4 text-center">
+                <CheckCircle2 className="h-14 w-14 text-[#F87171]" />
                 <span className="mt-2 text-[12px] font-bold text-white">Verified</span>
               </div>
             ) : (
@@ -180,7 +180,7 @@ export const FaceVerificationScreen: React.FC = () => {
         <div className="tf-card p-3.5">
           <p className="flex items-center justify-center gap-1.5 text-[13px] font-bold text-[#09090B]">
             {phase === 'scanning' && <Activity className="h-4 w-4 animate-pulse text-[#DC2626]" />}
-            {phase === 'verified' && <CheckCircle2 className="h-4 w-4 text-[#10B981]" />}
+            {phase === 'verified' && <CheckCircle2 className="h-4 w-4 text-[#B91C1C]" />}
             {promptText}
           </p>
           <p className="font-mono-code mt-1 text-[11px] text-[#52525B]">
