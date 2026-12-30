@@ -205,6 +205,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const hasTransactionPin = Boolean(state.transactionPinHash);
 
+  const clientIdRef = useRef(`cli-${Math.random().toString(36).slice(2, 10)}`);
+  const stateHydratedRef = useRef(false);
+  const skipNextRemoteSaveRef = useRef(false);
+  const lastRemoteUpdatedAtRef = useRef<string | null>(null);
+  const seenCreditAlertIdRef = useRef<string | null>(null);
+  const isSavingRemoteRef = useRef(false);
+
+  const dismissToast = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const pushToast = useCallback(
+    (title: string, description?: string, tone: ToastMessage['tone'] = 'success') => {
+      const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      setToasts((prev) => [{ id, title, description, tone }, ...prev].slice(0, 3));
+      window.setTimeout(() => {
+        setToasts((prev) => prev.filter((t) => t.id !== id));
+      }, 3800);
+    },
+    []
+  );
+
   const openPaymentReceipt = useCallback((receipt: PaymentReceiptData) => {
     setActiveReceipt(receipt);
   }, []);
@@ -274,28 +296,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     pinResolverRef.current = null;
     resolve?.(false);
   }, []);
-
-  const clientIdRef = useRef(`cli-${Math.random().toString(36).slice(2, 10)}`);
-  const stateHydratedRef = useRef(false);
-  const skipNextRemoteSaveRef = useRef(false);
-  const lastRemoteUpdatedAtRef = useRef<string | null>(null);
-  const seenCreditAlertIdRef = useRef<string | null>(null);
-  const isSavingRemoteRef = useRef(false);
-
-  const dismissToast = useCallback((id: string) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
-  }, []);
-
-  const pushToast = useCallback(
-    (title: string, description?: string, tone: ToastMessage['tone'] = 'success') => {
-      const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-      setToasts((prev) => [{ id, title, description, tone }, ...prev].slice(0, 3));
-      window.setTimeout(() => {
-        setToasts((prev) => prev.filter((t) => t.id !== id));
-      }, 3800);
-    },
-    []
-  );
 
   // Restore existing session on initial boot
   useEffect(() => {
