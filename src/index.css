@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --tf-ink: #09090B;
+    --tf-slate: #52525B;
+    --tf-bg: #F3F5F7;
+    --tf-card: #FFFFFF;
+    --tf-border: #E4E7EC;
+    --tf-emerald: #059669;
+    --tf-emerald-deep: #064E3B;
+    --tf-mint: #34D399;
+    --tf-amber: #D97706;
+    --tf-red: #DC2626;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #E7ECF0;
+    color: #09090B;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono-code {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp elevated card with subtle hairline border (Wise / Stripe / Mercury craft) */
+.tf-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 20px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 18px -6px rgba(15, 23, 42, 0.05);
+}
+
+/* Obsidian-Emerald Metal Balance Card */
+.tf-metal-card {
+  background:
+    radial-gradient(110% 100% at 96% 4%, rgba(52, 211, 153, 0.24) 0%, rgba(6, 78, 59, 0) 52%),
+    radial-gradient(85% 90% at 0% 100%, rgba(16, 185, 129, 0.16) 0%, rgba(9, 9, 11, 0) 58%),
+    linear-gradient(155deg, #0D1614 0%, #09090B 56%, #051B14 100%);
+  box-shadow: 0 20px 38px -16px rgba(6, 36, 26, 0.55);
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* NFC Tap Pulse Animations */
+@keyframes nfcRipple {
+  0% {
+    transform: scale(0.84);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.animate-nfc-1 {
+  animation: nfcRipple 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.animate-nfc-2 {
+  animation: nfcRipple 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite 0.7s;
+}
+.animate-nfc-3 {
+  animation: nfcRipple 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite 1.4s;
+}
+
+/* Soundbox equalizer bars */
+@keyframes soundBar {
+  0%, 100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-sound-1 {
+  animation: soundBar 0.62s ease-in-out infinite;
+}
+.animate-sound-2 {
+  animation: soundBar 0.5s ease-in-out infinite 0.14s;
+}
+.animate-sound-3 {
+  animation: soundBar 0.7s ease-in-out infinite 0.26s;
+}
+.animate-sound-4 {
+  animation: soundBar 0.48s ease-in-out infinite 0.08s;
+}
+
+/* Toast entrance */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toastIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Modal sheet rise */
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth tab fade (opacity-only so it never traps position:fixed modals) */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-tab-in {
+  animation: fadeSlide 0.16s ease-out;
+}
