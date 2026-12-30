@@ -107,29 +107,29 @@ export function renderReceiptCanvas(receipt: PaymentReceiptData): HTMLCanvasElem
   drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 42);
   ctx.clip();
 
-  // 3. Midnight Dark Blue & Subtle Yellow Top Header Band
+  // 3. Obsidian Black & Deep Crimson Top Header Band
   const headerH = 210;
   const headerGrad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + headerH);
-  headerGrad.addColorStop(0, '#07142B');
-  headerGrad.addColorStop(0.55, '#0B2249');
-  headerGrad.addColorStop(1, '#13346B');
+  headerGrad.addColorStop(0, '#09090B');
+  headerGrad.addColorStop(0.55, '#2A080C');
+  headerGrad.addColorStop(1, '#991B1B');
   ctx.fillStyle = headerGrad;
   ctx.fillRect(cardX, cardY, cardW, headerH);
 
-  // Subtle warm yellow ambient glint in header corner
+  // Subtle ruby ambient glow in header corner
   const glow = ctx.createRadialGradient(cardX + cardW - 80, cardY + 30, 10, cardX + cardW - 80, cardY + 30, 280);
-  glow.addColorStop(0, 'rgba(250, 204, 21, 0.28)');
-  glow.addColorStop(1, 'rgba(250, 204, 21, 0)');
+  glow.addColorStop(0, 'rgba(239, 68, 68, 0.34)');
+  glow.addColorStop(1, 'rgba(239, 68, 68, 0)');
   ctx.fillStyle = glow;
   ctx.fillRect(cardX, cardY, cardW, headerH);
 
   // Brand Icon Badge
   drawRoundedRect(ctx, cardX + 52, cardY + 58, 66, 66, 18);
-  ctx.fillStyle = '#FACC15';
+  ctx.fillStyle = '#DC2626';
   ctx.fill();
 
   // Diagonal Up-Right Arrow inside brand badge
-  ctx.strokeStyle = '#07142B';
+  ctx.strokeStyle = '#FFFFFF';
   ctx.lineWidth = 7;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';

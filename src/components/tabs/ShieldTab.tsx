@@ -137,8 +137,8 @@ export const ShieldTab: React.FC = () => {
       {/* 1. Clean Title + Single Contextual Action */}
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h2 className="font-display text-[20px] font-extrabold text-[#07142B]">Shield Pay</h2>
-          <p className="text-[12px] text-[#526480]">
+          <h2 className="font-display text-[20px] font-extrabold text-[#09090B]">Shield Pay</h2>
+          <p className="text-[12px] text-[#52525B]">
             {role === 'buyer' ? '7-Day Inspect • 15-Day Dispute' : 'Send Requests & Delivery Proof'}
           </p>
         </div>
@@ -146,7 +146,7 @@ export const ShieldTab: React.FC = () => {
         {role === 'buyer' ? (
           <button
             onClick={() => setLookupOpen(true)}
-            className="flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-[12px] font-bold text-[#07142B] shadow-2xs transition hover:border-[#0B2249] active:scale-95"
+            className="flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-[12px] font-bold text-[#09090B] shadow-2xs transition hover:border-[#B91C1C] active:scale-95"
           >
             <Search className="h-3.5 w-3.5 text-[#059669]" />
             Lookup Vendor
@@ -154,7 +154,7 @@ export const ShieldTab: React.FC = () => {
         ) : (
           <button
             onClick={() => setSendReqOpen(true)}
-            className="flex shrink-0 items-center gap-1 rounded-full bg-[#0B2249] px-3.5 py-2 text-[12px] font-bold text-white transition hover:bg-[#13346B] active:scale-95"
+            className="flex shrink-0 items-center gap-1 rounded-full bg-[#09090B] px-3.5 py-2 text-[12px] font-bold text-white transition hover:bg-zinc-800 active:scale-95"
           >
             <Plus className="h-3.5 w-3.5 text-[#34D399]" />
             Send Request
@@ -163,11 +163,11 @@ export const ShieldTab: React.FC = () => {
       </div>
 
       {/* 2. Slim Separated Role Switcher (Buyer vs Vendor) */}
-      <div className="grid grid-cols-2 gap-1 rounded-2xl bg-[#0B2249]/10 p-1">
+      <div className="grid grid-cols-2 gap-1 rounded-2xl bg-[#09090B]/10 p-1">
         <button
           onClick={() => setRole('buyer')}
           className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-[12.5px] font-bold transition ${
-            role === 'buyer' ? 'bg-[#0B2249] text-white shadow-xs' : 'text-[#52525B]'
+            role === 'buyer' ? 'bg-[#09090B] text-white shadow-xs' : 'text-[#52525B]'
           }`}
         >
           <ShoppingBag className={`h-3.5 w-3.5 ${role === 'buyer' ? 'text-[#34D399]' : ''}`} />
@@ -176,7 +176,7 @@ export const ShieldTab: React.FC = () => {
         <button
           onClick={() => setRole('vendor')}
           className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-[12.5px] font-bold transition ${
-            role === 'vendor' ? 'bg-[#0B2249] text-white shadow-xs' : 'text-[#52525B]'
+            role === 'vendor' ? 'bg-[#09090B] text-white shadow-xs' : 'text-[#52525B]'
           }`}
         >
           <Store className={`h-3.5 w-3.5 ${role === 'vendor' ? 'text-[#34D399]' : ''}`} />
@@ -187,23 +187,23 @@ export const ShieldTab: React.FC = () => {
       {/* 3. Unified Single-Row Summary Bar */}
       <div className="tf-card grid grid-cols-2 divide-x divide-slate-100 p-4">
         <div className="pr-3">
-          <p className="text-[11px] font-medium text-[#526480]">
+          <p className="text-[11px] font-medium text-[#52525B]">
             {role === 'buyer' ? 'Held in Escrow' : 'Held by TRANSFER'}
           </p>
-          <p className="tabular-nums font-display mt-0.5 text-[20px] font-extrabold text-[#07142B]">
+          <p className="tabular-nums font-display mt-0.5 text-[20px] font-extrabold text-[#09090B]">
             {formatNaira(heldTotal)}
           </p>
         </div>
         <div className="pl-4">
           {role === 'buyer' ? (
             <>
-              <p className="text-[11px] font-medium text-[#526480]">Protection Policy</p>
+              <p className="text-[11px] font-medium text-[#52525B]">Protection Policy</p>
               <p className="mt-0.5 text-[13.5px] font-extrabold text-[#059669]">7d + 15d Shield</p>
-              <p className="text-[10px] text-[#526480]">48h evidence review</p>
+              <p className="text-[10px] text-[#52525B]">48h evidence review</p>
             </>
           ) : (
             <>
-              <p className="text-[11px] font-medium text-[#526480]">Released (₦0 Fee)</p>
+              <p className="text-[11px] font-medium text-[#52525B]">Released (₦0 Fee)</p>
               <p className="tabular-nums font-display mt-0.5 text-[20px] font-extrabold text-[#059669]">
                 {formatNaira(releasedTotal)}
               </p>
@@ -214,14 +214,14 @@ export const ShieldTab: React.FC = () => {
 
       {/* 4. Clean Filter Row */}
       <div className="flex items-center justify-between px-1">
-        <p className="text-[11px] font-bold tracking-wider text-[#526480] uppercase">
+        <p className="text-[11px] font-bold tracking-wider text-[#52525B] uppercase">
           {role === 'buyer' ? 'My Shield Deals' : 'Vendor Orders'}
         </p>
         <div className="flex gap-1.5">
           <button
             onClick={() => setFilter('active')}
             className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
-              filter === 'active' ? 'bg-[#0B2249] text-white' : 'bg-white text-[#526480] ring-1 ring-zinc-200'
+              filter === 'active' ? 'bg-[#09090B] text-white' : 'bg-white text-[#52525B] ring-1 ring-zinc-200'
             }`}
           >
             Active ({activeOrders.length})
@@ -229,7 +229,7 @@ export const ShieldTab: React.FC = () => {
           <button
             onClick={() => setFilter('completed')}
             className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
-              filter === 'completed' ? 'bg-[#0B2249] text-white' : 'bg-white text-[#526480] ring-1 ring-zinc-200'
+              filter === 'completed' ? 'bg-[#09090B] text-white' : 'bg-white text-[#52525B] ring-1 ring-zinc-200'
             }`}
           >
             Settled ({completedOrders.length})
@@ -245,16 +245,16 @@ export const ShieldTab: React.FC = () => {
               <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl bg-sky-50 text-sky-600 ring-4 ring-sky-50/70">
                 <ShoppingBag className="h-6 w-6" />
               </div>
-              <h3 className="font-display mt-3 text-[15px] font-extrabold text-[#07142B]">
+              <h3 className="font-display mt-3 text-[15px] font-extrabold text-[#09090B]">
                 No Buyer Shield Deals Yet
               </h3>
-              <p className="mt-1 text-[12px] leading-relaxed text-[#526480]">
+              <p className="mt-1 text-[12px] leading-relaxed text-[#52525B]">
                 Funds stay safely locked in TRANSFER Escrow until delivery is verified — backed by a 7-day inspection
                 window and 15-day dispute protection.
               </p>
               <button
                 onClick={() => setLookupOpen(true)}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#0B2249] px-4 py-2.5 text-[12px] font-bold text-white transition hover:bg-[#13346B] active:scale-95"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#09090B] px-4 py-2.5 text-[12px] font-bold text-white transition hover:bg-zinc-800 active:scale-95"
               >
                 <Search className="h-3.5 w-3.5 text-[#34D399]" />
                 Verify a Vendor First
@@ -274,7 +274,7 @@ export const ShieldTab: React.FC = () => {
                         order.status === 'request_sent'
                           ? 'bg-amber-50 text-amber-800'
                           : order.status === 'held_in_escrow'
-                          ? 'bg-zinc-100 text-[#07142B]'
+                          ? 'bg-zinc-100 text-[#09090B]'
                           : order.status === 'inspection_window' || order.status === 'released' || isRefunded
                           ? 'bg-emerald-50 text-emerald-800'
                           : 'bg-red-50 text-red-700'
@@ -326,14 +326,14 @@ export const ShieldTab: React.FC = () => {
 
                   <div className="mt-3 flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h3 className="flex items-center gap-1 text-[14.5px] font-bold text-[#07142B]">
+                      <h3 className="flex items-center gap-1 text-[14.5px] font-bold text-[#09090B]">
                         {order.vendorName}
                         <BadgeCheck className="h-3.5 w-3.5 text-[#059669]" />
                       </h3>
                       <p className="mt-0.5 text-[12px] text-[#52525B]">{order.itemName}</p>
-                      <p className="mt-0.5 text-[11px] text-[#526480]">Due {order.expectedDeliveryDate}</p>
+                      <p className="mt-0.5 text-[11px] text-[#52525B]">Due {order.expectedDeliveryDate}</p>
                     </div>
-                    <p className="tabular-nums shrink-0 font-display text-[17px] font-extrabold text-[#07142B]">
+                    <p className="tabular-nums shrink-0 font-display text-[17px] font-extrabold text-[#09090B]">
                       {formatNaira(order.amount)}
                     </p>
                   </div>
@@ -363,7 +363,7 @@ export const ShieldTab: React.FC = () => {
                             >
                               {done ? '✓' : idx + 1}
                             </div>
-                            <span className={`mt-1 text-[9.5px] font-semibold ${done ? 'text-[#07142B]' : 'text-zinc-400'}`}>
+                            <span className={`mt-1 text-[9.5px] font-semibold ${done ? 'text-[#09090B]' : 'text-zinc-400'}`}>
                               {step.label}
                             </span>
                           </div>
@@ -373,13 +373,13 @@ export const ShieldTab: React.FC = () => {
                   </div>
 
                   {order.deliveryProof && (
-                    <div className="mt-3.5 rounded-xl bg-[#F3F6FB] px-3 py-2.5 text-[11.5px]">
+                    <div className="mt-3.5 rounded-xl bg-[#F6F5F6] px-3 py-2.5 text-[11.5px]">
                       <div className="flex items-center justify-between">
-                        <span className="flex items-center gap-1.5 font-semibold text-[#07142B]">
+                        <span className="flex items-center gap-1.5 font-semibold text-[#09090B]">
                           <FileCheck2 className="h-3.5 w-3.5 text-[#059669]" />
                           {order.deliveryProof.method}
                         </span>
-                        <span className="font-mono-code text-[10.5px] font-bold text-[#526480]">
+                        <span className="font-mono-code text-[10.5px] font-bold text-[#52525B]">
                           {order.deliveryProof.trackingRef}
                         </span>
                       </div>
@@ -405,7 +405,7 @@ export const ShieldTab: React.FC = () => {
                   )}
 
                   {order.status === 'held_in_escrow' && (
-                    <div className="mt-4 flex items-center justify-between text-[11.5px] text-[#526480]">
+                    <div className="mt-4 flex items-center justify-between text-[11.5px] text-[#52525B]">
                       <span>Waiting for vendor proof of delivery</span>
                       <button onClick={() => setRole('vendor')} className="font-bold text-[#059669]">
                         Vendor Side →
@@ -426,7 +426,7 @@ export const ShieldTab: React.FC = () => {
                         <button
                           onClick={() => extendInspectionWindow(order.id)}
                           disabled={order.inspectionExtended}
-                          className="rounded-xl border border-slate-200 bg-white py-2 text-[11.5px] font-bold text-[#07142B] disabled:opacity-45"
+                          className="rounded-xl border border-slate-200 bg-white py-2 text-[11.5px] font-bold text-[#09090B] disabled:opacity-45"
                         >
                           {order.inspectionExtended ? '✓ Extended (+7d)' : 'Extend +7d (1x)'}
                         </button>
@@ -458,7 +458,7 @@ export const ShieldTab: React.FC = () => {
                     <div className="mt-4">
                       <button
                         onClick={() => setEvidenceOrderId(order.id)}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-[#0B2249] py-2.5 text-[12px] font-bold text-white"
+                        className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-[#09090B] py-2.5 text-[12px] font-bold text-white"
                       >
                         <Scale className="h-3.5 w-3.5 text-[#34D399]" />
                         48h Evidence Locker ({order.evidence.length})
@@ -480,10 +480,10 @@ export const ShieldTab: React.FC = () => {
               <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl bg-emerald-50 text-[#059669] ring-4 ring-emerald-50/70">
                 <Store className="h-6 w-6" />
               </div>
-              <h3 className="font-display mt-3 text-[15px] font-extrabold text-[#07142B]">
+              <h3 className="font-display mt-3 text-[15px] font-extrabold text-[#09090B]">
                 Start Getting Paid via Shield
               </h3>
-              <p className="mt-1 text-[12px] leading-relaxed text-[#526480]">
+              <p className="mt-1 text-[12px] leading-relaxed text-[#52525B]">
                 Send a Shield Pay request to your buyer. Once confirmed, funds release straight to your wallet with ₦0
                 release fee.
               </p>
@@ -510,7 +510,7 @@ export const ShieldTab: React.FC = () => {
                           : order.status === 'held_in_escrow' || order.status === 'released'
                           ? 'bg-emerald-50 text-emerald-800'
                           : order.status === 'inspection_window'
-                          ? 'bg-zinc-100 text-[#07142B]'
+                          ? 'bg-zinc-100 text-[#09090B]'
                           : 'bg-red-50 text-red-700'
                       }`}
                     >
@@ -526,10 +526,10 @@ export const ShieldTab: React.FC = () => {
 
                   <div className="mt-3 flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-[11px] font-medium text-[#526480]">
+                      <p className="text-[11px] font-medium text-[#52525B]">
                         Buyer: {order.buyerAccount} • Due {order.expectedDeliveryDate}
                       </p>
-                      <h3 className="mt-0.5 text-[14.5px] font-bold text-[#07142B]">{order.itemName}</h3>
+                      <h3 className="mt-0.5 text-[14.5px] font-bold text-[#09090B]">{order.itemName}</h3>
                     </div>
                     <p className="tabular-nums shrink-0 font-display text-[17px] font-extrabold text-[#059669]">
                       +{formatNaira(order.amount)}
@@ -537,7 +537,7 @@ export const ShieldTab: React.FC = () => {
                   </div>
 
                   {order.status === 'request_sent' && (
-                    <div className="mt-3.5 flex items-center justify-between border-t border-zinc-100 pt-3 text-[11.5px] text-[#526480]">
+                    <div className="mt-3.5 flex items-center justify-between border-t border-zinc-100 pt-3 text-[11.5px] text-[#52525B]">
                       <span>Waiting for buyer to pay within 24h</span>
                       <button onClick={() => setRole('buyer')} className="font-bold text-[#059669]">
                         Buyer Side →
@@ -549,7 +549,7 @@ export const ShieldTab: React.FC = () => {
                     <div className="mt-4">
                       <button
                         onClick={() => setProofOrder(order)}
-                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0B2249] py-2.5 text-[12.5px] font-bold text-white transition hover:bg-[#13346B] active:scale-[0.98]"
+                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#09090B] py-2.5 text-[12.5px] font-bold text-white transition hover:bg-zinc-800 active:scale-[0.98]"
                       >
                         <Upload className="h-3.5 w-3.5 text-[#34D399]" />
                         Submit Proof of Delivery
@@ -558,7 +558,7 @@ export const ShieldTab: React.FC = () => {
                   )}
 
                   {order.status === 'inspection_window' && (
-                    <div className="mt-3.5 flex items-center justify-between border-t border-zinc-100 pt-3 text-[11.5px] text-[#526480]">
+                    <div className="mt-3.5 flex items-center justify-between border-t border-zinc-100 pt-3 text-[11.5px] text-[#52525B]">
                       <span>{order.inspectionEndsLabel}</span>
                       <button onClick={() => setRole('buyer')} className="font-bold text-[#059669]">
                         Buyer Side →
@@ -577,7 +577,7 @@ export const ShieldTab: React.FC = () => {
                     <div className="mt-4">
                       <button
                         onClick={() => setEvidenceOrderId(order.id)}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-[#0B2249] py-2.5 text-[12px] font-bold text-white"
+                        className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-[#09090B] py-2.5 text-[12px] font-bold text-white"
                       >
                         <Scale className="h-3.5 w-3.5 text-[#34D399]" />
                         Upload Vendor Evidence ({order.evidence.length})
@@ -595,8 +595,8 @@ export const ShieldTab: React.FC = () => {
       {lookupOpen && (
         <ModalPortal>
           <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4">
-            <div className="animate-sheet-up flex max-h-[86vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-3xl bg-[#F3F6FB] shadow-2xl sm:rounded-3xl">
-              <div className="flex items-center justify-between bg-[#0B2249] px-5 py-4 text-white">
+            <div className="animate-sheet-up flex max-h-[86vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-3xl bg-[#F6F5F6] shadow-2xl sm:rounded-3xl">
+              <div className="flex items-center justify-between bg-[#09090B] px-5 py-4 text-white">
                 <div>
                   <h3 className="text-[15px] font-bold">Lookup Vendor on TRANSFER</h3>
                   <p className="text-[11px] text-white/60">Check Trust Score &amp; verified buyer reviews</p>
@@ -619,32 +619,32 @@ export const ShieldTab: React.FC = () => {
                     value={lookupQuery}
                     onChange={(e) => setLookupQuery(e.target.value.replace(/\D/g, '').slice(0, 11))}
                     placeholder="Enter exact 10-digit account or phone..."
-                    className="font-mono-code w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-3 pl-10 text-[13px] font-semibold text-[#07142B] focus:border-[#0B2249] focus:outline-none"
+                    className="font-mono-code w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-3 pl-10 text-[13px] font-semibold text-[#09090B] focus:border-[#B91C1C] focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-2.5">
                   {lookupDigits.length < 10 ? (
-                    <div className="tf-card p-6 text-center text-[12px] leading-relaxed text-[#526480]">
+                    <div className="tf-card p-6 text-center text-[12px] leading-relaxed text-[#52525B]">
                       To protect user privacy, TRANSFER does not list other accounts publicly. Enter the vendor&apos;s
                       exact 10-digit account number or phone number to verify them.
                     </div>
                   ) : lookupLoading ? (
-                    <div className="tf-card p-6 text-center text-[12.5px] text-[#526480]">
+                    <div className="tf-card p-6 text-center text-[12.5px] text-[#52525B]">
                       Verifying account on TRANSFER...
                     </div>
                   ) : matchedVendor ? (
                     <div className="tf-card p-3.5">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="flex items-center gap-1 text-[13.5px] font-bold text-[#07142B]">
+                          <p className="flex items-center gap-1 text-[13.5px] font-bold text-[#09090B]">
                             {matchedVendor.fullName}
                             <BadgeCheck className="h-3.5 w-3.5 text-[#059669]" />
                           </p>
                           <p className="font-mono-code mt-0.5 text-[11px] font-semibold text-[#52525B]">
                             TRANSFER Acct: {matchedVendor.accountNumber}
                           </p>
-                          <p className="font-mono-code text-[10.5px] text-[#526480]">
+                          <p className="font-mono-code text-[10.5px] text-[#52525B]">
                             Phone: {matchedVendor.phone}
                           </p>
                         </div>

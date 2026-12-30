@@ -2,17 +2,17 @@
 
 @layer base {
   :root {
-    --tf-ink: #07142B;
-    --tf-navy: #0B2249;
-    --tf-navy-mid: #13346B;
-    --tf-slate: #526480;
-    --tf-bg: #F3F6FB;
+    --tf-ink: #09090B;
+    --tf-carbon: #141418;
+    --tf-crimson: #B91C1C;
+    --tf-crimson-deep: #7F1D1D;
+    --tf-ruby: #DC2626;
+    --tf-slate: #52525B;
+    --tf-bg: #F6F5F6;
     --tf-card: #FFFFFF;
-    --tf-border: #DCE5F2;
-    --tf-yellow: #FACC15;
-    --tf-yellow-deep: #CA8A04;
+    --tf-border: #E6E2E3;
     --tf-emerald: #10B981;
-    --tf-red: #EF4444;
+    --tf-amber: #D97706;
   }
 
   * {
@@ -21,8 +21,8 @@
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #08152E;
-    color: #07142B;
+    background-color: #09090B;
+    color: #09090B;
     margin: 0;
     padding: 0;
     -webkit-font-smoothing: antialiased;
@@ -43,14 +43,14 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Crisp White Surface Card on Soft Ice-Blue Canvas */
+/* Crisp White Surface Card with Subtle Carbon-Crimson Shadow */
 .tf-card {
   background: #ffffff;
-  border: 1px solid rgba(11, 34, 73, 0.08);
+  border: 1px solid rgba(9, 9, 11, 0.075);
   border-radius: 22px;
   box-shadow:
-    0 1px 2px rgba(7, 20, 43, 0.04),
-    0 10px 26px -10px rgba(11, 34, 73, 0.09);
+    0 1px 2px rgba(9, 9, 11, 0.04),
+    0 10px 26px -10px rgba(127, 29, 29, 0.09);
 }
 
 .tf-card-interactive {
@@ -59,75 +59,63 @@
     border-color 0.2s ease;
 }
 .tf-card-interactive:hover {
-  border-color: rgba(234, 179, 8, 0.45);
+  border-color: rgba(185, 28, 28, 0.32);
   box-shadow:
-    0 4px 10px rgba(7, 20, 43, 0.05),
-    0 16px 32px -12px rgba(11, 34, 73, 0.16);
+    0 4px 10px rgba(9, 9, 11, 0.06),
+    0 16px 32px -12px rgba(185, 28, 28, 0.16);
 }
 
-/* Signature Midnight Dark Blue Balance Card with Subtle Warm Yellow Sheen */
+/* Signature Obsidian Black & Deep Crimson Metal Balance Card */
 .tf-metal-card {
   background:
-    radial-gradient(105% 95% at 96% 4%, rgba(250, 204, 21, 0.22) 0%, rgba(234, 179, 8, 0.05) 38%, rgba(7, 20, 43, 0) 68%),
-    radial-gradient(90% 90% at 4% 100%, rgba(30, 64, 138, 0.45) 0%, rgba(7, 20, 43, 0) 60%),
-    linear-gradient(148deg, #07142B 0%, #0C2550 56%, #143770 100%);
+    radial-gradient(110% 95% at 96% 2%, rgba(220, 38, 38, 0.42) 0%, rgba(127, 29, 29, 0.16) 40%, rgba(9, 9, 11, 0) 70%),
+    radial-gradient(90% 90% at 2% 100%, rgba(153, 27, 27, 0.32) 0%, rgba(9, 9, 11, 0) 60%),
+    linear-gradient(148deg, #09090B 0%, #160A0C 52%, #2B0B0F 100%);
   box-shadow:
-    inset 0 1px 0 rgba(250, 204, 21, 0.22),
-    0 24px 48px -18px rgba(7, 20, 43, 0.65);
+    inset 0 1px 0 rgba(248, 113, 113, 0.22),
+    0 24px 48px -18px rgba(69, 10, 10, 0.72);
 }
 
-/* Dark Blue & Subtle Yellow Auth Hero */
+/* Deep Red & Obsidian Black Auth Hero */
 .tf-auth-hero {
   background:
-    radial-gradient(110% 100% at 96% 6%, rgba(250, 204, 21, 0.22) 0%, rgba(234, 179, 8, 0.04) 40%, rgba(7, 20, 43, 0) 68%),
-    radial-gradient(85% 90% at 4% 100%, rgba(29, 78, 168, 0.35) 0%, rgba(7, 20, 43, 0) 60%),
-    linear-gradient(150deg, #07142B 0%, #0B2249 58%, #13346B 100%);
+    radial-gradient(115% 100% at 96% 4%, rgba(220, 38, 38, 0.4) 0%, rgba(127, 29, 29, 0.12) 42%, rgba(9, 9, 11, 0) 70%),
+    radial-gradient(85% 90% at 4% 100%, rgba(153, 27, 27, 0.28) 0%, rgba(9, 9, 11, 0) 58%),
+    linear-gradient(150deg, #09090B 0%, #180A0C 56%, #310B10 100%);
   box-shadow:
-    inset 0 1px 0 rgba(250, 204, 21, 0.2),
-    0 20px 42px -16px rgba(7, 20, 43, 0.58);
+    inset 0 1px 0 rgba(248, 113, 113, 0.2),
+    0 20px 42px -16px rgba(69, 10, 10, 0.65);
 }
 
-/* Deep Dark Blue Modal Header */
+/* Deep Crimson-Carbon Modal Header */
 .tf-modal-header {
   background:
-    radial-gradient(100% 120% at 95% 0%, rgba(250, 204, 21, 0.18) 0%, rgba(7, 20, 43, 0) 58%),
-    linear-gradient(135deg, #07142B 0%, #0B2249 62%, #13346B 100%);
+    radial-gradient(100% 120% at 95% 0%, rgba(220, 38, 38, 0.32) 0%, rgba(9, 9, 11, 0) 60%),
+    linear-gradient(135deg, #09090B 0%, #1B090C 58%, #450A0A 100%);
 }
 
-/* Primary Deep Dark Blue Action Button with Subtle Yellow Border Highlight */
+/* Primary Deep Red Action Button */
 .tf-btn-primary,
-.tf-btn-emerald {
-  background: linear-gradient(135deg, #0B2249 0%, #153B7A 100%);
+.tf-btn-emerald,
+.tf-btn-crimson {
+  background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+  color: #ffffff;
   box-shadow:
-    inset 0 1px 0 rgba(250, 204, 21, 0.28),
-    0 10px 22px -8px rgba(7, 20, 43, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 22px -8px rgba(185, 28, 28, 0.6);
   transition: transform 0.15s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
 .tf-btn-primary:hover:not(:disabled),
-.tf-btn-emerald:hover:not(:disabled) {
-  filter: brightness(1.1);
+.tf-btn-emerald:hover:not(:disabled),
+.tf-btn-crimson:hover:not(:disabled) {
+  filter: brightness(1.08);
   box-shadow:
-    inset 0 1px 0 rgba(250, 204, 21, 0.4),
-    0 14px 26px -8px rgba(11, 34, 73, 0.62);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 14px 26px -8px rgba(220, 38, 38, 0.65);
 }
 .tf-btn-primary:active:not(:disabled),
-.tf-btn-emerald:active:not(:disabled) {
-  transform: scale(0.985);
-}
-
-/* Subtle Warm Yellow Accent CTA (Used on Dark Blue Hero Cards) */
-.tf-btn-yellow {
-  background: linear-gradient(135deg, #FDE047 0%, #FACC15 58%, #EAB308 100%);
-  color: #07142B;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 10px 22px -8px rgba(250, 204, 21, 0.45);
-  transition: transform 0.15s ease, filter 0.16s ease;
-}
-.tf-btn-yellow:hover:not(:disabled) {
-  filter: brightness(1.04);
-}
-.tf-btn-yellow:active:not(:disabled) {
+.tf-btn-emerald:active:not(:disabled),
+.tf-btn-crimson:active:not(:disabled) {
   transform: scale(0.985);
 }
 
@@ -136,19 +124,19 @@
   transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
 .tf-input:focus {
-  border-color: #0B2249;
+  border-color: #B91C1C;
   background-color: #ffffff;
-  box-shadow: 0 0 0 4px rgba(11, 34, 73, 0.1);
+  box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.12);
   outline: none;
 }
 
-/* Deep Midnight Dark Blue Floating Pill Bottom Dock */
+/* Jet-Black Floating Pill Bottom Dock with Deep Red Rim */
 .tf-floating-dock {
-  background: rgba(7, 20, 43, 0.94);
-  border: 1px solid rgba(250, 204, 21, 0.18);
+  background: rgba(9, 9, 11, 0.95);
+  border: 1px solid rgba(220, 38, 38, 0.26);
   box-shadow:
-    0 14px 36px -8px rgba(7, 20, 43, 0.48),
-    0 2px 6px rgba(7, 20, 43, 0.2);
+    0 14px 36px -8px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(127, 29, 29, 0.22);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }

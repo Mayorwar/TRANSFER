@@ -6,15 +6,15 @@ import {
   Send,
   SmartphoneNfc,
   ShieldCheck,
-  Hash,
+  Radio,
   TrendingUp,
   Lock,
   ChevronRight,
   ArrowUpRight,
   ArrowDownLeft,
-  ShieldAlert,
+  Radar,
   CheckCircle2,
-  Users,
+  Vault,
   X,
   History,
   FileText,
@@ -105,38 +105,38 @@ export const HomeTab: React.FC<Props> = ({
 
   return (
     <div className="space-y-5 pb-4">
-      {/* 1. Signature Midnight Dark Blue & Slightly Yellow Balance Card */}
+      {/* 1. Signature Obsidian Black & Deep Red Balance Card */}
       <section className="tf-metal-card relative overflow-hidden rounded-[30px] p-5.5 text-white">
-        {/* Subtle warm-yellow metallic arcs */}
-        <div className="pointer-events-none absolute -top-16 -right-14 h-48 w-48 rounded-full border border-yellow-300/18" />
-        <div className="pointer-events-none absolute -top-8 -right-6 h-30 w-30 rounded-full border border-yellow-200/14" />
+        {/* Subtle crimson metallic arcs */}
+        <div className="pointer-events-none absolute -top-16 -right-14 h-48 w-48 rounded-full border border-red-500/22" />
+        <div className="pointer-events-none absolute -top-8 -right-6 h-30 w-30 rounded-full border border-red-400/18" />
 
         <div className="relative flex items-center justify-between gap-2">
           <button
             onClick={copyAccountNumber}
-            className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 font-mono-code text-[11px] font-semibold text-white ring-1 ring-yellow-300/25 backdrop-blur-xs transition hover:bg-white/18 active:scale-95"
+            className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 font-mono-code text-[11px] font-semibold text-white ring-1 ring-red-400/25 backdrop-blur-xs transition hover:bg-white/18 active:scale-95"
           >
-            <CheckCircle2 className="h-3.5 w-3.5 text-[#FACC15]" />
+            <CheckCircle2 className="h-3.5 w-3.5 text-red-400" />
             <span>{copiedAcct ? 'Copied ✓' : formattedAcct}</span>
-            {!copiedAcct && <Copy className="h-3 w-3 text-[#FACC15]" />}
+            {!copiedAcct && <Copy className="h-3 w-3 text-red-400" />}
           </button>
 
           <button
             onClick={() => setHistorySheetOpen(true)}
             className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white ring-1 ring-white/15 backdrop-blur-xs transition hover:bg-white/18 active:scale-95"
           >
-            <History className="h-3 w-3 text-[#FACC15]" />
+            <History className="h-3 w-3 text-red-400" />
             History
             <ChevronRight className="h-3 w-3 text-white/75" />
           </button>
         </div>
 
         <div className="relative mt-5">
-          <div className="flex items-center gap-1.5 text-[12px] font-medium text-blue-100/75">
+          <div className="flex items-center gap-1.5 text-[12px] font-medium text-zinc-300/80">
             <span>Available Balance</span>
             <button
               onClick={toggleHideBalance}
-              className="rounded-full p-1 text-blue-100/75 transition hover:bg-white/15 hover:text-white"
+              className="rounded-full p-1 text-zinc-300/80 transition hover:bg-white/15 hover:text-white"
               aria-label="Toggle balance visibility"
             >
               {state.hideBalance ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
@@ -145,7 +145,7 @@ export const HomeTab: React.FC<Props> = ({
           <div className="tabular-nums font-display mt-1 text-[36px] font-extrabold leading-none tracking-tight text-white">
             {state.hideBalance ? '₦ ••••••••' : formatNaira(state.balance, true)}
           </div>
-          <p className="mt-2 text-[10.5px] font-medium text-yellow-200/85">
+          <p className="mt-2 text-[10.5px] font-medium text-red-200/80">
             Tier 3 Verified • Tap account number above to receive money
           </p>
         </div>
@@ -153,7 +153,7 @@ export const HomeTab: React.FC<Props> = ({
         <div className="relative mt-5 grid grid-cols-2 gap-2.5">
           <button
             onClick={onOpenSend}
-            className="tf-btn-yellow flex items-center justify-center gap-2 rounded-2xl py-3.5 text-[13.5px] font-extrabold text-[#07142B]"
+            className="tf-btn-crimson flex items-center justify-center gap-2 rounded-2xl py-3.5 text-[13.5px] font-extrabold text-white"
           >
             <Send className="h-4 w-4" />
             Send Money
@@ -162,37 +162,41 @@ export const HomeTab: React.FC<Props> = ({
             onClick={() => onNavigate('pay')}
             className="flex items-center justify-center gap-2 rounded-2xl bg-white/12 py-3.5 text-[13.5px] font-bold text-white ring-1 ring-white/18 backdrop-blur-xs transition hover:bg-white/20 active:scale-[0.98]"
           >
-            <SmartphoneNfc className="h-4 w-4 text-[#FACC15]" />
+            <SmartphoneNfc className="h-4 w-4 text-red-400" />
             SoftPOS Tap
           </button>
         </div>
       </section>
 
-      {/* 2. Crisp Dark Blue & Subtle Yellow Quick Actions */}
+      {/* 2. Real-Time Fintech Quick Actions (Vault, Shield, *955# Signal, Scam Radar) */}
       <section className="tf-card grid grid-cols-4 gap-1 p-2.5">
         {[
           {
             label: 'Vaults',
-            icon: Users,
-            bg: 'bg-[#0B2249]/8 text-[#0B2249] ring-[#0B2249]/15',
+            icon: Vault,
+            bg: 'bg-[#09090B] text-white ring-black/15',
+            dot: 'bg-red-500',
             onClick: () => onNavigate('vaults'),
           },
           {
             label: 'Shield',
             icon: ShieldCheck,
-            bg: 'bg-yellow-50 text-[#CA8A04] ring-yellow-400/35',
+            bg: 'bg-red-50 text-[#B91C1C] ring-red-500/20',
+            dot: 'bg-emerald-500',
             onClick: () => onNavigate('shield'),
           },
           {
             label: '*955#',
-            icon: Hash,
-            bg: 'bg-blue-50 text-[#13346B] ring-blue-900/12',
+            icon: Radio,
+            bg: 'bg-zinc-100 text-[#09090B] ring-black/10',
+            dot: 'bg-red-500',
             onClick: onOpenUssd,
           },
           {
             label: 'Verify',
-            icon: ShieldAlert,
-            bg: 'bg-emerald-50 text-[#059669] ring-emerald-500/20',
+            icon: Radar,
+            bg: 'bg-gradient-to-br from-[#DC2626] to-[#991B1B] text-white ring-red-700/25',
+            dot: 'bg-emerald-400',
             onClick: onOpenScamChecker,
           },
         ].map((item) => {
@@ -201,14 +205,17 @@ export const HomeTab: React.FC<Props> = ({
             <button
               key={item.label}
               onClick={item.onClick}
-              className="group flex flex-col items-center justify-center gap-1.5 rounded-2xl py-2 transition hover:bg-[#F3F6FB] active:scale-95"
+              className="group flex flex-col items-center justify-center gap-1.5 rounded-2xl py-2 transition hover:bg-[#F6F5F6] active:scale-95"
             >
               <div
-                className={`flex h-11 w-11 items-center justify-center rounded-2xl ring-1 transition-transform group-hover:scale-105 ${item.bg}`}
+                className={`relative flex h-11.5 w-11.5 items-center justify-center rounded-2xl ring-1 transition-transform group-hover:scale-105 ${item.bg}`}
               >
                 <Icon className="h-5 w-5" />
+                <span
+                  className={`absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white ${item.dot}`}
+                />
               </div>
-              <span className="text-[11px] font-bold text-[#07142B]">{item.label}</span>
+              <span className="text-[11px] font-bold text-[#09090B]">{item.label}</span>
             </button>
           );
         })}
@@ -216,11 +223,11 @@ export const HomeTab: React.FC<Props> = ({
 
       {/* 3. Neat Overview Card */}
       <section>
-        <p className="mb-2 px-1 text-[11px] font-bold tracking-wider text-[#526480] uppercase">
+        <p className="mb-2 px-1 text-[11px] font-bold tracking-wider text-[#52525B] uppercase">
           Overview
         </p>
 
-        <div className="tf-card divide-y divide-slate-100 overflow-hidden">
+        <div className="tf-card divide-y divide-zinc-100 overflow-hidden">
           {/* Row A: Anti-Inflation Round-Up */}
           <div className="p-4">
             <div className="flex items-center justify-between gap-3">
@@ -228,14 +235,14 @@ export const HomeTab: React.FC<Props> = ({
                 onClick={() => setRoundUpOpen((s) => !s)}
                 className="flex min-w-0 flex-1 items-center gap-3 text-left"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-yellow-50 text-[#CA8A04] ring-1 ring-yellow-400/35">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-[#B91C1C] ring-1 ring-red-500/15">
                   <TrendingUp className="h-4.5 w-4.5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold text-[#526480]">
-                    Anti-Inflation Round-Up (Optional) • <span className="text-[#CA8A04]">18.5% p.a.</span>
+                  <p className="text-[11px] font-semibold text-[#52525B]">
+                    Anti-Inflation Round-Up (Optional) • <span className="text-[#B91C1C]">18.5% p.a.</span>
                   </p>
-                  <p className="tabular-nums mt-0.5 text-[13px] leading-snug font-bold text-[#07142B]">
+                  <p className="tabular-nums mt-0.5 text-[13px] leading-snug font-bold text-[#09090B]">
                     {state.roundUpEnabled
                       ? `${formatNaira(state.roundUpSaved)} saved automatically this month`
                       : state.roundUpSaved > 0
@@ -250,27 +257,27 @@ export const HomeTab: React.FC<Props> = ({
                 aria-checked={state.roundUpEnabled}
                 onClick={toggleRoundUp}
                 className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-                  state.roundUpEnabled ? 'bg-[#0B2249]' : 'bg-slate-300'
+                  state.roundUpEnabled ? 'bg-[#B91C1C]' : 'bg-zinc-300'
                 }`}
                 aria-label="Toggle auto round-up"
               >
                 <span
-                  className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full shadow-xs transition-transform ${
-                    state.roundUpEnabled ? 'translate-x-5 bg-[#FACC15]' : 'translate-x-0 bg-white'
+                  className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-xs transition-transform ${
+                    state.roundUpEnabled ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
               </button>
             </div>
 
             {roundUpOpen && (
-              <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                <span className="text-[11.5px] text-[#526480]">Boost T-Bill Shield:</span>
+              <div className="mt-3 flex items-center justify-between gap-2 border-t border-zinc-100 pt-3">
+                <span className="text-[11.5px] text-[#52525B]">Boost T-Bill Shield:</span>
                 <div className="flex gap-1.5">
                   {[1000, 2500].map((amt) => (
                     <button
                       key={amt}
                       onClick={() => boostRoundUp(amt)}
-                      className="tabular-nums rounded-full bg-[#0B2249] px-3 py-1 text-[11.5px] font-bold text-[#FACC15] transition active:scale-95"
+                      className="tabular-nums rounded-full bg-[#09090B] px-3 py-1 text-[11.5px] font-bold text-red-400 transition active:scale-95"
                     >
                       +{formatNaira(amt)}
                     </button>
@@ -284,36 +291,36 @@ export const HomeTab: React.FC<Props> = ({
           {primaryVault ? (
             <button
               onClick={() => onNavigate('vaults')}
-              className="block w-full p-4 text-left transition hover:bg-blue-50/40 active:scale-[0.995]"
+              className="block w-full p-4 text-left transition hover:bg-red-50/35 active:scale-[0.995]"
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#0B2249] text-[#FACC15] shadow-xs">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#09090B] text-red-400 shadow-xs">
                     <Lock className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-semibold text-[#526480]">
+                    <p className="text-[11px] font-semibold text-[#52525B]">
                       Active Vault • {paidMembers}/{primaryVault.members.length} paid
                     </p>
-                    <p className="truncate text-[13.5px] font-bold text-[#07142B]">{primaryVault.name}</p>
+                    <p className="truncate text-[13.5px] font-bold text-[#09090B]">{primaryVault.name}</p>
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-1.5 text-right">
                   <div>
-                    <p className="tabular-nums text-[13.5px] font-extrabold text-[#07142B]">
+                    <p className="tabular-nums text-[13.5px] font-extrabold text-[#09090B]">
                       {formatNaira(primaryVault.collectedAmount)}
                     </p>
-                    <p className="tabular-nums text-[10.5px] text-[#526480]">
+                    <p className="tabular-nums text-[10.5px] text-[#52525B]">
                       of {formatNaira(primaryVault.targetAmount)}
                     </p>
                   </div>
-                  <ChevronRight className="h-4 w-4 text-slate-400" />
+                  <ChevronRight className="h-4 w-4 text-zinc-400" />
                 </div>
               </div>
 
-              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-zinc-100">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#0B2249] via-[#153B7A] to-[#EAB308] transition-all duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-[#09090B] via-[#991B1B] to-[#DC2626] transition-all duration-500"
                   style={{ width: `${vaultPct}%` }}
                 />
               </div>
@@ -321,18 +328,18 @@ export const HomeTab: React.FC<Props> = ({
           ) : (
             <button
               onClick={() => onNavigate('vaults')}
-              className="flex w-full items-center justify-between gap-3 p-4 text-left transition hover:bg-blue-50/40"
+              className="flex w-full items-center justify-between gap-3 p-4 text-left transition hover:bg-red-50/35"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#0B2249]/8 text-[#0B2249]">
-                  <Users className="h-4.5 w-4.5" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#09090B] text-white">
+                  <Vault className="h-4.5 w-4.5" />
                 </div>
                 <div>
-                  <p className="text-[13px] font-bold text-[#07142B]">No Group Vaults Yet</p>
-                  <p className="text-[11px] text-[#526480]">Create an Ajo Circle or Target Pool</p>
+                  <p className="text-[13px] font-bold text-[#09090B]">No Group Vaults Yet</p>
+                  <p className="text-[11px] text-[#52525B]">Create an Ajo Circle or Target Pool</p>
                 </div>
               </div>
-              <ChevronRight className="h-4 w-4 text-slate-400" />
+              <ChevronRight className="h-4 w-4 text-zinc-400" />
             </button>
           )}
         </div>
@@ -341,13 +348,13 @@ export const HomeTab: React.FC<Props> = ({
       {/* 4. Transaction History */}
       <section className="space-y-2.5">
         <div className="flex items-center justify-between px-1">
-          <p className="text-[11px] font-bold tracking-wider text-[#526480] uppercase">
+          <p className="text-[11px] font-bold tracking-wider text-[#52525B] uppercase">
             Transaction History
           </p>
           {filteredActivities.length > 5 && (
             <button
               onClick={() => setShowAllActivity((v) => !v)}
-              className="text-[11.5px] font-bold text-[#0B2249] underline decoration-yellow-400 decoration-2 underline-offset-2"
+              className="text-[11.5px] font-bold text-[#B91C1C]"
             >
               {showAllActivity ? 'Show less' : `See all (${filteredActivities.length})`}
             </button>
@@ -355,16 +362,16 @@ export const HomeTab: React.FC<Props> = ({
         </div>
 
         {/* Total / In / Out Interactive Summary Bar */}
-        <div className="tf-card grid grid-cols-3 divide-x divide-slate-100 overflow-hidden">
+        <div className="tf-card grid grid-cols-3 divide-x divide-zinc-100 overflow-hidden">
           <button
             onClick={() => setTxFilter('all')}
             className={`px-3 py-2.5 text-left transition ${
               txFilter === 'all'
-                ? 'bg-[#07142B] text-white'
-                : 'bg-white text-[#07142B] hover:bg-blue-50/50'
+                ? 'bg-[#09090B] text-white'
+                : 'bg-white text-[#09090B] hover:bg-zinc-50'
             }`}
           >
-            <p className={`text-[10px] font-semibold uppercase ${txFilter === 'all' ? 'text-[#FACC15]' : 'text-[#526480]'}`}>
+            <p className={`text-[10px] font-semibold uppercase ${txFilter === 'all' ? 'text-red-400' : 'text-[#52525B]'}`}>
               Total
             </p>
             <p className="tabular-nums mt-0.5 truncate text-[12.5px] font-extrabold">
@@ -377,10 +384,10 @@ export const HomeTab: React.FC<Props> = ({
             className={`px-3 py-2.5 text-left transition ${
               txFilter === 'in'
                 ? 'bg-[#059669] text-white'
-                : 'bg-white text-[#07142B] hover:bg-emerald-50/50'
+                : 'bg-white text-[#09090B] hover:bg-emerald-50/50'
             }`}
           >
-            <p className={`text-[10px] font-semibold uppercase ${txFilter === 'in' ? 'text-emerald-100' : 'text-[#526480]'}`}>
+            <p className={`text-[10px] font-semibold uppercase ${txFilter === 'in' ? 'text-emerald-100' : 'text-[#52525B]'}`}>
               In
             </p>
             <p
@@ -396,11 +403,11 @@ export const HomeTab: React.FC<Props> = ({
             onClick={() => setTxFilter('out')}
             className={`px-3 py-2.5 text-left transition ${
               txFilter === 'out'
-                ? 'bg-[#0B2249] text-white'
-                : 'bg-white text-[#07142B] hover:bg-blue-50/50'
+                ? 'bg-gradient-to-br from-[#DC2626] to-[#991B1B] text-white'
+                : 'bg-white text-[#09090B] hover:bg-red-50/50'
             }`}
           >
-            <p className={`text-[10px] font-semibold uppercase ${txFilter === 'out' ? 'text-[#FACC15]' : 'text-[#526480]'}`}>
+            <p className={`text-[10px] font-semibold uppercase ${txFilter === 'out' ? 'text-red-100' : 'text-[#52525B]'}`}>
               Out
             </p>
             <p className="tabular-nums mt-0.5 truncate text-[12.5px] font-extrabold">
@@ -411,7 +418,7 @@ export const HomeTab: React.FC<Props> = ({
 
         <div className="tf-card divide-y divide-slate-100 overflow-hidden">
           {visibleActivities.length === 0 ? (
-            <div className="p-6 text-center text-[12.5px] text-[#526480]">
+            <div className="p-6 text-center text-[12.5px] text-[#52525B]">
               No transactions in this category yet.
             </div>
           ) : (
@@ -430,7 +437,7 @@ export const HomeTab: React.FC<Props> = ({
                         ? 'bg-emerald-50 text-[#059669]'
                         : isLocked
                         ? 'bg-amber-50 text-amber-700'
-                        : 'bg-zinc-100 text-[#07142B]'
+                        : 'bg-zinc-100 text-[#09090B]'
                     }`}
                   >
                     {isCredit ? (
@@ -443,14 +450,14 @@ export const HomeTab: React.FC<Props> = ({
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13px] font-semibold text-[#07142B]">{item.title}</p>
-                    <p className="truncate text-[11px] text-[#526480]">{item.subtitle}</p>
+                    <p className="truncate text-[13px] font-semibold text-[#09090B]">{item.title}</p>
+                    <p className="truncate text-[11px] text-[#52525B]">{item.subtitle}</p>
                   </div>
 
                   <div className="shrink-0 text-right">
                     <p
                       className={`tabular-nums text-[13px] font-bold ${
-                        isCredit ? 'text-[#059669]' : isLocked ? 'text-amber-700' : 'text-[#07142B]'
+                        isCredit ? 'text-[#059669]' : isLocked ? 'text-amber-700' : 'text-[#09090B]'
                       }`}
                     >
                       {isCredit ? '+' : isLocked ? '' : '-'}
@@ -469,8 +476,8 @@ export const HomeTab: React.FC<Props> = ({
       {selectedTx && (
         <ModalPortal>
           <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4">
-            <div className="animate-sheet-up w-full max-w-[430px] overflow-hidden rounded-t-3xl bg-[#F3F6FB] shadow-2xl sm:rounded-3xl">
-              <div className="flex items-center justify-between bg-[#0B2249] px-5 py-4 text-white">
+            <div className="animate-sheet-up w-full max-w-[430px] overflow-hidden rounded-t-3xl bg-[#F6F5F6] shadow-2xl sm:rounded-3xl">
+              <div className="flex items-center justify-between bg-[#09090B] px-5 py-4 text-white">
                 <div>
                   <h3 className="text-[15px] font-bold">Transaction Receipt</h3>
                   <p className="text-[11px] text-[#34D399]">Verified • {state.brand} Ledger</p>
@@ -491,26 +498,26 @@ export const HomeTab: React.FC<Props> = ({
                       ? 'Funds Locked'
                       : 'Debit Settled'}
                   </span>
-                  <p className="tabular-nums font-display mt-2 text-[30px] font-extrabold text-[#07142B]">
+                  <p className="tabular-nums font-display mt-2 text-[30px] font-extrabold text-[#09090B]">
                     {selectedTx.direction === 'credit' ? '+' : selectedTx.direction === 'debit' ? '-' : ''}
                     {formatNaira(selectedTx.amount)}
                   </p>
-                  <p className="mt-1 text-[13px] font-semibold text-[#07142B]">{selectedTx.title}</p>
-                  <p className="text-[11.5px] text-[#526480]">{selectedTx.subtitle}</p>
+                  <p className="mt-1 text-[13px] font-semibold text-[#09090B]">{selectedTx.title}</p>
+                  <p className="text-[11.5px] text-[#52525B]">{selectedTx.subtitle}</p>
                 </div>
 
                 <div className="tf-card divide-y divide-slate-100 text-[12.5px]">
                   <div className="flex justify-between px-4 py-3">
-                    <span className="text-[#526480]">Status</span>
+                    <span className="text-[#52525B]">Status</span>
                     <span className="font-bold text-[#059669]">Completed ✓</span>
                   </div>
                   <div className="flex justify-between px-4 py-3">
-                    <span className="text-[#526480]">Time</span>
-                    <span className="font-semibold text-[#07142B]">{selectedTx.timestamp}</span>
+                    <span className="text-[#52525B]">Time</span>
+                    <span className="font-semibold text-[#09090B]">{selectedTx.timestamp}</span>
                   </div>
                   <div className="flex justify-between px-4 py-3">
-                    <span className="text-[#526480]">Reference</span>
-                    <span className="font-mono-code font-bold text-[#07142B]">
+                    <span className="text-[#52525B]">Reference</span>
+                    <span className="font-mono-code font-bold text-[#09090B]">
                       {selectedTx.id.toUpperCase().slice(0, 12)}
                     </span>
                   </div>
@@ -547,11 +554,11 @@ export const HomeTab: React.FC<Props> = ({
                       const file = downloadReceiptPdf(txReceipt);
                       pushToast('PDF Receipt Downloaded', file, 'success');
                     }}
-                    className="flex items-center justify-center gap-1.5 rounded-2xl bg-[#0B2249] py-3 text-[12px] font-bold text-white transition hover:bg-[#13346B] active:scale-[0.98]"
+                    className="flex items-center justify-center gap-1.5 rounded-2xl bg-[#09090B] py-3 text-[12px] font-bold text-white transition hover:bg-zinc-800 active:scale-[0.98]"
                   >
-                    <FileText className="h-3.5 w-3.5 text-[#FACC15]" />
+                    <FileText className="h-3.5 w-3.5 text-red-400" />
                     PDF Receipt
-                    <Download className="h-3 w-3 text-blue-200/75" />
+                    <Download className="h-3 w-3 text-zinc-400" />
                   </button>
                   <button
                     type="button"
@@ -584,9 +591,9 @@ export const HomeTab: React.FC<Props> = ({
                     }}
                     className="tf-btn-primary flex items-center justify-center gap-1.5 rounded-2xl py-3 text-[12px] font-bold text-white"
                   >
-                    <ImageIcon className="h-3.5 w-3.5 text-blue-100" />
+                    <ImageIcon className="h-3.5 w-3.5 text-red-100" />
                     Image (PNG)
-                    <Download className="h-3 w-3 text-blue-100" />
+                    <Download className="h-3 w-3 text-red-100" />
                   </button>
                 </div>
               </div>

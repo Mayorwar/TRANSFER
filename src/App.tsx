@@ -1,11 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
   Home,
-  Users,
+  Vault,
   ShieldCheck,
   CalendarClock,
   SmartphoneNfc,
-  ShieldAlert,
+  Radar,
   LogOut,
   Loader2,
 } from 'lucide-react';
@@ -26,7 +26,7 @@ import { FaceVerificationScreen } from './components/auth/FaceVerificationScreen
 
 const NAV_TABS: { id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'home', label: 'Home', icon: Home },
-  { id: 'vaults', label: 'Vaults', icon: Users },
+  { id: 'vaults', label: 'Vaults', icon: Vault },
   { id: 'shield', label: 'Shield', icon: ShieldCheck },
   { id: 'family', label: 'Auto-Drip', icon: CalendarClock },
   { id: 'pay', label: 'Pay', icon: SmartphoneNfc },
@@ -70,22 +70,22 @@ export default function App() {
   const initials = getInitials(currentUser?.fullName);
 
   return (
-    <div className="min-h-screen w-full bg-[#08152E] sm:flex sm:items-center sm:justify-center sm:bg-[radial-gradient(ellipse_at_top_right,_rgba(250,204,21,0.14)_0%,_#0B2046_38%,_#061126_100%)] sm:p-5">
-      {/* Midnight Dark Blue & Slightly Yellow Mobile Banking Shell */}
-      <div className="relative flex min-h-screen w-full max-w-[430px] flex-col bg-[#F3F6FB] sm:h-[860px] sm:max-h-[93vh] sm:min-h-0 sm:overflow-hidden sm:rounded-[42px] sm:border sm:border-yellow-300/20 sm:ring-1 sm:ring-white/10 sm:shadow-[0_36px_96px_-20px_rgba(2,8,23,0.75)]">
+    <div className="min-h-screen w-full bg-[#09090B] sm:flex sm:items-center sm:justify-center sm:bg-[radial-gradient(ellipse_at_top_right,_rgba(185,28,28,0.34)_0%,_#14090B_38%,_#070709_100%)] sm:p-5">
+      {/* Deep Red & Black Executive Mobile Banking Frame */}
+      <div className="relative flex min-h-screen w-full max-w-[430px] flex-col bg-[#F6F5F6] sm:h-[860px] sm:max-h-[93vh] sm:min-h-0 sm:overflow-hidden sm:rounded-[42px] sm:border sm:border-red-500/20 sm:ring-1 sm:ring-white/10 sm:shadow-[0_36px_96px_-20px_rgba(0,0,0,0.85)]">
         <ToastStack />
 
         {/* Checking Session Splash */}
         {authStage === 'checking' && (
           <div className="flex flex-1 flex-col items-center justify-center gap-3.5 p-8 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0B2249] text-[#FACC15] shadow-lg shadow-blue-950/30 ring-1 ring-yellow-400/30">
-              <Loader2 className="h-6 w-6 animate-spin" />
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#09090B] to-[#7F1D1D] text-white shadow-lg shadow-red-950/35 ring-1 ring-red-500/30">
+              <Loader2 className="h-6 w-6 animate-spin text-red-400" />
             </div>
             <div>
-              <p className="font-display text-[15px] font-extrabold tracking-[0.1em] text-[#07142B]">
+              <p className="font-display text-[15px] font-extrabold tracking-[0.1em] text-[#09090B]">
                 TRANSFER
               </p>
-              <p className="mt-0.5 text-[12px] font-medium text-[#526480]">
+              <p className="mt-0.5 text-[12px] font-medium text-[#52525B]">
                 Connecting securely to your account...
               </p>
             </div>
@@ -109,27 +109,27 @@ export default function App() {
         {/* Authenticated Realtime Banking App */}
         {authStage === 'authenticated' && (
           <>
-            <header className="z-30 flex shrink-0 items-center justify-between border-b border-[#0B2249]/8 bg-white/88 px-4.5 py-3.5 backdrop-blur-xl">
+            <header className="z-30 flex shrink-0 items-center justify-between border-b border-black/[0.06] bg-white/90 px-4.5 py-3.5 backdrop-blur-xl">
               <button
                 onClick={() => setActiveTab('home')}
                 className="flex items-center gap-2.5 text-left transition active:scale-[0.98]"
               >
-                <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#07142B] to-[#13346B] font-display text-[13px] font-extrabold text-[#FACC15] shadow-md shadow-blue-950/25 ring-1 ring-yellow-400/30">
+                <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#09090B] via-[#1C0A0D] to-[#991B1B] font-display text-[13px] font-extrabold text-white shadow-md shadow-red-950/25 ring-1 ring-red-500/30">
                   {initials}
                   <span
                     title={isRealtimeConnected ? 'Realtime DB Sync Connected' : 'Syncing...'}
                     className={`absolute -right-0.5 -bottom-0.5 h-3 w-3 rounded-full border-2 border-white ${
-                      isRealtimeConnected ? 'bg-emerald-500' : 'bg-slate-400'
+                      isRealtimeConnected ? 'bg-emerald-500' : 'bg-zinc-400'
                     }`}
                   />
                 </div>
                 <div>
-                  <p className="text-[11px] font-medium text-[#526480]">{getGreeting()},</p>
+                  <p className="text-[11px] font-medium text-[#52525B]">{getGreeting()},</p>
                   <div className="flex items-center gap-1.5">
-                    <span className="font-display text-[15px] font-extrabold leading-tight text-[#07142B]">
+                    <span className="font-display text-[15px] font-extrabold leading-tight text-[#09090B]">
                       {firstName}
                     </span>
-                    <span className="rounded-full bg-[#0B2249] px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-[#FACC15]">
+                    <span className="rounded-full bg-[#09090B] px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-red-400">
                       {state.brand}
                     </span>
                   </div>
@@ -139,17 +139,17 @@ export default function App() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setScamOpen(true)}
-                  className="flex items-center gap-1.5 rounded-full bg-yellow-50 px-3 py-1.5 text-[11.5px] font-bold text-[#0B2249] ring-1 ring-yellow-400/45 transition hover:bg-yellow-100/80 active:scale-95"
-                  title="Scam Checker"
+                  className="flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1.5 text-[11.5px] font-bold text-[#991B1B] ring-1 ring-red-600/20 transition hover:bg-red-100/80 active:scale-95"
+                  title="Real-Time Scam Radar"
                 >
-                  <ShieldAlert className="h-3.5 w-3.5 text-[#CA8A04]" />
+                  <Radar className="h-3.5 w-3.5 text-[#DC2626]" />
                   Verify
                 </button>
                 <button
                   onClick={() => logoutUser()}
                   title="Sign out"
                   aria-label="Sign out"
-                  className="flex h-8.5 w-8.5 items-center justify-center rounded-full bg-[#EEF2F9] text-[#0B2249] ring-1 ring-[#0B2249]/10 transition hover:bg-rose-50 hover:text-rose-600 hover:ring-rose-200 active:scale-95"
+                  className="flex h-8.5 w-8.5 items-center justify-center rounded-full bg-zinc-100 text-[#09090B] ring-1 ring-black/8 transition hover:bg-red-50 hover:text-[#B91C1C] hover:ring-red-200 active:scale-95"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                 </button>
@@ -176,7 +176,7 @@ export default function App() {
               </div>
             </main>
 
-            {/* Dark Blue Floating Pill Bottom Dock with Subtle Yellow Active Pill */}
+            {/* Obsidian Black Floating Pill Bottom Dock with Deep Red Active Pill */}
             <nav
               aria-label="Primary navigation"
               className="pointer-events-none fixed right-0 bottom-0 left-0 z-40 mx-auto w-full max-w-[430px] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:absolute sm:bottom-0 sm:pb-3"
@@ -192,22 +192,22 @@ export default function App() {
                       onClick={() => setActiveTab(tab.id)}
                       className={`group relative flex flex-col items-center justify-center gap-1 rounded-[20px] py-2 transition-all active:scale-95 ${
                         isActive
-                          ? 'bg-[#FACC15] text-[#07142B] shadow-md shadow-yellow-400/25'
-                          : 'text-blue-200/75 hover:bg-white/8 hover:text-white'
+                          ? 'bg-gradient-to-br from-[#DC2626] to-[#991B1B] text-white shadow-md shadow-red-600/35'
+                          : 'text-zinc-400 hover:bg-white/8 hover:text-white'
                       }`}
                     >
                       <div className="relative flex items-center justify-center">
                         <Icon
                           className={`h-[18px] w-[18px] transition-transform ${
-                            isActive ? 'scale-105 stroke-[2.4]' : 'stroke-[1.9] group-hover:scale-105'
+                            isActive ? 'scale-105 stroke-[2.3]' : 'stroke-[1.9] group-hover:scale-105'
                           }`}
                         />
                         {showBadge && (
                           <span
                             className={`absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-extrabold ring-2 ${
                               isActive
-                                ? 'bg-[#07142B] text-[#FACC15] ring-[#FACC15]'
-                                : 'bg-[#FACC15] text-[#07142B] ring-[#07142B]'
+                                ? 'bg-white text-[#991B1B] ring-[#DC2626]'
+                                : 'bg-[#DC2626] text-white ring-[#09090B]'
                             }`}
                           >
                             {activeEscrowCount}
@@ -216,7 +216,7 @@ export default function App() {
                       </div>
                       <span
                         className={`text-[10px] leading-none ${
-                          isActive ? 'font-extrabold text-[#07142B]' : 'font-semibold'
+                          isActive ? 'font-bold text-white' : 'font-semibold'
                         }`}
                       >
                         {tab.label}
