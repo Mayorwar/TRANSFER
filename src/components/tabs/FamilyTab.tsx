@@ -184,14 +184,14 @@ export const FamilyTab: React.FC = () => {
       {/* 1. Clean Header Row with Easy-Click Transactions Button */}
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h2 className="font-display text-[20px] font-extrabold text-[#09090B]">Auto-Drip Vaults</h2>
-          <p className="text-[12px] text-[#71717A]">Locked funds • Auto-paid to bank accounts</p>
+          <h2 className="font-display text-[20px] font-extrabold text-[#0B1226]">Auto-Drip Vaults</h2>
+          <p className="text-[12px] text-[#64748B]">Locked funds • Auto-paid to bank accounts</p>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           {wallet && (
             <button
               onClick={() => setHistorySheetOpen(true)}
-              className="flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-3 py-2 text-[11.5px] font-bold text-[#09090B] shadow-2xs transition hover:border-[#059669] active:scale-95"
+              className="flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-2 text-[11.5px] font-bold text-[#0B1226] shadow-2xs transition hover:border-[#2563EB] active:scale-95"
             >
               <History className="h-3.5 w-3.5 text-[#059669]" />
               Transactions
@@ -199,7 +199,7 @@ export const FamilyTab: React.FC = () => {
           )}
           <button
             onClick={() => setCreateOpen(true)}
-            className="flex items-center gap-1 rounded-full bg-[#09090B] px-3 py-2 text-[11.5px] font-bold text-white transition hover:bg-zinc-800 active:scale-95"
+            className="flex items-center gap-1 rounded-full bg-[#0F1B4C] px-3 py-2 text-[11.5px] font-bold text-white transition hover:bg-[#1E3A8A] active:scale-95"
           >
             <Plus className="h-3.5 w-3.5 text-[#34D399]" />
             New
@@ -212,10 +212,10 @@ export const FamilyTab: React.FC = () => {
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100/80 text-[#059669] ring-4 ring-emerald-50">
             <Lock className="h-6.5 w-6.5" />
           </div>
-          <h3 className="font-display mt-3.5 text-[16px] font-extrabold text-[#09090B]">
+          <h3 className="font-display mt-3.5 text-[16px] font-extrabold text-[#0B1226]">
             Automate Family &amp; Upkeep Vaults
           </h3>
-          <p className="mt-1.5 text-[12px] leading-relaxed text-[#71717A]">
+          <p className="mt-1.5 text-[12px] leading-relaxed text-[#64748B]">
             Lock a fixed budget in a non-withdrawable vault and dispense it automatically daily, weekly, monthly, or
             yearly to any Nigerian bank account.
           </p>
@@ -242,8 +242,8 @@ export const FamilyTab: React.FC = () => {
               }}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition ${
                 active
-                  ? 'bg-[#09090B] text-white'
-                  : 'border border-zinc-200 bg-white text-[#52525B] hover:text-[#09090B]'
+                  ? 'bg-[#0F1B4C] text-white'
+                  : 'border border-slate-200 bg-white text-[#52525B] hover:text-[#0B1226]'
               }`}
             >
               {w.name} • {freqLabel(w.dripFrequency)}
@@ -253,7 +253,7 @@ export const FamilyTab: React.FC = () => {
       </div>
 
       {/* 3. Single Serene Locked Vault Card (No nested boxes!) */}
-      <section className="tf-card divide-y divide-zinc-100 overflow-hidden">
+      <section className="tf-card divide-y divide-slate-100 overflow-hidden">
         {/* Top: Balance & Lock Status */}
         <div className="p-5">
           <div className="flex items-center justify-between text-[11px]">
@@ -261,13 +261,13 @@ export const FamilyTab: React.FC = () => {
               <Lock className="h-3 w-3" />
               Non-Withdrawable Back
             </span>
-            <span className="tabular-nums font-semibold text-[#71717A]">
+            <span className="tabular-nums font-semibold text-[#64748B]">
               {remainingPayouts} {wallet.dripFrequency} left
             </span>
           </div>
 
           <div className="mt-3 flex items-baseline justify-between">
-            <p className="tabular-nums font-display text-[30px] font-extrabold tracking-tight text-[#09090B]">
+            <p className="tabular-nums font-display text-[30px] font-extrabold tracking-tight text-[#0B1226]">
               {formatNaira(wallet.balance)}
             </p>
             <button
@@ -289,21 +289,21 @@ export const FamilyTab: React.FC = () => {
 
           <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-zinc-100">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#047857] to-[#34D399] transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#4F46E5] transition-all duration-500"
               style={{ width: `${dispensedPct}%` }}
             />
           </div>
-          <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#71717A]">
+          <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#64748B]">
             <span className="tabular-nums">Dispensed: {formatNaira(wallet.totalDispensed)}</span>
             <span className="tabular-nums">Total Locked: {formatNaira(wallet.totalFunded)}</span>
           </div>
         </div>
 
         {/* Middle: Clean 2-Column Beneficiary & Schedule Row */}
-        <div className="grid grid-cols-2 divide-x divide-zinc-100 px-5 py-3.5">
+        <div className="grid grid-cols-2 divide-x divide-slate-100 px-5 py-3.5">
           <div className="pr-3">
-            <p className="text-[10.5px] font-semibold text-[#71717A]">Beneficiary</p>
-            <p className="mt-0.5 truncate text-[12.5px] font-bold text-[#09090B]">
+            <p className="text-[10.5px] font-semibold text-[#64748B]">Beneficiary</p>
+            <p className="mt-0.5 truncate text-[12.5px] font-bold text-[#0B1226]">
               {wallet.beneficiaryAccountName}
             </p>
             <p className="font-mono-code truncate text-[11px] text-[#52525B]">
@@ -312,7 +312,7 @@ export const FamilyTab: React.FC = () => {
           </div>
           <div className="pl-4">
             <div className="flex items-center justify-between">
-              <p className="text-[10.5px] font-semibold text-[#71717A]">Schedule</p>
+              <p className="text-[10.5px] font-semibold text-[#64748B]">Schedule</p>
               <button
                 onClick={() => (editingRule ? setEditingRule(false) : openRuleEditor())}
                 className="inline-flex items-center gap-0.5 text-[10.5px] font-bold text-[#059669]"
@@ -321,7 +321,7 @@ export const FamilyTab: React.FC = () => {
                 {editingRule ? 'Close' : 'Edit'}
               </button>
             </div>
-            <p className="tabular-nums mt-0.5 text-[12.5px] font-bold text-[#09090B]">
+            <p className="tabular-nums mt-0.5 text-[12.5px] font-bold text-[#0B1226]">
               {formatNaira(wallet.dripAmount)} / {FREQUENCIES.find((f) => f.id === wallet.dripFrequency)?.unit}
             </p>
             <p className="truncate text-[11px] text-[#52525B]">{wallet.nextDispenseLabel}</p>
@@ -330,7 +330,7 @@ export const FamilyTab: React.FC = () => {
 
         {/* Optional Inline Schedule Editor */}
         {editingRule && (
-          <div className="space-y-2.5 bg-[#F3F5F7] px-5 py-4">
+          <div className="space-y-2.5 bg-[#F6F8FC] px-5 py-4">
             <div className="grid grid-cols-4 gap-1">
               {FREQUENCIES.map((f) => (
                 <button
@@ -339,8 +339,8 @@ export const FamilyTab: React.FC = () => {
                   onClick={() => setRuleFreq(f.id)}
                   className={`rounded-lg py-1.5 text-[11px] font-bold transition ${
                     ruleFreq === f.id
-                      ? 'bg-[#09090B] text-[#34D399]'
-                      : 'border border-zinc-200 bg-white text-[#52525B]'
+                      ? 'bg-[#0F1B4C] text-[#34D399]'
+                      : 'border border-slate-200 bg-white text-[#52525B]'
                   }`}
                 >
                   {f.label}
@@ -353,13 +353,13 @@ export const FamilyTab: React.FC = () => {
                 inputMode="numeric"
                 value={ruleAmountStr}
                 onChange={(e) => setRuleAmountStr(e.target.value.replace(/[^\d]/g, ''))}
-                className="tabular-nums rounded-xl border border-zinc-200 bg-white px-2.5 py-2 text-[12px] font-bold text-[#09090B]"
+                className="tabular-nums rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-[12px] font-bold text-[#0B1226]"
               />
               {ruleFreq === 'weekly' ? (
                 <select
                   value={ruleDay}
                   onChange={(e) => setRuleDay(e.target.value)}
-                  className="rounded-xl border border-zinc-200 bg-white px-1.5 py-2 text-[11.5px] font-semibold text-[#09090B]"
+                  className="rounded-xl border border-slate-200 bg-white px-1.5 py-2 text-[11.5px] font-semibold text-[#0B1226]"
                 >
                   {DAYS.map((d) => (
                     <option key={d} value={d}>
@@ -368,14 +368,14 @@ export const FamilyTab: React.FC = () => {
                   ))}
                 </select>
               ) : (
-                <div className="flex items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-[11px] font-semibold text-[#71717A]">
+                <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-zinc-50 text-[11px] font-semibold text-[#64748B]">
                   {ruleFreq === 'daily' ? 'Every Day' : ruleFreq === 'monthly' ? '1st Monthly' : 'Jan 1st'}
                 </div>
               )}
               <select
                 value={ruleTime}
                 onChange={(e) => setRuleTime(e.target.value)}
-                className="rounded-xl border border-zinc-200 bg-white px-1.5 py-2 text-[11.5px] font-semibold text-[#09090B]"
+                className="rounded-xl border border-slate-200 bg-white px-1.5 py-2 text-[11.5px] font-semibold text-[#0B1226]"
               >
                 {TIMES.map((t) => (
                   <option key={t} value={t}>
@@ -408,7 +408,7 @@ export const FamilyTab: React.FC = () => {
               setTopUpAmountStr('20000');
               setTopUpOpen(true);
             }}
-            className="flex items-center justify-center gap-1 rounded-2xl border border-zinc-200 bg-white px-4 py-2.5 text-[12.5px] font-bold text-[#09090B] transition hover:bg-zinc-50 active:scale-[0.98]"
+            className="flex items-center justify-center gap-1 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-[12.5px] font-bold text-[#0B1226] transition hover:bg-zinc-50 active:scale-[0.98]"
           >
             <Plus className="h-3.5 w-3.5 text-[#059669]" />
             Lock Funds
@@ -417,11 +417,11 @@ export const FamilyTab: React.FC = () => {
       </section>
 
       {/* 4. Organized Drawer Tabs: Transaction History | Guardrails */}
-      <div className="grid grid-cols-2 gap-1 rounded-2xl bg-zinc-200/70 p-1">
+      <div className="grid grid-cols-2 gap-1 rounded-2xl bg-blue-100/65 p-1">
         <button
           onClick={() => setSubSection('payouts')}
           className={`rounded-xl py-2 text-[12px] font-bold transition ${
-            subSection === 'payouts' ? 'bg-white text-[#09090B] shadow-xs' : 'text-[#52525B]'
+            subSection === 'payouts' ? 'bg-white text-[#0B1226] shadow-xs' : 'text-[#52525B]'
           }`}
         >
           Transaction History ({wallet.dispenseLog.length})
@@ -429,7 +429,7 @@ export const FamilyTab: React.FC = () => {
         <button
           onClick={() => setSubSection('rules')}
           className={`rounded-xl py-2 text-[12px] font-bold transition ${
-            subSection === 'rules' ? 'bg-white text-[#09090B] shadow-xs' : 'text-[#52525B]'
+            subSection === 'rules' ? 'bg-white text-[#0B1226] shadow-xs' : 'text-[#52525B]'
           }`}
         >
           Spend Guardrails
@@ -449,14 +449,14 @@ export const FamilyTab: React.FC = () => {
             const totalVol = totalIn + totalOut;
 
             return (
-              <div className="tf-card grid grid-cols-3 divide-x divide-zinc-100 overflow-hidden">
+              <div className="tf-card grid grid-cols-3 divide-x divide-slate-100 overflow-hidden">
                 <button
                   onClick={() => setHistoryFilter('all')}
                   className={`px-3 py-2.5 text-left transition ${
-                    historyFilter === 'all' ? 'bg-[#09090B] text-white' : 'bg-white text-[#09090B] hover:bg-zinc-50'
+                    historyFilter === 'all' ? 'bg-[#0F1B4C] text-white' : 'bg-white text-[#0B1226] hover:bg-zinc-50'
                   }`}
                 >
-                  <p className={`text-[10px] font-semibold uppercase ${historyFilter === 'all' ? 'text-white/60' : 'text-[#71717A]'}`}>
+                  <p className={`text-[10px] font-semibold uppercase ${historyFilter === 'all' ? 'text-white/60' : 'text-[#64748B]'}`}>
                     Total
                   </p>
                   <p className="tabular-nums mt-0.5 truncate text-[12.5px] font-extrabold">
@@ -467,10 +467,10 @@ export const FamilyTab: React.FC = () => {
                 <button
                   onClick={() => setHistoryFilter('lock')}
                   className={`px-3 py-2.5 text-left transition ${
-                    historyFilter === 'lock' ? 'bg-[#059669] text-white' : 'bg-white text-[#09090B] hover:bg-zinc-50'
+                    historyFilter === 'lock' ? 'bg-[#059669] text-white' : 'bg-white text-[#0B1226] hover:bg-zinc-50'
                   }`}
                 >
-                  <p className={`text-[10px] font-semibold uppercase ${historyFilter === 'lock' ? 'text-emerald-100' : 'text-[#71717A]'}`}>
+                  <p className={`text-[10px] font-semibold uppercase ${historyFilter === 'lock' ? 'text-emerald-100' : 'text-[#64748B]'}`}>
                     In
                   </p>
                   <p
@@ -485,10 +485,10 @@ export const FamilyTab: React.FC = () => {
                 <button
                   onClick={() => setHistoryFilter('dispense')}
                   className={`px-3 py-2.5 text-left transition ${
-                    historyFilter === 'dispense' ? 'bg-[#09090B] text-white' : 'bg-white text-[#09090B] hover:bg-zinc-50'
+                    historyFilter === 'dispense' ? 'bg-[#0F1B4C] text-white' : 'bg-white text-[#0B1226] hover:bg-zinc-50'
                   }`}
                 >
-                  <p className={`text-[10px] font-semibold uppercase ${historyFilter === 'dispense' ? 'text-white/60' : 'text-[#71717A]'}`}>
+                  <p className={`text-[10px] font-semibold uppercase ${historyFilter === 'dispense' ? 'text-white/60' : 'text-[#64748B]'}`}>
                     Out
                   </p>
                   <p className="tabular-nums mt-0.5 truncate text-[12.5px] font-extrabold">
@@ -499,11 +499,11 @@ export const FamilyTab: React.FC = () => {
             );
           })()}
 
-          <div className="tf-card divide-y divide-zinc-100 overflow-hidden">
+          <div className="tf-card divide-y divide-slate-100 overflow-hidden">
             {wallet.dispenseLog.filter((l) =>
               historyFilter === 'all' ? true : (l.type ?? 'dispense') === historyFilter
             ).length === 0 ? (
-              <div className="p-6 text-center text-[12.5px] text-[#71717A]">
+              <div className="p-6 text-center text-[12.5px] text-[#64748B]">
                 No transactions in this filter yet.
               </div>
             ) : (
@@ -522,10 +522,10 @@ export const FamilyTab: React.FC = () => {
                           {isLock ? <Lock className="h-3.5 w-3.5" /> : <ArrowUpRight className="h-4 w-4" />}
                         </div>
                         <div className="min-w-0">
-                          <p className="truncate text-[13px] font-semibold text-[#09090B]">
+                          <p className="truncate text-[13px] font-semibold text-[#0B1226]">
                             {isLock ? 'Locked into Vault' : `Auto-Dispensed → ${log.bank}`}
                           </p>
-                          <p className="font-mono-code truncate text-[11px] text-[#71717A]">
+                          <p className="font-mono-code truncate text-[11px] text-[#64748B]">
                             {log.accountNumber} • {log.ref}
                           </p>
                         </div>
@@ -550,7 +550,7 @@ export const FamilyTab: React.FC = () => {
       )}
 
       {subSection === 'rules' && (
-        <section className="tf-card divide-y divide-zinc-100 overflow-hidden">
+        <section className="tf-card divide-y divide-slate-100 overflow-hidden">
           {(
             [
               { key: 'food', label: 'Food & Groceries', icon: Utensils, type: 'cat' as const },
@@ -566,7 +566,7 @@ export const FamilyTab: React.FC = () => {
                   <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-[#059669]">
                     <Icon className="h-4 w-4" />
                   </div>
-                  <p className="text-[13px] font-semibold text-[#09090B]">{cat.label}</p>
+                  <p className="text-[13px] font-semibold text-[#0B1226]">{cat.label}</p>
                 </div>
                 <button
                   role="switch"
@@ -589,7 +589,7 @@ export const FamilyTab: React.FC = () => {
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-red-50 text-red-600">
                 <Ban className="h-4 w-4" />
               </div>
-              <p className="text-[13px] font-semibold text-[#09090B]">Block Betting &amp; Sportsbooks</p>
+              <p className="text-[13px] font-semibold text-[#0B1226]">Block Betting &amp; Sportsbooks</p>
             </div>
             <button
               role="switch"
@@ -610,7 +610,7 @@ export const FamilyTab: React.FC = () => {
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-red-50 text-red-600">
                 <Moon className="h-4 w-4" />
               </div>
-              <p className="text-[13px] font-semibold text-[#09090B]">Block Late-Night (11PM–5AM)</p>
+              <p className="text-[13px] font-semibold text-[#0B1226]">Block Late-Night (11PM–5AM)</p>
             </div>
             <button
               role="switch"
@@ -634,8 +634,8 @@ export const FamilyTab: React.FC = () => {
       {createOpen && (
         <ModalPortal>
           <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4">
-            <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F3F5F7] shadow-2xl sm:rounded-3xl">
-              <div className="flex items-center justify-between bg-[#09090B] px-5 py-4 text-white">
+            <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F6F8FC] shadow-2xl sm:rounded-3xl">
+              <div className="flex items-center justify-between bg-[#0F1B4C] px-5 py-4 text-white">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#059669]/20 text-[#34D399]">
                     <Lock className="h-4 w-4" />
@@ -655,26 +655,26 @@ export const FamilyTab: React.FC = () => {
 
               <form onSubmit={handleCreateSubmit} className="space-y-3.5 p-5">
                 <div>
-                  <label className="text-[11.5px] font-semibold text-[#09090B]">Vault Name</label>
+                  <label className="text-[11.5px] font-semibold text-[#0B1226]">Vault Name</label>
                   <input
                     type="text"
                     required
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
                     placeholder="e.g. Dad Monthly Upkeep, Rent Drip"
-                    className="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-[13px] text-[#09090B] focus:border-[#059669] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
                   />
                 </div>
 
                 <div className="tf-card space-y-2.5 p-3.5">
-                  <p className="text-[11px] font-bold tracking-wider text-[#71717A] uppercase">
+                  <p className="text-[11px] font-bold tracking-wider text-[#64748B] uppercase">
                     Beneficiary Account
                   </p>
                   <div className="grid grid-cols-2 gap-2">
                     <select
                       value={newBank}
                       onChange={(e) => setNewBank(e.target.value)}
-                      className="rounded-xl border border-zinc-200 bg-[#F3F5F7] px-2.5 py-2.5 text-[12.5px] font-semibold text-[#09090B]"
+                      className="rounded-xl border border-slate-200 bg-[#F6F8FC] px-2.5 py-2.5 text-[12.5px] font-semibold text-[#0B1226]"
                     >
                       {NIGERIAN_BANKS.map((b) => (
                         <option key={b} value={b}>
@@ -690,7 +690,7 @@ export const FamilyTab: React.FC = () => {
                       value={cleanNewDigits}
                       onChange={(e) => setNewAcctNum(e.target.value.replace(/\D/g, '').slice(0, 10))}
                       placeholder="10-digit NUBAN"
-                      className="font-mono-code rounded-xl border border-zinc-200 bg-[#F3F5F7] px-3 py-2.5 text-[13px] font-bold text-[#09090B]"
+                      className="font-mono-code rounded-xl border border-slate-200 bg-[#F6F8FC] px-3 py-2.5 text-[13px] font-bold text-[#0B1226]"
                     />
                   </div>
                   {liveTransferBeneficiary && (
@@ -711,13 +711,13 @@ export const FamilyTab: React.FC = () => {
                       value={externalBeneficiaryName}
                       onChange={(e) => setExternalBeneficiaryName(e.target.value)}
                       placeholder={`Enter ${newBank} beneficiary name`}
-                      className="w-full rounded-xl border border-zinc-200 bg-[#F3F5F7] px-3 py-2 text-[12.5px] text-[#09090B] focus:border-[#059669] focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-slate-200 bg-[#F6F8FC] px-3 py-2 text-[12.5px] text-[#0B1226] focus:border-[#2563EB] focus:bg-white focus:outline-none"
                     />
                   )}
                 </div>
 
                 <div>
-                  <label className="text-[11.5px] font-semibold text-[#09090B]">Dispense Frequency</label>
+                  <label className="text-[11.5px] font-semibold text-[#0B1226]">Dispense Frequency</label>
                   <div className="mt-1.5 grid grid-cols-4 gap-1.5">
                     {FREQUENCIES.map((f) => (
                       <button
@@ -726,8 +726,8 @@ export const FamilyTab: React.FC = () => {
                         onClick={() => setNewFreq(f.id)}
                         className={`rounded-xl py-2 text-[12px] font-bold transition ${
                           newFreq === f.id
-                            ? 'bg-[#09090B] text-[#34D399]'
-                            : 'border border-zinc-200 bg-white text-[#52525B]'
+                            ? 'bg-[#0F1B4C] text-[#34D399]'
+                            : 'border border-slate-200 bg-white text-[#52525B]'
                         }`}
                       >
                         {f.label}
@@ -738,18 +738,18 @@ export const FamilyTab: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label className="text-[11.5px] font-semibold text-[#09090B]">Total to Lock (₦)</label>
+                    <label className="text-[11.5px] font-semibold text-[#0B1226]">Total to Lock (₦)</label>
                     <input
                       type="text"
                       inputMode="numeric"
                       required
                       value={newLockStr}
                       onChange={(e) => setNewLockStr(e.target.value.replace(/[^\d]/g, ''))}
-                      className="tabular-nums mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-[15px] font-extrabold text-[#09090B]"
+                      className="tabular-nums mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[15px] font-extrabold text-[#0B1226]"
                     />
                   </div>
                   <div>
-                    <label className="text-[11.5px] font-semibold text-[#09090B]">
+                    <label className="text-[11.5px] font-semibold text-[#0B1226]">
                       Per {FREQUENCIES.find((f) => f.id === newFreq)?.unit} (₦)
                     </label>
                     <input
@@ -758,7 +758,7 @@ export const FamilyTab: React.FC = () => {
                       required
                       value={newDripStr}
                       onChange={(e) => setNewDripStr(e.target.value.replace(/[^\d]/g, ''))}
-                      className="tabular-nums mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-[15px] font-extrabold text-[#059669]"
+                      className="tabular-nums mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[15px] font-extrabold text-[#059669]"
                     />
                   </div>
                 </div>
@@ -791,8 +791,8 @@ export const FamilyTab: React.FC = () => {
       {topUpOpen && wallet && (
         <ModalPortal>
           <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4">
-            <div className="animate-sheet-up w-full max-w-[430px] overflow-hidden rounded-t-3xl bg-[#F3F5F7] shadow-2xl sm:rounded-3xl">
-              <div className="flex items-center justify-between bg-[#09090B] px-5 py-4 text-white">
+            <div className="animate-sheet-up w-full max-w-[430px] overflow-hidden rounded-t-3xl bg-[#F6F8FC] shadow-2xl sm:rounded-3xl">
+              <div className="flex items-center justify-between bg-[#0F1B4C] px-5 py-4 text-white">
                 <div>
                   <h3 className="text-[15px] font-bold">Lock More Funds</h3>
                   <p className="tabular-nums text-[11px] text-white/60">
@@ -809,13 +809,13 @@ export const FamilyTab: React.FC = () => {
 
               <form onSubmit={handleTopUpSubmit} className="space-y-4 p-5">
                 <div>
-                  <label className="text-[11.5px] font-semibold text-[#09090B]">Amount to Lock (₦)</label>
+                  <label className="text-[11.5px] font-semibold text-[#0B1226]">Amount to Lock (₦)</label>
                   <input
                     type="text"
                     inputMode="numeric"
                     value={topUpAmountStr}
                     onChange={(e) => setTopUpAmountStr(e.target.value.replace(/[^\d]/g, ''))}
-                    className="tabular-nums mt-1 w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-[22px] font-extrabold text-[#09090B]"
+                    className="tabular-nums mt-1 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-[22px] font-extrabold text-[#0B1226]"
                   />
                   <div className="mt-2 flex gap-1.5">
                     {[10000, 20000, 50000, 100000].map((val) => (
@@ -823,7 +823,7 @@ export const FamilyTab: React.FC = () => {
                         key={val}
                         type="button"
                         onClick={() => setTopUpAmountStr(String(val))}
-                        className="tabular-nums flex-1 rounded-xl border border-zinc-200 bg-white py-2 text-[11.5px] font-bold text-[#09090B]"
+                        className="tabular-nums flex-1 rounded-xl border border-slate-200 bg-white py-2 text-[11.5px] font-bold text-[#0B1226]"
                       >
                         {formatNaira(val)}
                       </button>

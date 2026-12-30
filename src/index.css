@@ -2,16 +2,18 @@
 
 @layer base {
   :root {
-    --tf-ink: #09090B;
-    --tf-slate: #52525B;
-    --tf-bg: #F4F6F9;
+    --tf-ink: #0B1226;
+    --tf-slate: #475569;
+    --tf-bg: #F6F8FC;
     --tf-card: #FFFFFF;
-    --tf-border: #E4E7EC;
-    --tf-emerald: #059669;
-    --tf-emerald-deep: #064E3B;
-    --tf-mint: #34D399;
-    --tf-amber: #D97706;
-    --tf-red: #DC2626;
+    --tf-border: #E2E8F5;
+    --tf-primary: #2563EB;
+    --tf-indigo: #4F46E5;
+    --tf-navy: #0F1B4C;
+    --tf-sky: #38BDF8;
+    --tf-emerald: #10B981;
+    --tf-amber: #F59E0B;
+    --tf-red: #EF4444;
   }
 
   * {
@@ -20,8 +22,8 @@
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #E8EEF3;
-    color: #09090B;
+    background-color: #EBF0FA;
+    color: #0B1226;
     margin: 0;
     padding: 0;
     -webkit-font-smoothing: antialiased;
@@ -42,77 +44,99 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Crisp elevated card with subtle hairline border & soft layered depth */
+/* Silky Pearl-White Surface Card with Subtle Sapphire Shadow */
 .tf-card {
   background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.065);
-  border-radius: 22px;
+  border: 1px solid rgba(30, 58, 138, 0.075);
+  border-radius: 24px;
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.03),
-    0 8px 24px -8px rgba(15, 23, 42, 0.06);
+    0 1px 2px rgba(15, 27, 76, 0.03),
+    0 10px 28px -10px rgba(37, 99, 235, 0.08);
 }
 
 .tf-card-interactive {
-  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.18s ease,
-    border-color 0.18s ease;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 .tf-card-interactive:hover {
-  border-color: rgba(5, 150, 105, 0.22);
+  border-color: rgba(37, 99, 235, 0.24);
   box-shadow:
-    0 2px 6px rgba(15, 23, 42, 0.04),
-    0 12px 28px -10px rgba(5, 150, 105, 0.12);
+    0 4px 10px rgba(15, 27, 76, 0.04),
+    0 16px 34px -12px rgba(37, 99, 235, 0.16);
 }
 
-/* Signature Obsidian-Emerald Brushed Metal Balance Card */
+/* Signature Holographic Sapphire-Cobalt Titanium Balance Card */
 .tf-metal-card {
   background:
-    radial-gradient(115% 95% at 96% 2%, rgba(52, 211, 153, 0.3) 0%, rgba(6, 78, 59, 0.06) 44%, rgba(9, 9, 11, 0) 70%),
-    radial-gradient(90% 90% at 2% 100%, rgba(16, 185, 129, 0.2) 0%, rgba(9, 9, 11, 0) 60%),
-    linear-gradient(150deg, #101A17 0%, #090A0D 52%, #041C14 100%);
+    radial-gradient(120% 100% at 95% 4%, rgba(56, 189, 248, 0.42) 0%, rgba(79, 70, 229, 0.12) 45%, rgba(15, 27, 76, 0) 72%),
+    radial-gradient(95% 95% at 0% 100%, rgba(129, 140, 248, 0.36) 0%, rgba(30, 58, 138, 0) 58%),
+    radial-gradient(60% 60% at 76% 96%, rgba(251, 191, 36, 0.18) 0%, rgba(15, 27, 76, 0) 60%),
+    linear-gradient(142deg, #0D1B4C 0%, #1D4ED8 54%, #4338CA 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 22px 44px -18px rgba(4, 32, 23, 0.62);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 24px 48px -18px rgba(29, 78, 216, 0.55);
 }
 
-/* Tactile Auth Hero Gradient Banner */
+/* Luminous Cobalt-Indigo Auth Hero */
 .tf-auth-hero {
   background:
-    radial-gradient(120% 100% at 92% 8%, rgba(52, 211, 153, 0.28) 0%, rgba(6, 78, 59, 0) 56%),
-    radial-gradient(90% 90% at 8% 100%, rgba(16, 185, 129, 0.18) 0%, rgba(9, 9, 11, 0) 58%),
-    linear-gradient(155deg, #111917 0%, #09090B 58%, #052017 100%);
+    radial-gradient(115% 100% at 96% 6%, rgba(56, 189, 248, 0.38) 0%, rgba(79, 70, 229, 0.08) 48%, rgba(15, 27, 76, 0) 72%),
+    radial-gradient(85% 90% at 4% 100%, rgba(167, 139, 250, 0.28) 0%, rgba(15, 27, 76, 0) 58%),
+    linear-gradient(145deg, #0F1B4C 0%, #1E40AF 56%, #4F46E5 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 18px 36px -16px rgba(6, 36, 26, 0.5);
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 20px 42px -16px rgba(30, 64, 175, 0.52);
 }
 
-/* Primary emerald button with crisp depth */
+/* Deep Sapphire Modal Header */
+.tf-modal-header {
+  background:
+    radial-gradient(100% 120% at 95% 0%, rgba(56, 189, 248, 0.28) 0%, rgba(15, 27, 76, 0) 60%),
+    linear-gradient(135deg, #0B1437 0%, #1E3A8A 62%, #3730A3 100%);
+}
+
+/* Primary Electric Cobalt-to-Indigo Action Button */
+.tf-btn-primary,
 .tf-btn-emerald {
-  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+  background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 8px 18px -6px rgba(5, 150, 105, 0.45);
-  transition: transform 0.14s ease, filter 0.16s ease, box-shadow 0.16s ease;
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 22px -8px rgba(37, 99, 235, 0.55);
+  transition: transform 0.15s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
+.tf-btn-primary:hover:not(:disabled),
 .tf-btn-emerald:hover:not(:disabled) {
-  filter: brightness(1.04);
+  filter: brightness(1.06);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 10px 22px -6px rgba(5, 150, 105, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 14px 26px -8px rgba(79, 70, 229, 0.6);
 }
+.tf-btn-primary:active:not(:disabled),
 .tf-btn-emerald:active:not(:disabled) {
   transform: scale(0.985);
 }
 
-/* Consistent focus styling for inputs */
+/* Crisp Soft Focus Input */
 .tf-input {
   transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
 .tf-input:focus {
-  border-color: #059669;
+  border-color: #2563EB;
   background-color: #ffffff;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
   outline: none;
+}
+
+/* Floating Glass Bottom Dock */
+.tf-floating-dock {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(30, 58, 138, 0.09);
+  box-shadow:
+    0 12px 32px -8px rgba(15, 27, 76, 0.18),
+    0 2px 6px rgba(15, 27, 76, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
 
 /* Hide scrollbars cleanly */

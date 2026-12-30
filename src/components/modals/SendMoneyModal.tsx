@@ -138,22 +138,22 @@ export const SendMoneyModal: React.FC<Props> = ({ open, onClose }) => {
   return (
     <ModalPortal>
       <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4">
-        <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F3F5F7] shadow-2xl sm:rounded-3xl">
-          <div className="flex items-center justify-between bg-[#09090B] px-5 py-4 text-white">
+        <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F6F8FC] shadow-2xl sm:rounded-3xl">
+          <div className="tf-modal-header flex items-center justify-between px-5 py-4 text-white">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#059669]/20 text-[#34D399]">
+              <div className="flex h-9.5 w-9.5 items-center justify-center rounded-xl bg-white/15 text-sky-300 ring-1 ring-white/20">
                 <Send className="h-4 w-4" />
               </div>
               <div>
                 <h3 className="text-[15px] font-bold">Instant Money Dispense</h3>
-                <p className="tabular-nums text-[11px] text-white/60">
+                <p className="tabular-nums text-[11px] text-blue-100/80">
                   Available: {formatNaira(state.balance, true)}
                 </p>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="rounded-full bg-white/10 p-1.5 text-white/80 hover:bg-white/20"
+              className="rounded-full bg-white/12 p-1.5 text-white/85 hover:bg-white/22"
               aria-label="Close send modal"
             >
               <X className="h-4 w-4" />
@@ -162,13 +162,13 @@ export const SendMoneyModal: React.FC<Props> = ({ open, onClose }) => {
 
           <form onSubmit={handleSubmit} className="space-y-3.5 p-5">
             <div>
-              <label className="text-[11.5px] font-semibold text-[#09090B]">Destination Bank</label>
+              <label className="text-[11.5px] font-semibold text-[#0B1226]">Destination Bank</label>
               <div className="relative mt-1">
                 <Building2 className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400" />
                 <select
                   value={bank}
                   onChange={(e) => setBank(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 bg-white py-2.5 pr-3 pl-10 text-[13px] font-medium text-[#09090B] focus:border-[#059669] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-3 pl-10 text-[13px] font-medium text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
                 >
                   {NIGERIAN_BANKS.map((b) => (
                     <option key={b} value={b}>
@@ -180,7 +180,7 @@ export const SendMoneyModal: React.FC<Props> = ({ open, onClose }) => {
             </div>
 
             <div>
-              <label className="text-[11.5px] font-semibold text-[#09090B]">10-Digit Account Number</label>
+              <label className="text-[11.5px] font-semibold text-[#0B1226]">10-Digit Account Number</label>
               <input
                 type="text"
                 inputMode="numeric"
@@ -188,11 +188,11 @@ export const SendMoneyModal: React.FC<Props> = ({ open, onClose }) => {
                 value={digits}
                 onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, '').slice(0, 10))}
                 placeholder="Enter 10-digit account number"
-                className="font-mono-code mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-[14px] font-semibold tracking-wider text-[#09090B] focus:border-[#059669] focus:outline-none"
+                className="font-mono-code mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[14px] font-semibold tracking-wider text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
               />
 
               {lookupLoading && (
-                <p className="mt-1.5 text-[11px] font-medium text-[#71717A]">Checking TRANSFER database...</p>
+                <p className="mt-1.5 text-[11px] font-medium text-[#64748B]">Checking TRANSFER database...</p>
               )}
 
               {!lookupLoading && isSelfMatch && (
@@ -225,27 +225,27 @@ export const SendMoneyModal: React.FC<Props> = ({ open, onClose }) => {
             {/* External Bank Recipient Name (manual entry — ZERO fabricated dummy names) */}
             {!transferMatch && bank !== 'TRANSFER MFB' && (
               <div>
-                <label className="text-[11.5px] font-semibold text-[#09090B]">Recipient Account Name ({bank})</label>
+                <label className="text-[11.5px] font-semibold text-[#0B1226]">Recipient Account Name ({bank})</label>
                 <input
                   type="text"
                   required
                   value={externalRecipientName}
                   onChange={(e) => setExternalRecipientName(e.target.value)}
                   placeholder="Enter recipient full name"
-                  className="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-[13px] text-[#09090B] focus:border-[#059669] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
                 />
               </div>
             )}
 
             <div>
-              <label className="text-[11.5px] font-semibold text-[#09090B]">Amount (₦)</label>
+              <label className="text-[11.5px] font-semibold text-[#0B1226]">Amount (₦)</label>
               <input
                 type="number"
                 step="0.01"
                 min="0"
                 value={amountStr}
                 onChange={(e) => setAmountStr(e.target.value)}
-                className="tabular-nums mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-[20px] font-extrabold text-[#09090B] focus:border-[#059669] focus:outline-none"
+                className="tabular-nums mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[20px] font-extrabold text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
               />
               <div className="mt-2 flex gap-1.5">
                 {[500, 1000, 2000, 3000].map((val) => (
@@ -253,7 +253,7 @@ export const SendMoneyModal: React.FC<Props> = ({ open, onClose }) => {
                     key={val}
                     type="button"
                     onClick={() => setAmountStr(String(val))}
-                    className="tabular-nums flex-1 rounded-xl border border-zinc-200 bg-white py-1.5 text-[11.5px] font-semibold text-[#09090B] hover:border-[#059669] hover:text-[#047857]"
+                    className="tabular-nums flex-1 rounded-xl border border-slate-200 bg-white py-1.5 text-[11.5px] font-semibold text-[#0B1226] hover:border-[#2563EB] hover:text-[#047857]"
                   >
                     {formatNaira(val)}
                   </button>
@@ -262,24 +262,24 @@ export const SendMoneyModal: React.FC<Props> = ({ open, onClose }) => {
             </div>
 
             <div>
-              <label className="text-[11.5px] font-semibold text-[#09090B]">Narration (Optional)</label>
+              <label className="text-[11.5px] font-semibold text-[#0B1226]">Narration (Optional)</label>
               <input
                 type="text"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="e.g. Lunch, Transport, Rent split"
-                className="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-[13px] text-[#09090B] focus:border-[#059669] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
               />
             </div>
 
             {/* Optional Auto Round-Up Save Switch (Never compulsory) */}
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5">
               <div className="min-w-0">
-                <p className="flex items-center gap-1.5 text-[12px] font-bold text-[#09090B]">
+                <p className="flex items-center gap-1.5 text-[12px] font-bold text-[#0B1226]">
                   <Sparkles className="h-3.5 w-3.5 text-[#059669]" />
                   Auto Round-Up Save (Optional)
                 </p>
-                <p className="tabular-nums text-[10.5px] text-[#71717A]">
+                <p className="tabular-nums text-[10.5px] text-[#64748B]">
                   {potentialRoundUpKobo > 0
                     ? `Save extra ${formatNaira(potentialRoundUpKobo / 100, true)} to T-Bill vault`
                     : 'Only saves spare change on non-round ₦1,000 amounts'}
@@ -307,11 +307,11 @@ export const SendMoneyModal: React.FC<Props> = ({ open, onClose }) => {
               className={`rounded-xl border px-3.5 py-2.5 text-[11.5px] ${
                 insufficient
                   ? 'border-red-200 bg-red-50 text-red-800'
-                  : 'border-zinc-200 bg-white text-[#09090B]'
+                  : 'border-slate-200 bg-white text-[#0B1226]'
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[#71717A]">Current Balance</span>
+                <span className="text-[#64748B]">Current Balance</span>
                 <span className="tabular-nums font-semibold">{formatNaira(state.balance, true)}</span>
               </div>
               {roundUpKobo > 0 && (

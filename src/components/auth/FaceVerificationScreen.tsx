@@ -112,15 +112,15 @@ export const FaceVerificationScreen: React.FC = () => {
     <div className="flex flex-1 flex-col justify-between px-5 pt-6 pb-6">
       <div className="space-y-5 text-center">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-800">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#059669]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold text-[#1D4ED8] ring-1 ring-blue-600/15">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#2563EB]" />
             Step 2 of 2 • Biometric Liveness
           </span>
-          <h2 className="font-display mt-3 text-[22px] font-extrabold text-[#09090B]">
+          <h2 className="font-display mt-3 text-[22px] font-extrabold text-[#0B1226]">
             Face Verification
           </h2>
-          <p className="mt-1 text-[12.5px] text-[#71717A]">
-            Confirm it&apos;s you, <strong className="text-[#09090B]">{currentUser?.fullName || 'Account Holder'}</strong>
+          <p className="mt-1 text-[12.5px] text-[#64748B]">
+            Confirm it&apos;s you, <strong className="text-[#0B1226]">{currentUser?.fullName || 'Account Holder'}</strong>
           </p>
         </div>
 
@@ -128,13 +128,13 @@ export const FaceVerificationScreen: React.FC = () => {
         <div className="relative mx-auto flex h-56 w-56 items-center justify-center">
           {/* Progress Ring */}
           <svg className="pointer-events-none absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 224 224">
-            <circle cx="112" cy="112" r={radius} fill="none" stroke="#E4E7EC" strokeWidth="6" />
+            <circle cx="112" cy="112" r={radius} fill="none" stroke="#DCE5F7" strokeWidth="6" />
             <circle
               cx="112"
               cy="112"
               r={radius}
               fill="none"
-              stroke={phase === 'verified' ? '#10B981' : '#059669'}
+              stroke={phase === 'verified' ? '#10B981' : '#2563EB'}
               strokeWidth="6"
               strokeLinecap="round"
               strokeDasharray={circumference}
@@ -144,7 +144,7 @@ export const FaceVerificationScreen: React.FC = () => {
           </svg>
 
           {/* Inner Circular Viewport */}
-          <div className="relative flex h-48 w-48 items-center justify-center overflow-hidden rounded-full bg-[#09090B] text-white shadow-inner">
+          <div className="relative flex h-48 w-48 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#0F1B4C] to-[#1E3A8A] text-white shadow-inner">
             {cameraActive && phase !== 'verified' ? (
               <video
                 ref={videoRef}
@@ -161,9 +161,9 @@ export const FaceVerificationScreen: React.FC = () => {
             ) : (
               <div className="flex flex-col items-center justify-center p-4 text-center">
                 <ScanFace
-                  className={`h-16 w-16 text-[#34D399] ${phase === 'scanning' ? 'animate-pulse' : ''}`}
+                  className={`h-16 w-16 text-sky-300 ${phase === 'scanning' ? 'animate-pulse' : ''}`}
                 />
-                <span className="mt-2 text-[11px] font-medium text-white/65">
+                <span className="mt-2 text-[11px] font-medium text-blue-100/80">
                   {phase === 'scanning' ? 'Scanning biometrics...' : 'Biometric Scanner Ready'}
                 </span>
               </div>
@@ -171,19 +171,19 @@ export const FaceVerificationScreen: React.FC = () => {
 
             {/* Animated Scan Line overlay during scan */}
             {phase === 'scanning' && (
-              <div className="pointer-events-none absolute inset-x-0 top-1/2 h-0.5 animate-pulse bg-[#34D399] shadow-[0_0_16px_#34D399]" />
+              <div className="pointer-events-none absolute inset-x-0 top-1/2 h-0.5 animate-pulse bg-sky-300 shadow-[0_0_16px_#38BDF8]" />
             )}
           </div>
         </div>
 
         {/* Live Status Prompt */}
         <div className="tf-card p-3.5">
-          <p className="flex items-center justify-center gap-1.5 text-[13px] font-bold text-[#09090B]">
-            {phase === 'scanning' && <Sparkles className="h-4 w-4 animate-spin text-[#059669]" />}
-            {phase === 'verified' && <CheckCircle2 className="h-4 w-4 text-[#059669]" />}
+          <p className="flex items-center justify-center gap-1.5 text-[13px] font-bold text-[#0B1226]">
+            {phase === 'scanning' && <Sparkles className="h-4 w-4 animate-spin text-[#2563EB]" />}
+            {phase === 'verified' && <CheckCircle2 className="h-4 w-4 text-[#10B981]" />}
             {promptText}
           </p>
-          <p className="font-mono-code mt-1 text-[11px] text-[#71717A]">
+          <p className="font-mono-code mt-1 text-[11px] text-[#64748B]">
             BVN: •••••••{currentUser?.bvn?.slice(-4) || '1736'} • Acct: {currentUser?.accountNumber || '8094412901'}
           </p>
         </div>
@@ -200,7 +200,7 @@ export const FaceVerificationScreen: React.FC = () => {
             type="button"
             disabled={phase !== 'ready'}
             onClick={() => runVerification(cameraActive ? 'camera' : 'sensor')}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#059669] py-3.5 text-[14px] font-bold text-white shadow-sm transition hover:bg-[#047857] active:scale-[0.98] disabled:opacity-60"
+            className="tf-btn-primary flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-[14px] font-bold text-white disabled:opacity-60"
           >
             {cameraActive ? <Camera className="h-4.5 w-4.5" /> : <ScanFace className="h-4.5 w-4.5" />}
             {phase === 'ready'
