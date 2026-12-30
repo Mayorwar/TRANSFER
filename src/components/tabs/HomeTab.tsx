@@ -20,6 +20,7 @@ import {
   FileText,
   Image as ImageIcon,
   Download,
+  Headset,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { ActivityItem, TabId } from '../../types';
@@ -36,6 +37,7 @@ import { TransactionHistoryModal, UnifiedTxRow } from '../modals/TransactionHist
 interface Props {
   onNavigate: (tab: TabId) => void;
   onOpenScamChecker: () => void;
+  onOpenSupport: () => void;
   onOpenUssd: () => void;
   onOpenSend: () => void;
 }
@@ -43,6 +45,7 @@ interface Props {
 export const HomeTab: React.FC<Props> = ({
   onNavigate,
   onOpenScamChecker,
+  onOpenSupport,
   onOpenUssd,
   onOpenSend,
 }) => {
@@ -362,6 +365,31 @@ export const HomeTab: React.FC<Props> = ({
               <ChevronRight className="h-4 w-4 text-zinc-400" />
             </button>
           )}
+
+          {/* Row C: 24/7 Automated AI Customer Service */}
+          <button
+            onClick={onOpenSupport}
+            className="flex w-full items-center justify-between gap-3 p-4 text-left transition hover:bg-red-50/40 active:scale-[0.995]"
+          >
+            <div className="flex min-w-0 items-center gap-3.5">
+              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0B0B0E] to-[#7F1D1D] text-white shadow-2xs">
+                <Headset className="h-4.5 w-4.5 text-red-300" />
+                <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#DC2626]" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold text-[#991B1B]">
+                  24/7 Automated AI Concierge
+                </p>
+                <p className="truncate text-[13px] font-bold text-[#0B0B0E]">
+                  Customer Service &amp; Live Help
+                </p>
+              </div>
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#0B0B0E] px-2.5 py-1.5 text-[11px] font-bold text-white">
+              Chat
+              <ChevronRight className="h-3.5 w-3.5 text-red-400" />
+            </span>
+          </button>
         </div>
       </section>
 

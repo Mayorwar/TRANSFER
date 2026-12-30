@@ -100,7 +100,7 @@ export default function App() {
         {/* Auth Gate: Login & Sign Up */}
         {(authStage === 'login' || authStage === 'signup') && (
           <main className="no-scrollbar flex flex-1 flex-col overflow-y-auto">
-            <AuthFlow />
+            <AuthFlow onOpenSupport={() => setSupportOpen(true)} />
           </main>
         )}
 
@@ -117,6 +117,9 @@ export default function App() {
             <PinSetupScreen />
           </main>
         )}
+
+        {/* Global Customer Service Modal (available before and after login) */}
+        <CustomerServiceModal open={supportOpen} onClose={() => setSupportOpen(false)} />
 
         {/* Authenticated Executive Banking App */}
         {authStage === 'authenticated' && hasTransactionPin && (
@@ -154,10 +157,10 @@ export default function App() {
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={() => setSupportOpen(true)}
-                  className="flex items-center gap-1 rounded-xl border border-black/[0.08] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#0B0B0E] shadow-2xs transition hover:border-[#991B1B]/40 hover:bg-red-50/40 active:scale-95"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#0B0B0E] px-3 py-1.5 text-[11px] font-bold text-white shadow-2xs ring-1 ring-red-500/25 transition hover:bg-[#991B1B] active:scale-95"
                   title="Customer Service (Automated AI)"
                 >
-                  <Headset className="h-3.5 w-3.5 text-[#991B1B]" />
+                  <Headset className="h-3.5 w-3.5 text-red-400" />
                   Support
                 </button>
                 <button
@@ -188,6 +191,7 @@ export default function App() {
                   <HomeTab
                     onNavigate={setActiveTab}
                     onOpenScamChecker={() => setScamOpen(true)}
+                    onOpenSupport={() => setSupportOpen(true)}
                     onOpenUssd={() => setUssdOpen(true)}
                     onOpenSend={() => setSendOpen(true)}
                   />
@@ -251,7 +255,6 @@ export default function App() {
             </nav>
 
             <ScamCheckerModal open={scamOpen} onClose={() => setScamOpen(false)} />
-            <CustomerServiceModal open={supportOpen} onClose={() => setSupportOpen(false)} />
             <UssdModal open={ussdOpen} onClose={() => setUssdOpen(false)} />
             <SendMoneyModal open={sendOpen} onClose={() => setSendOpen(false)} />
             <PaymentReceiptModal />

@@ -53,13 +53,15 @@ export const CustomerServiceModal: React.FC<Props> = ({ open, onClose }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const firstName = currentUser?.fullName?.split(' ')[0] || 'there';
-  const rawAcct = currentUser?.accountNumber || '8090000000';
+  const rawAcct = currentUser?.accountNumber || 'Guest';
 
   const [messages, setMessages] = useState<SupportMessage[]>(() => [
     {
       id: 'welcome-ai',
       sender: 'ai',
-      text: `Hello ${firstName}, welcome to TRANSFER Automated Concierge. I have live visibility into your account (${rawAcct}) and can help immediately with transfers, 4-digit PIN security, Shield Escrow, Auto-Drip vaults, receipts, or dispute tickets. How can I assist you today?`,
+      text: currentUser
+        ? `Hello ${firstName}, welcome to TRANSFER Automated Concierge. I have live visibility into your account (${rawAcct}) and can help immediately with transfers, 4-digit PIN security, Shield Escrow, Auto-Drip vaults, receipts, or dispute tickets. How can I assist you today?`
+        : `Hello! Welcome to TRANSFER 24/7 Automated AI Concierge. I can help you with creating an account, logging in, face verification, 4-digit transaction PINs, Shield Escrow, or instant transfers. How can I assist you today?`,
       timestamp: nowTime(),
     },
   ]);

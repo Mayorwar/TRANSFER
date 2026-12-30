@@ -11,10 +11,11 @@ import {
   CheckCircle2,
   ScanFace,
   TrendingUp,
+  Headset,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
-export const AuthFlow: React.FC = () => {
+export const AuthFlow: React.FC<{ onOpenSupport?: () => void }> = ({ onOpenSupport }) => {
   const { authStage, setAuthStage, signupUser, loginUser, lastSignedUpIdentifier } = useApp();
   const isSignup = authStage === 'signup';
 
@@ -373,10 +374,22 @@ export const AuthFlow: React.FC = () => {
         )}
       </div>
 
-      {/* Understated Institutional Footer */}
-      <div className="mt-6 flex items-center justify-center gap-1.5 text-[10.5px] font-semibold tracking-wider text-[#5A5A66] uppercase">
-        <ShieldCheck className="h-3.5 w-3.5 text-[#991B1B]" />
-        <span>CBN Licensed • NDIC Insured • 256-Bit Encrypted</span>
+      {/* Customer Service + Institutional Footer */}
+      <div className="mt-5 space-y-3">
+        {onOpenSupport && (
+          <button
+            type="button"
+            onClick={onOpenSupport}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-black/[0.08] bg-white py-2.5 text-[12px] font-bold text-[#0B0B0E] shadow-2xs transition hover:border-[#991B1B]/40 hover:bg-red-50/40 active:scale-[0.99]"
+          >
+            <Headset className="h-4 w-4 text-[#991B1B]" />
+            Need Help? Chat with 24/7 AI Customer Service
+          </button>
+        )}
+        <div className="flex items-center justify-center gap-1.5 text-[10.5px] font-semibold tracking-wider text-[#5A5A66] uppercase">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#991B1B]" />
+          <span>CBN Licensed • NDIC Insured • 256-Bit Encrypted</span>
+        </div>
       </div>
     </div>
   );
