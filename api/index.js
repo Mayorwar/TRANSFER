@@ -129,10 +129,21 @@ async function sbRequest(pathAndQuery, options = {}) {
 
   // New sb_secret_ keys: try apikey-only first per Supabase docs, then retry with Bearer if rejected
   const initialUseBearer = keyType !== 'sb_secret';
-  let { response, parsed } = await executeFetch(initialUseBearer);
+  const first = await executeFetch(initialUseBearer);
+  let { response, parsed } = first;
+  let retryDetail = '';
 
   if (!response.ok && keyType === 'sb_secret' && (response.status === 401 || response.status === 403)) {
-    ({ response, parsed } = await executeFetch(true));
+    const second = await executeFetch(true);
+    if (second.response.ok) {
+      response = second.response;
+      parsed = second.parsed;
+    } else {
+      const m2 =
+        (second.parsed && typeof second.parsed === 'object' && (second.parsed.message || second.parsed.error)) ||
+        `HTTP ${second.response.status}`;
+      retryDetail = ` | bearerRetry=${second.response.status}:${m2}`;
+    }
   }
 
   if (!response.ok) {
@@ -144,7 +155,7 @@ async function sbRequest(pathAndQuery, options = {}) {
 
     if (String(errMsg).toLowerCase().includes('permission denied') || response.status === 401 || response.status === 403) {
       throw new Error(
-        `Database error: ${errMsg}${errCode} (keyType=${keyType}, host=${cfg.urlHost}).`
+        `Database error: ${errMsg}${errCode} (status=${response.status}, keyType=${keyType}, host=${cfg.urlHost}${retryDetail}).`
       );
     }
     throw new Error(`Database error: ${errMsg}${errCode}`);
