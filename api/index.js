@@ -1,42 +1,138 @@
 import crypto from 'node:crypto';
-import { PostgrestClient } from '@supabase/postgrest-js';
 
-let cachedSupabase = null;
-
-function getSupabase() {
+function inspectSupabaseConfig() {
   const url = String(
     process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || ''
   )
     .trim()
     .replace(/\/+$/, '');
-  const serviceKey = String(
+  const key = String(
     process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || ''
   ).trim();
 
-  if (!url || !serviceKey) {
-    throw new Error(
-      'Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables.'
-    );
-  }
-  if (serviceKey.startsWith('sb_publishable_')) {
-    throw new Error(
-      'SUPABASE_SERVICE_ROLE_KEY is set to a Publishable key (sb_publishable_...). Replace it in Vercel with your Secret key (sb_secret_...) or legacy service_role JWT.'
-    );
-  }
-  if (!cachedSupabase) {
-    // New Supabase sb_secret_ keys must ONLY be sent in the `apikey` header (not Authorization Bearer).
-    // Legacy service_role JWTs (eyJ...) use both `apikey` and `Authorization: Bearer`.
-    const isSecretApiKey = serviceKey.startsWith('sb_secret_');
-    const headers = isSecretApiKey
-      ? { apikey: serviceKey }
-      : { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` };
+  let keyType = 'missing';
+  let jwtRole = null;
 
-    cachedSupabase = new PostgrestClient(`${url}/rest/v1`, {
-      headers,
-      schema: 'public',
-    });
+  if (key) {
+    if (key.startsWith('sb_secret_')) {
+      keyType = 'sb_secret';
+    } else if (key.startsWith('sb_publishable_')) {
+      keyType = 'sb_publishable_INVALID';
+    } else if (key.split('.').length === 3) {
+      try {
+        const b64 = key.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        const payload = JSON.parse(Buffer.from(b64, 'base64').toString('utf8'));
+        jwtRole = payload?.role || null;
+        keyType =
+          jwtRole === 'service_role'
+            ? 'jwt_service_role'
+            : `jwt_${jwtRole || 'unknown'}_INVALID`;
+      } catch {
+        keyType = 'unknown_format';
+      }
+    } else {
+      keyType = 'unknown_format';
+    }
   }
-  return cachedSupabase;
+
+  let urlHost = '';
+  try {
+    urlHost = url ? new URL(url).hostname : '';
+  } catch {
+    urlHost = 'INVALID_URL';
+  }
+
+  return { url, key, keyType, jwtRole, urlHost };
+}
+
+function assertValidSupabaseConfig() {
+  const cfg = inspectSupabaseConfig();
+
+  if (!cfg.url || !cfg.key) {
+    throw new Error(
+      'Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables. Add both in Vercel Settings -> Environment Variables and Redeploy.'
+    );
+  }
+  if (cfg.urlHost === 'INVALID_URL') {
+    throw new Error(
+      'SUPABASE_URL in Vercel is not a valid URL. It should look like https://<project-id>.supabase.co'
+    );
+  }
+  if (cfg.keyType === 'sb_publishable_INVALID') {
+    throw new Error(
+      'Wrong key in Vercel: SUPABASE_SERVICE_ROLE_KEY is set to a Publishable key (sb_publishable_...). Replace it with your Secret key (sb_secret_...) or legacy service_role JWT, then Redeploy.'
+    );
+  }
+  if (cfg.jwtRole && cfg.jwtRole !== 'service_role') {
+    throw new Error(
+      `Wrong key in Vercel: SUPABASE_SERVICE_ROLE_KEY is a "${cfg.jwtRole}" key instead of "service_role". Replace it with your Secret key (sb_secret_...) or legacy service_role key, then Redeploy.`
+    );
+  }
+
+  return cfg;
+}
+
+/**
+ * Zero-dependency PostgREST HTTP client using Node's native fetch.
+ * Works identically on Node 18, 20, 22, 24 with zero WebSocket/SDK crashes.
+ * Supports both new `sb_secret_...` keys (apikey header only) and legacy `service_role` JWTs.
+ */
+async function sbRequest(pathAndQuery, options = {}) {
+  const { url, key, keyType } = assertValidSupabaseConfig();
+  const method = options.method || 'GET';
+
+  const headers = {
+    apikey: key,
+    Accept: 'application/json',
+  };
+
+  // New sb_secret_ keys MUST NOT be sent in Authorization: Bearer
+  if (keyType !== 'sb_secret') {
+    headers.Authorization = `Bearer ${key}`;
+  }
+
+  if (options.body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+  }
+  if (options.prefer) {
+    headers.Prefer = options.prefer;
+  }
+
+  const response = await fetch(`${url}/rest/v1/${pathAndQuery}`, {
+    method,
+    headers,
+    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+  });
+
+  const text = await response.text();
+  let parsed = null;
+  if (text) {
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      parsed = text;
+    }
+  }
+
+  if (!response.ok) {
+    const errMsg =
+      (parsed && typeof parsed === 'object' && (parsed.message || parsed.error || parsed.hint)) ||
+      (typeof parsed === 'string' && parsed.slice(0, 200)) ||
+      `Supabase HTTP ${response.status}`;
+    const errCode = parsed && typeof parsed === 'object' && parsed.code ? ` [${parsed.code}]` : '';
+
+    if (String(errMsg).toLowerCase().includes('permission denied')) {
+      throw new Error(
+        `Database error: ${errMsg}${errCode}. Run the GRANT SQL in Supabase SQL Editor and confirm SUPABASE_SERVICE_ROLE_KEY is your Secret/service_role key.`
+      );
+    }
+    throw new Error(`Database error: ${errMsg}${errCode}`);
+  }
+
+  return {
+    data: parsed,
+    contentRange: response.headers.get('content-range') || '',
+  };
 }
 
 function hashPassword(password, salt) {
@@ -49,10 +145,10 @@ function verifyPassword(password, stored) {
   const [salt, original] = String(stored || '').split(':');
   if (!salt || !original) return false;
   const candidate = crypto.scryptSync(password, salt, 32).toString('hex');
-  return crypto.timingSafeEqual(
-    Buffer.from(original, 'hex'),
-    Buffer.from(candidate, 'hex')
-  );
+  const a = Buffer.from(original, 'hex');
+  const b = Buffer.from(candidate, 'hex');
+  if (a.length !== b.length || a.length === 0) return false;
+  return crypto.timingSafeEqual(a, b);
 }
 
 function generateNuban() {
@@ -149,12 +245,13 @@ async function readJsonBody(req) {
 }
 
 function sendJson(res, status, payload) {
+  res.statusCode = status;
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  res.status(status).end(JSON.stringify(payload));
+  res.end(JSON.stringify(payload));
 }
 
 function resolvePathname(req, urlObj) {
@@ -171,60 +268,47 @@ function resolvePathname(req, urlObj) {
   return urlObj.pathname.replace(/\/+$/, '') || '/';
 }
 
-async function getAuthSession(req, urlObj, supabase) {
+async function getAuthSession(req, urlObj) {
   const header = req.headers.authorization || '';
   const bearer = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
   const token = bearer || urlObj.searchParams.get('token') || '';
   if (!token) return null;
 
-  const { data: session, error: sessErr } = await supabase
-    .from('transfer_sessions')
-    .select('*')
-    .eq('token', token)
-    .maybeSingle();
+  const { data: sessions } = await sbRequest(
+    `transfer_sessions?select=*&token=eq.${encodeURIComponent(token)}&limit=1`
+  );
+  const session = Array.isArray(sessions) ? sessions[0] : null;
+  if (!session) return null;
 
-  if (sessErr || !session) return null;
-
-  const { data: userRow, error: userErr } = await supabase
-    .from('transfer_users')
-    .select('*')
-    .eq('id', session.user_id)
-    .maybeSingle();
-
-  if (userErr || !userRow) return null;
+  const { data: users } = await sbRequest(
+    `transfer_users?select=*&id=eq.${encodeURIComponent(session.user_id)}&limit=1`
+  );
+  const userRow = Array.isArray(users) ? users[0] : null;
+  if (!userRow) return null;
 
   return { token, session, userRow, user: mapUserRow(userRow) };
 }
 
-async function findUserByAccountOrPhone(supabase, rawDigits) {
+async function findUserByAccountOrPhone(rawDigits) {
   const last10 = rawDigits.slice(-10);
 
   // 1. Exact 10-digit NUBAN match
-  const { data: byAcct } = await supabase
-    .from('transfer_users')
-    .select('*')
-    .eq('account_number', rawDigits)
-    .maybeSingle();
-
-  if (byAcct) return byAcct;
+  const { data: byAcct } = await sbRequest(
+    `transfer_users?select=*&account_number=eq.${encodeURIComponent(rawDigits)}&limit=1`
+  );
+  if (Array.isArray(byAcct) && byAcct[0]) return byAcct[0];
 
   // 2. Exact phone match
-  const { data: byExactPhone } = await supabase
-    .from('transfer_users')
-    .select('*')
-    .eq('phone', rawDigits)
-    .maybeSingle();
+  const { data: byExactPhone } = await sbRequest(
+    `transfer_users?select=*&phone=eq.${encodeURIComponent(rawDigits)}&limit=1`
+  );
+  if (Array.isArray(byExactPhone) && byExactPhone[0]) return byExactPhone[0];
 
-  if (byExactPhone) return byExactPhone;
-
-  // 3. Suffix phone match (e.g. 080... or +23480...)
-  const { data: bySuffix } = await supabase
-    .from('transfer_users')
-    .select('*')
-    .ilike('phone', `%${last10}`)
-    .limit(5);
-
-  if (!bySuffix || bySuffix.length === 0) return null;
+  // 3. Suffix phone match (handles 080... vs +23480...)
+  const { data: bySuffix } = await sbRequest(
+    `transfer_users?select=*&phone=ilike.${encodeURIComponent(`*${last10}`)}&limit=5`
+  );
+  if (!Array.isArray(bySuffix) || bySuffix.length === 0) return null;
   return (
     bySuffix.find((u) => String(u.phone || '').replace(/\D/g, '').endsWith(last10)) ||
     null
@@ -233,30 +317,47 @@ async function findUserByAccountOrPhone(supabase, rawDigits) {
 
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') {
+    res.statusCode = 204;
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-    return res.status(204).end();
+    res.end();
+    return;
   }
 
   const urlObj = new URL(req.url || '/', `https://${req.headers.host || 'localhost'}`);
   const pathname = resolvePathname(req, urlObj);
 
   try {
-    const supabase = getSupabase();
-
-    // 1. HEALTH CHECK
+    // 1. HEALTH CHECK (includes safe diagnostics — never leaks secrets)
     if (req.method === 'GET' && (pathname === '/api/health' || pathname === '/api/index')) {
-      const { count, error } = await supabase
-        .from('transfer_users')
-        .select('id', { count: 'exact', head: true });
-      if (error) throw new Error(`Supabase query failed: ${error.message}`);
-      return sendJson(res, 200, {
-        status: 'online',
-        backend: 'vercel-supabase',
-        usersCount: count ?? 0,
-        timestamp: new Date().toISOString(),
-      });
+      const cfg = inspectSupabaseConfig();
+      try {
+        assertValidSupabaseConfig();
+        const { contentRange } = await sbRequest('transfer_users?select=id&limit=1', {
+          prefer: 'count=exact',
+        });
+        const totalMatch = contentRange.split('/')[1];
+        const usersCount = totalMatch && !Number.isNaN(Number(totalMatch)) ? Number(totalMatch) : 0;
+
+        return sendJson(res, 200, {
+          status: 'online',
+          backend: 'vercel-supabase',
+          supabaseHost: cfg.urlHost,
+          keyType: cfg.keyType,
+          usersCount,
+          timestamp: new Date().toISOString(),
+        });
+      } catch (healthErr) {
+        return sendJson(res, 500, {
+          status: 'error',
+          backend: 'vercel-supabase',
+          supabaseHost: cfg.urlHost,
+          keyType: cfg.keyType,
+          error: healthErr?.message || 'Supabase health check failed',
+          timestamp: new Date().toISOString(),
+        });
+      }
     }
 
     // 2. SIGN UP
@@ -264,7 +365,7 @@ export default async function handler(req, res) {
       const body = await readJsonBody(req);
       const fullName = String(body.fullName || '').trim();
       const email = String(body.email || '').trim().toLowerCase();
-      const phone = String(body.phone || '').replace(/\s+/g, '');
+      const phone = String(body.phone || '').replace(/[\s-]+/g, '');
       const bvn = String(body.bvn || '').replace(/\D/g, '').slice(0, 11);
       const password = String(body.password || '');
 
@@ -275,16 +376,15 @@ export default async function handler(req, res) {
         });
       }
 
-      // Safe parameterized duplicate checks (avoids PostgREST .or() parsing issues with + or dots)
-      const [emailCheck, phoneCheck] = await Promise.all([
-        supabase.from('transfer_users').select('id').eq('email', email).maybeSingle(),
-        supabase.from('transfer_users').select('id').eq('phone', phone).maybeSingle(),
+      const [emailRes, phoneRes] = await Promise.all([
+        sbRequest(`transfer_users?select=id&email=eq.${encodeURIComponent(email)}&limit=1`),
+        sbRequest(`transfer_users?select=id&phone=eq.${encodeURIComponent(phone)}&limit=1`),
       ]);
 
-      if (emailCheck.error) throw new Error(`Database error: ${emailCheck.error.message}`);
-      if (phoneCheck.error) throw new Error(`Database error: ${phoneCheck.error.message}`);
-
-      if (emailCheck.data || phoneCheck.data) {
+      if (
+        (Array.isArray(emailRes.data) && emailRes.data.length > 0) ||
+        (Array.isArray(phoneRes.data) && phoneRes.data.length > 0)
+      ) {
         return sendJson(res, 409, {
           error:
             'An account with this email or phone number already exists. Please log in.',
@@ -306,24 +406,24 @@ export default async function handler(req, res) {
         created_at: new Date().toISOString(),
       };
 
-      const { error: insertUserErr } = await supabase
-        .from('transfer_users')
-        .insert(newUserRow);
-      if (insertUserErr) {
-        throw new Error(`Could not create account: ${insertUserErr.message}`);
-      }
+      await sbRequest('transfer_users', {
+        method: 'POST',
+        prefer: 'return=representation',
+        body: newUserRow,
+      });
 
       const mappedUser = mapUserRow(newUserRow);
       const cleanState = createCleanAccountState(mappedUser);
 
-      const { error: insertStateErr } = await supabase.from('transfer_states').insert({
-        user_id: mappedUser.id,
-        state: cleanState,
-        updated_at: new Date().toISOString(),
+      await sbRequest('transfer_states', {
+        method: 'POST',
+        prefer: 'return=representation',
+        body: {
+          user_id: mappedUser.id,
+          state: cleanState,
+          updated_at: new Date().toISOString(),
+        },
       });
-      if (insertStateErr) {
-        throw new Error(`Could not initialize wallet: ${insertStateErr.message}`);
-      }
 
       return sendJson(res, 201, {
         ok: true,
@@ -342,16 +442,17 @@ export default async function handler(req, res) {
         return sendJson(res, 400, { error: 'Enter your email/phone and password.' });
       }
 
-      const cleanPhone = identifier.replace(/\s+/g, '');
-      const [byEmail, byPhone] = await Promise.all([
-        supabase.from('transfer_users').select('*').eq('email', identifier).maybeSingle(),
-        supabase.from('transfer_users').select('*').eq('phone', cleanPhone).maybeSingle(),
+      const cleanPhone = identifier.replace(/[\s-]+/g, '');
+      const [emailRes, phoneRes] = await Promise.all([
+        sbRequest(`transfer_users?select=*&email=eq.${encodeURIComponent(identifier)}&limit=1`),
+        sbRequest(`transfer_users?select=*&phone=eq.${encodeURIComponent(cleanPhone)}&limit=1`),
       ]);
 
-      if (byEmail.error) throw new Error(`Database error: ${byEmail.error.message}`);
-      if (byPhone.error) throw new Error(`Database error: ${byPhone.error.message}`);
+      const userRow =
+        (Array.isArray(emailRes.data) && emailRes.data[0]) ||
+        (Array.isArray(phoneRes.data) && phoneRes.data[0]) ||
+        null;
 
-      const userRow = byEmail.data || byPhone.data;
       if (!userRow || !verifyPassword(password, userRow.password_hash)) {
         return sendJson(res, 401, {
           error: 'Invalid credentials. Check your email/phone and password.',
@@ -359,13 +460,16 @@ export default async function handler(req, res) {
       }
 
       const token = crypto.randomBytes(24).toString('hex');
-      const { error: sessErr } = await supabase.from('transfer_sessions').insert({
-        token,
-        user_id: userRow.id,
-        face_verified: false,
-        created_at: new Date().toISOString(),
+      await sbRequest('transfer_sessions', {
+        method: 'POST',
+        prefer: 'return=representation',
+        body: {
+          token,
+          user_id: userRow.id,
+          face_verified: false,
+          created_at: new Date().toISOString(),
+        },
       });
-      if (sessErr) throw new Error(sessErr.message);
 
       return sendJson(res, 200, {
         ok: true,
@@ -377,7 +481,7 @@ export default async function handler(req, res) {
 
     // 4. FACE VERIFICATION
     if (req.method === 'POST' && pathname === '/api/auth/verify-face') {
-      const auth = await getAuthSession(req, urlObj, supabase);
+      const auth = await getAuthSession(req, urlObj);
       if (!auth) {
         return sendJson(res, 401, { error: 'Session expired. Please log in again.' });
       }
@@ -389,19 +493,20 @@ export default async function handler(req, res) {
           : 'Biometric Sensor Verification';
       const nowIso = new Date().toISOString();
 
-      await supabase
-        .from('transfer_sessions')
-        .update({
-          face_verified: true,
-          face_verified_at: nowIso,
-          verification_method: method,
-        })
-        .eq('token', auth.token);
-
-      await supabase
-        .from('transfer_users')
-        .update({ face_verified_at: nowIso })
-        .eq('id', auth.user.id);
+      await Promise.all([
+        sbRequest(`transfer_sessions?token=eq.${encodeURIComponent(auth.token)}`, {
+          method: 'PATCH',
+          body: {
+            face_verified: true,
+            face_verified_at: nowIso,
+            verification_method: method,
+          },
+        }),
+        sbRequest(`transfer_users?id=eq.${encodeURIComponent(auth.user.id)}`, {
+          method: 'PATCH',
+          body: { face_verified_at: nowIso },
+        }),
+      ]);
 
       return sendJson(res, 200, {
         ok: true,
@@ -413,7 +518,7 @@ export default async function handler(req, res) {
 
     // 5. GET CURRENT SESSION
     if (req.method === 'GET' && pathname === '/api/auth/me') {
-      const auth = await getAuthSession(req, urlObj, supabase);
+      const auth = await getAuthSession(req, urlObj);
       if (!auth) {
         return sendJson(res, 401, { error: 'Not authenticated' });
       }
@@ -426,16 +531,18 @@ export default async function handler(req, res) {
 
     // 6. LOGOUT
     if (req.method === 'POST' && pathname === '/api/auth/logout') {
-      const auth = await getAuthSession(req, urlObj, supabase);
+      const auth = await getAuthSession(req, urlObj);
       if (auth) {
-        await supabase.from('transfer_sessions').delete().eq('token', auth.token);
+        await sbRequest(`transfer_sessions?token=eq.${encodeURIComponent(auth.token)}`, {
+          method: 'DELETE',
+        });
       }
       return sendJson(res, 200, { ok: true });
     }
 
     // 7. PRIVACY-SAFE EXACT ACCOUNT LOOKUP (NO PUBLIC DIRECTORY)
     if (req.method === 'GET' && pathname === '/api/accounts/lookup') {
-      const auth = await getAuthSession(req, urlObj, supabase);
+      const auth = await getAuthSession(req, urlObj);
       if (!auth || !auth.session.face_verified) {
         return sendJson(res, 401, { error: 'Face-verified session required' });
       }
@@ -444,7 +551,7 @@ export default async function handler(req, res) {
         return sendJson(res, 200, { ok: true, found: false });
       }
 
-      const matched = await findUserByAccountOrPhone(supabase, rawQuery);
+      const matched = await findUserByAccountOrPhone(rawQuery);
       if (!matched) {
         return sendJson(res, 200, { ok: true, found: false });
       }
@@ -465,7 +572,7 @@ export default async function handler(req, res) {
 
     // 8. ATOMIC MONEY DISPENSE (MAIN WALLET OR AUTO-DRIP VAULT -> RECIPIENT ACCOUNT)
     if (req.method === 'POST' && pathname === '/api/transfers/dispense') {
-      const auth = await getAuthSession(req, urlObj, supabase);
+      const auth = await getAuthSession(req, urlObj);
       if (!auth || !auth.session.face_verified) {
         return sendJson(res, 401, { error: 'Face-verified session required' });
       }
@@ -474,14 +581,12 @@ export default async function handler(req, res) {
       const source = body.source === 'auto_drip' ? 'auto_drip' : 'main_wallet';
       const note = String(body.note || '').trim();
 
-      const { data: senderStateRow } = await supabase
-        .from('transfer_states')
-        .select('state')
-        .eq('user_id', auth.user.id)
-        .maybeSingle();
-
+      const { data: senderRows } = await sbRequest(
+        `transfer_states?select=state&user_id=eq.${encodeURIComponent(auth.user.id)}&limit=1`
+      );
+      const senderStateRow = Array.isArray(senderRows) ? senderRows[0] : null;
       const senderState = senderStateRow?.state
-        ? structuredClone(senderStateRow.state)
+        ? JSON.parse(JSON.stringify(senderStateRow.state))
         : createCleanAccountState(auth.user);
 
       let recipientBank = String(body.recipientBank || 'TRANSFER MFB').trim();
@@ -571,7 +676,7 @@ export default async function handler(req, res) {
       const roundUpAmount = fromKobo(roundUpKobo);
 
       // Look up real TRANSFER recipient in Supabase
-      const matchedRecipient = await findUserByAccountOrPhone(supabase, recipientAccountNumber);
+      const matchedRecipient = await findUserByAccountOrPhone(recipientAccountNumber);
       const recipientUser =
         matchedRecipient && matchedRecipient.id !== auth.user.id ? matchedRecipient : null;
 
@@ -602,26 +707,27 @@ export default async function handler(req, res) {
       const nowIso = new Date().toISOString();
 
       // Save updated sender state to Supabase
-      const { error: saveSenderErr } = await supabase.from('transfer_states').upsert({
-        user_id: auth.user.id,
-        state: senderState,
-        updated_at: nowIso,
+      await sbRequest('transfer_states?on_conflict=user_id', {
+        method: 'POST',
+        prefer: 'resolution=merge-duplicates,return=representation',
+        body: {
+          user_id: auth.user.id,
+          state: senderState,
+          updated_at: nowIso,
+        },
       });
-      if (saveSenderErr) throw new Error(saveSenderErr.message);
 
       let recipientCreditedInRealtime = false;
       let recipientNewBalance = null;
 
       // Atomically credit real TRANSFER recipient & attach live creditAlert
       if (recipientUser) {
-        const { data: recStateRow } = await supabase
-          .from('transfer_states')
-          .select('state')
-          .eq('user_id', recipientUser.id)
-          .maybeSingle();
-
+        const { data: recRows } = await sbRequest(
+          `transfer_states?select=state&user_id=eq.${encodeURIComponent(recipientUser.id)}&limit=1`
+        );
+        const recStateRow = Array.isArray(recRows) ? recRows[0] : null;
         const recipientState = recStateRow?.state
-          ? structuredClone(recStateRow.state)
+          ? JSON.parse(JSON.stringify(recStateRow.state))
           : createCleanAccountState(mapUserRow(recipientUser));
 
         recipientState.balance = fromKobo(toKobo(recipientState.balance) + dispenseKobo);
@@ -645,19 +751,22 @@ export default async function handler(req, res) {
           ...(recipientState.activities || []),
         ];
 
-        const { error: saveRecErr } = await supabase.from('transfer_states').upsert({
-          user_id: recipientUser.id,
-          state: recipientState,
-          last_credit_alert: {
-            id: `alert-${Date.now()}-${ref}`,
-            amount: dispenseAmount,
-            fromName: auth.user.fullName,
-            ref,
-            createdAt: nowIso,
+        await sbRequest('transfer_states?on_conflict=user_id', {
+          method: 'POST',
+          prefer: 'resolution=merge-duplicates,return=representation',
+          body: {
+            user_id: recipientUser.id,
+            state: recipientState,
+            last_credit_alert: {
+              id: `alert-${Date.now()}-${ref}`,
+              amount: dispenseAmount,
+              fromName: auth.user.fullName,
+              ref,
+              createdAt: nowIso,
+            },
+            updated_at: nowIso,
           },
-          updated_at: nowIso,
         });
-        if (saveRecErr) throw new Error(saveRecErr.message);
 
         recipientCreditedInRealtime = true;
       }
@@ -679,16 +788,17 @@ export default async function handler(req, res) {
 
     // 9. GET USER STATE (WITH REALTIME SYNC METADATA)
     if (req.method === 'GET' && pathname === '/api/state') {
-      const auth = await getAuthSession(req, urlObj, supabase);
+      const auth = await getAuthSession(req, urlObj);
       if (!auth || !auth.session.face_verified) {
         return sendJson(res, 401, { error: 'Face-verified session required' });
       }
 
-      const { data: stateRow } = await supabase
-        .from('transfer_states')
-        .select('state, last_credit_alert, updated_at')
-        .eq('user_id', auth.user.id)
-        .maybeSingle();
+      const { data: stateRows } = await sbRequest(
+        `transfer_states?select=state,last_credit_alert,updated_at&user_id=eq.${encodeURIComponent(
+          auth.user.id
+        )}&limit=1`
+      );
+      const stateRow = Array.isArray(stateRows) ? stateRows[0] : null;
 
       return sendJson(res, 200, {
         ok: true,
@@ -700,7 +810,7 @@ export default async function handler(req, res) {
 
     // 10. PUT USER STATE
     if (req.method === 'PUT' && pathname === '/api/state') {
-      const auth = await getAuthSession(req, urlObj, supabase);
+      const auth = await getAuthSession(req, urlObj);
       if (!auth || !auth.session.face_verified) {
         return sendJson(res, 401, { error: 'Face-verified session required' });
       }
@@ -710,12 +820,15 @@ export default async function handler(req, res) {
       }
       const nowIso = new Date().toISOString();
 
-      const { error } = await supabase.from('transfer_states').upsert({
-        user_id: auth.user.id,
-        state: body.state,
-        updated_at: nowIso,
+      await sbRequest('transfer_states?on_conflict=user_id', {
+        method: 'POST',
+        prefer: 'resolution=merge-duplicates,return=representation',
+        body: {
+          user_id: auth.user.id,
+          state: body.state,
+          updated_at: nowIso,
+        },
       });
-      if (error) throw new Error(error.message);
 
       return sendJson(res, 200, { ok: true, savedAt: nowIso });
     }

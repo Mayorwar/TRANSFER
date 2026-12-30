@@ -10,9 +10,23 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
       ...(init?.headers ?? {}),
     },
   });
-  const data = await res.json().catch(() => ({}));
+  const text = await res.text();
+  let data: Record<string, unknown> = {};
+  if (text) {
+    try {
+      data = JSON.parse(text) as Record<string, unknown>;
+    } catch {
+      data = {};
+    }
+  }
   if (!res.ok) {
-    throw new Error(data?.error || `Request failed (${res.status})`);
+    const serverMsg =
+      typeof data.error === 'string' && data.error.trim()
+        ? data.error
+        : text && !text.trim().startsWith('<')
+        ? text.slice(0, 180)
+        : `Request failed (${res.status})`;
+    throw new Error(serverMsg);
   }
   return data as T;
 }
