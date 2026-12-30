@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { createClient } from '@supabase/supabase-js';
+import { PostgrestClient } from '@supabase/postgrest-js';
 
 let cachedSupabase = null;
 
@@ -19,8 +19,12 @@ function getSupabase() {
     );
   }
   if (!cachedSupabase) {
-    cachedSupabase = createClient(url, serviceKey, {
-      auth: { persistSession: false, autoRefreshToken: false },
+    cachedSupabase = new PostgrestClient(`${url}/rest/v1`, {
+      headers: {
+        apikey: serviceKey,
+        Authorization: `Bearer ${serviceKey}`,
+      },
+      schema: 'public',
     });
   }
   return cachedSupabase;
