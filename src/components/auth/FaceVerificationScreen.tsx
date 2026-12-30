@@ -93,7 +93,12 @@ export const FaceVerificationScreen: React.FC = () => {
       setPromptText('Face verified! Unlocking your account...');
       stopCamera();
       window.setTimeout(async () => {
-        await completeFaceVerification(method);
+        const res = await completeFaceVerification(method);
+        if (!res.ok) {
+          setPhase('ready');
+          setProgress(0);
+          setPromptText(res.error || 'Verification failed — tap to retry');
+        }
       }, 650);
     }, 2050);
   };

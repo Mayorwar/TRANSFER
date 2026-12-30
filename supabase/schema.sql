@@ -47,7 +47,8 @@ alter table public.transfer_sessions enable row level security;
 alter table public.transfer_states enable row level security;
 
 -- Explicitly grant full table privileges to service_role (required on newer Supabase projects)
-grant usage on schema public to service_role;
-grant all on table public.transfer_users to service_role;
-grant all on table public.transfer_sessions to service_role;
-grant all on table public.transfer_states to service_role;
+grant usage on schema public to service_role, postgres, authenticator;
+grant all privileges on table public.transfer_users to service_role, postgres;
+grant all privileges on table public.transfer_sessions to service_role, postgres;
+grant all privileges on table public.transfer_states to service_role, postgres;
+notify pgrst, 'reload schema';

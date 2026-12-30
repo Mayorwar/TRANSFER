@@ -1,14 +1,24 @@
 import crypto from 'node:crypto';
 
-function inspectSupabaseConfig() {
-  const url = String(
-    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || ''
-  )
+function cleanEnv(val) {
+  return String(val || '')
     .trim()
-    .replace(/\/+$/, '');
-  const key = String(
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || ''
-  ).trim();
+    .replace(/^["']+|["']+$/g, '')
+    .trim();
+}
+
+function inspectSupabaseConfig() {
+  const url = cleanEnv(
+    process.env.SUPABASE_URL ||
+      process.env.NEXT_PUBLIC_SUPABASE_URL ||
+      process.env.VITE_SUPABASE_URL
+  ).replace(/\/+$/, '');
+  const key = cleanEnv(
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+      process.env.SUPABASE_SECRET_KEY ||
+      process.env.SUPABASE_SERVICE_KEY ||
+      process.env.SUPABASE_KEY
+  );
 
   let keyType = 'missing';
   let jwtRole = null;
@@ -78,40 +88,51 @@ function assertValidSupabaseConfig() {
  * Supports both new `sb_secret_...` keys (apikey header only) and legacy `service_role` JWTs.
  */
 async function sbRequest(pathAndQuery, options = {}) {
-  const { url, key, keyType } = assertValidSupabaseConfig();
+  const cfg = assertValidSupabaseConfig();
+  const { url, key, keyType } = cfg;
   const method = options.method || 'GET';
 
-  const headers = {
-    apikey: key,
-    Accept: 'application/json',
+  const executeFetch = async (includeBearer) => {
+    const headers = {
+      apikey: key,
+      Accept: 'application/json',
+      'User-Agent': 'TRANSFER-Server/1.0',
+    };
+
+    if (includeBearer) {
+      headers.Authorization = `Bearer ${key}`;
+    }
+    if (options.body !== undefined) {
+      headers['Content-Type'] = 'application/json';
+    }
+    if (options.prefer) {
+      headers.Prefer = options.prefer;
+    }
+
+    const response = await fetch(`${url}/rest/v1/${pathAndQuery}`, {
+      method,
+      headers,
+      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    });
+
+    const text = await response.text();
+    let parsed = null;
+    if (text) {
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        parsed = text;
+      }
+    }
+    return { response, parsed };
   };
 
-  // New sb_secret_ keys MUST NOT be sent in Authorization: Bearer
-  if (keyType !== 'sb_secret') {
-    headers.Authorization = `Bearer ${key}`;
-  }
+  // New sb_secret_ keys: try apikey-only first per Supabase docs, then retry with Bearer if rejected
+  const initialUseBearer = keyType !== 'sb_secret';
+  let { response, parsed } = await executeFetch(initialUseBearer);
 
-  if (options.body !== undefined) {
-    headers['Content-Type'] = 'application/json';
-  }
-  if (options.prefer) {
-    headers.Prefer = options.prefer;
-  }
-
-  const response = await fetch(`${url}/rest/v1/${pathAndQuery}`, {
-    method,
-    headers,
-    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
-  });
-
-  const text = await response.text();
-  let parsed = null;
-  if (text) {
-    try {
-      parsed = JSON.parse(text);
-    } catch {
-      parsed = text;
-    }
+  if (!response.ok && keyType === 'sb_secret' && (response.status === 401 || response.status === 403)) {
+    ({ response, parsed } = await executeFetch(true));
   }
 
   if (!response.ok) {
@@ -121,9 +142,9 @@ async function sbRequest(pathAndQuery, options = {}) {
       `Supabase HTTP ${response.status}`;
     const errCode = parsed && typeof parsed === 'object' && parsed.code ? ` [${parsed.code}]` : '';
 
-    if (String(errMsg).toLowerCase().includes('permission denied')) {
+    if (String(errMsg).toLowerCase().includes('permission denied') || response.status === 401 || response.status === 403) {
       throw new Error(
-        `Database error: ${errMsg}${errCode}. Run the GRANT SQL in Supabase SQL Editor and confirm SUPABASE_SERVICE_ROLE_KEY is your Secret/service_role key.`
+        `Database error: ${errMsg}${errCode} (keyType=${keyType}, host=${cfg.urlHost}).`
       );
     }
     throw new Error(`Database error: ${errMsg}${errCode}`);
