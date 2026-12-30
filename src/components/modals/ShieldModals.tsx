@@ -80,8 +80,8 @@ export const SendShieldRequestModal: React.FC<{
   return (
     <ModalPortal>
       <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4">
-        <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F6F8FC] shadow-2xl sm:rounded-3xl">
-          <div className="flex items-center justify-between bg-[#0F1B4C] px-5 py-4 text-white">
+        <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F3F6FB] shadow-2xl sm:rounded-3xl">
+          <div className="flex items-center justify-between bg-[#0B2249] px-5 py-4 text-white">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#059669]/20 text-[#34D399]">
                 <Send className="h-4 w-4" />
@@ -101,22 +101,22 @@ export const SendShieldRequestModal: React.FC<{
 
           <form onSubmit={handleSubmit} className="space-y-3.5 p-5">
             <div className="tf-card p-3.5">
-              <p className="text-[10.5px] font-semibold text-[#64748B]">Sending as Verified Vendor</p>
-              <p className="text-[13.5px] font-bold text-[#0B1226]">{currentUser?.fullName || 'Your Account'}</p>
+              <p className="text-[10.5px] font-semibold text-[#526480]">Sending as Verified Vendor</p>
+              <p className="text-[13.5px] font-bold text-[#07142B]">{currentUser?.fullName || 'Your Account'}</p>
               <p className="font-mono-code text-[11px] text-[#52525B]">
                 TRANSFER Acct: {currentUser?.accountNumber}
               </p>
             </div>
 
             <div>
-              <label className="text-[11.5px] font-semibold text-[#0B1226]">Buyer Phone or TRANSFER Account</label>
+              <label className="text-[11.5px] font-semibold text-[#07142B]">Buyer Phone or TRANSFER Account</label>
               <input
                 type="text"
                 required
                 value={buyerQuery}
                 onChange={(e) => setBuyerQuery(e.target.value)}
                 placeholder="Enter buyer's 10-digit TRANSFER account or phone"
-                className="font-mono-code mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] font-semibold text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
+                className="font-mono-code mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] font-semibold text-[#07142B] focus:border-[#0B2249] focus:outline-none"
               />
               {resolvedBuyer ? (
                 <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-[#059669]">
@@ -130,31 +130,31 @@ export const SendShieldRequestModal: React.FC<{
             </div>
 
             <div>
-              <label className="text-[11.5px] font-semibold text-[#0B1226]">Agreed Item or Service</label>
+              <label className="text-[11.5px] font-semibold text-[#07142B]">Agreed Item or Service</label>
               <input
                 type="text"
                 required
                 value={itemName}
                 onChange={(e) => setItemName(e.target.value)}
                 placeholder="e.g. PlayStation 5 DualSense Controller (White)"
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] text-[#07142B] focus:border-[#0B2249] focus:outline-none"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="text-[11.5px] font-semibold text-[#0B1226]">Agreed Amount (₦)</label>
+                <label className="text-[11.5px] font-semibold text-[#07142B]">Agreed Amount (₦)</label>
                 <input
                   type="text"
                   inputMode="numeric"
                   required
                   value={amountStr}
                   onChange={(e) => setAmountStr(e.target.value.replace(/[^\d]/g, ''))}
-                  className="tabular-nums mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[15px] font-extrabold text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
+                  className="tabular-nums mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[15px] font-extrabold text-[#07142B] focus:border-[#0B2249] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="text-[11.5px] font-semibold text-[#0B1226]">Expected Delivery</label>
+                <label className="text-[11.5px] font-semibold text-[#07142B]">Expected Delivery</label>
                 <div className="relative mt-1">
                   <Calendar className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
                   <input
@@ -163,7 +163,7 @@ export const SendShieldRequestModal: React.FC<{
                     value={deliveryDate}
                     onChange={(e) => setDeliveryDate(e.target.value)}
                     placeholder="Dec 31, 2026"
-                    className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-2.5 pl-8 text-[12.5px] font-semibold text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-2.5 pl-8 text-[12.5px] font-semibold text-[#07142B] focus:border-[#0B2249] focus:outline-none"
                   />
                 </div>
               </div>
@@ -209,8 +209,8 @@ export const SubmitProofModal: React.FC<{
   return (
     <ModalPortal>
       <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4">
-        <div className="animate-sheet-up w-full max-w-[430px] overflow-hidden rounded-t-3xl bg-[#F6F8FC] shadow-2xl sm:rounded-3xl">
-          <div className="flex items-center justify-between bg-[#0F1B4C] px-5 py-4 text-white">
+        <div className="animate-sheet-up w-full max-w-[430px] overflow-hidden rounded-t-3xl bg-[#F3F6FB] shadow-2xl sm:rounded-3xl">
+          <div className="flex items-center justify-between bg-[#0B2249] px-5 py-4 text-white">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#059669]/20 text-[#34D399]">
                 <Upload className="h-4 w-4" />
@@ -230,21 +230,21 @@ export const SubmitProofModal: React.FC<{
 
           <form onSubmit={handleSubmit} className="space-y-3.5 p-5">
             <div className="tf-card p-3.5">
-              <p className="text-[11px] text-[#64748B]">Held Safely in TRANSFER Escrow</p>
-              <p className="text-[13.5px] font-bold text-[#0B1226]">{order.itemName}</p>
+              <p className="text-[11px] text-[#526480]">Held Safely in TRANSFER Escrow</p>
+              <p className="text-[13.5px] font-bold text-[#07142B]">{order.itemName}</p>
               <p className="tabular-nums mt-0.5 text-[18px] font-extrabold text-[#059669]">
                 {formatNaira(order.amount)}
               </p>
             </div>
 
             <div>
-              <label className="text-[11.5px] font-semibold text-[#0B1226]">Proof Type / Courier</label>
+              <label className="text-[11.5px] font-semibold text-[#07142B]">Proof Type / Courier</label>
               <input
                 type="text"
                 required
                 value={method}
                 onChange={(e) => setMethod(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] text-[#07142B] focus:border-[#0B2249] focus:outline-none"
               />
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {[
@@ -256,7 +256,7 @@ export const SubmitProofModal: React.FC<{
                     key={preset}
                     type="button"
                     onClick={() => setMethod(preset)}
-                    className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10.5px] font-semibold text-[#52525B] hover:border-[#2563EB]"
+                    className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10.5px] font-semibold text-[#52525B] hover:border-[#0B2249]"
                   >
                     {preset}
                   </button>
@@ -265,23 +265,23 @@ export const SubmitProofModal: React.FC<{
             </div>
 
             <div>
-              <label className="text-[11.5px] font-semibold text-[#0B1226]">Tracking / Waybill Reference</label>
+              <label className="text-[11.5px] font-semibold text-[#07142B]">Tracking / Waybill Reference</label>
               <input
                 type="text"
                 required
                 value={trackingRef}
                 onChange={(e) => setTrackingRef(e.target.value)}
-                className="font-mono-code mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] font-bold text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
+                className="font-mono-code mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] font-bold text-[#07142B] focus:border-[#0B2249] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="text-[11.5px] font-semibold text-[#0B1226]">Delivery Proof Note</label>
+              <label className="text-[11.5px] font-semibold text-[#07142B]">Delivery Proof Note</label>
               <textarea
                 rows={2}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white p-3 text-[12.5px] text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-white p-3 text-[12.5px] text-[#07142B] focus:border-[#0B2249] focus:outline-none"
               />
             </div>
 
@@ -324,7 +324,7 @@ export const OpenDisputeModal: React.FC<{
   return (
     <ModalPortal>
       <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4">
-        <div className="animate-sheet-up w-full max-w-[430px] overflow-hidden rounded-t-3xl bg-[#F6F8FC] shadow-2xl sm:rounded-3xl">
+        <div className="animate-sheet-up w-full max-w-[430px] overflow-hidden rounded-t-3xl bg-[#F3F6FB] shadow-2xl sm:rounded-3xl">
           <div className="flex items-center justify-between bg-red-600 px-5 py-4 text-white">
             <div className="flex items-center gap-2.5">
               <AlertTriangle className="h-5 w-5" />
@@ -345,15 +345,15 @@ export const OpenDisputeModal: React.FC<{
 
           <form onSubmit={handleSubmit} className="space-y-3.5 p-5">
             <div className="tf-card p-3.5">
-              <p className="text-[11px] text-[#64748B]">{order.vendorName}</p>
-              <p className="text-[13.5px] font-bold text-[#0B1226]">{order.itemName}</p>
+              <p className="text-[11px] text-[#526480]">{order.vendorName}</p>
+              <p className="text-[13.5px] font-bold text-[#07142B]">{order.itemName}</p>
               <p className="tabular-nums mt-0.5 text-[17px] font-extrabold text-red-600">
                 {formatNaira(order.amount)}
               </p>
             </div>
 
             <div>
-              <label className="text-[11.5px] font-semibold text-[#0B1226]">What went wrong?</label>
+              <label className="text-[11.5px] font-semibold text-[#07142B]">What went wrong?</label>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {[
                   'Item defective after testing',
@@ -380,7 +380,7 @@ export const OpenDisputeModal: React.FC<{
                 required
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-[12.5px] text-[#0B1226] focus:border-red-500 focus:outline-none"
+                className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-[12.5px] text-[#07142B] focus:border-red-500 focus:outline-none"
               />
             </div>
 
@@ -426,8 +426,8 @@ export const EvidenceLockerModal: React.FC<{
   return (
     <ModalPortal>
       <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4">
-        <div className="animate-sheet-up flex max-h-[90vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-3xl bg-[#F6F8FC] shadow-2xl sm:rounded-3xl">
-          <div className="flex items-center justify-between bg-[#0F1B4C] px-5 py-4 text-white">
+        <div className="animate-sheet-up flex max-h-[90vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-3xl bg-[#F3F6FB] shadow-2xl sm:rounded-3xl">
+          <div className="flex items-center justify-between bg-[#0B2249] px-5 py-4 text-white">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400">
                 <Scale className="h-4.5 w-4.5" />
@@ -453,7 +453,7 @@ export const EvidenceLockerModal: React.FC<{
               <p className="text-[10.5px] font-bold tracking-wider text-red-700 uppercase">
                 {order.disputeFromPostConfirm ? '15-Day Post-Confirmation Dispute' : 'Inspection Dispute'}
               </p>
-              <p className="mt-1 text-[13px] font-bold text-[#0B1226]">{order.disputeReason}</p>
+              <p className="mt-1 text-[13px] font-bold text-[#07142B]">{order.disputeReason}</p>
               <p className="mt-0.5 text-[11px] text-[#52525B]">
                 {order.itemName} • <strong className="tabular-nums">{formatNaira(order.amount)}</strong>
               </p>
@@ -461,7 +461,7 @@ export const EvidenceLockerModal: React.FC<{
 
             {/* Upload Supporting Evidence Form */}
             <form onSubmit={handleUpload} className="tf-card space-y-3 p-4">
-              <p className="text-[12px] font-bold text-[#0B1226]">
+              <p className="text-[12px] font-bold text-[#07142B]">
                 Upload {activeParty === 'buyer' ? 'Buyer' : 'Vendor'} Supporting Evidence
               </p>
               <div className="grid grid-cols-2 gap-1.5">
@@ -472,8 +472,8 @@ export const EvidenceLockerModal: React.FC<{
                     onClick={() => setEvidenceType(t)}
                     className={`rounded-xl py-2 text-[11.5px] font-bold transition ${
                       evidenceType === t
-                        ? 'bg-[#0F1B4C] text-white'
-                        : 'border border-slate-200 bg-[#F6F8FC] text-[#52525B]'
+                        ? 'bg-[#0B2249] text-white'
+                        : 'border border-slate-200 bg-[#F3F6FB] text-[#52525B]'
                     }`}
                   >
                     {t}
@@ -490,7 +490,7 @@ export const EvidenceLockerModal: React.FC<{
                     ? 'Describe your photo, chat screenshot, or receipt proof...'
                     : 'Attach dispatch waybill, signed delivery log, or packaging proof...'
                 }
-                className="w-full rounded-xl border border-slate-200 bg-[#F6F8FC] p-3 text-[12.5px] text-[#0B1226] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-[#F3F6FB] p-3 text-[12.5px] text-[#07142B] focus:border-[#0B2249] focus:bg-white focus:outline-none"
               />
               <button
                 type="submit"
@@ -504,11 +504,11 @@ export const EvidenceLockerModal: React.FC<{
 
             {/* Submitted Evidence Locker */}
             <div className="space-y-2">
-              <p className="text-[11.5px] font-bold tracking-wider text-[#64748B] uppercase">
+              <p className="text-[11.5px] font-bold tracking-wider text-[#526480] uppercase">
                 Submitted Evidence ({order.evidence.length})
               </p>
               {order.evidence.length === 0 ? (
-                <div className="tf-card p-4 text-center text-[12px] text-[#64748B]">
+                <div className="tf-card p-4 text-center text-[12px] text-[#526480]">
                   No evidence uploaded yet. Both sides have 48 hours to submit proof.
                 </div>
               ) : (
@@ -532,7 +532,7 @@ export const EvidenceLockerModal: React.FC<{
                         </span>
                         <span className="text-[10px] text-[#A1A1AA]">{ev.uploadedAt}</span>
                       </div>
-                      <p className="mt-1 text-[12px] text-[#0B1226]">{ev.note}</p>
+                      <p className="mt-1 text-[12px] text-[#07142B]">{ev.note}</p>
                     </div>
                   </div>
                 ))
@@ -559,7 +559,7 @@ export const EvidenceLockerModal: React.FC<{
                     resolveShieldDispute(order.id, 'release_vendor');
                     onClose();
                   }}
-                  className="rounded-xl bg-[#0F1B4C] py-2 text-[11.5px] font-bold text-white"
+                  className="rounded-xl bg-[#0B2249] py-2 text-[11.5px] font-bold text-white"
                 >
                   Release to Vendor
                 </button>

@@ -12,22 +12,22 @@ export const ToastStack: React.FC = () => {
       {toasts.slice(0, 1).map((t) => {
         const iconMap = {
           success: <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-[#34D399]" />,
-          info: <Info className="h-4.5 w-4.5 shrink-0 text-[#38BDF8]" />,
-          warning: <AlertTriangle className="h-4.5 w-4.5 shrink-0 text-[#FBBF24]" />,
+          info: <Info className="h-4.5 w-4.5 shrink-0 text-[#FACC15]" />,
+          warning: <AlertTriangle className="h-4.5 w-4.5 shrink-0 text-[#FACC15]" />,
           danger: <XCircle className="h-4.5 w-4.5 shrink-0 text-[#FB7185]" />,
         };
 
         const ringMap = {
           success: 'ring-emerald-400/30',
-          info: 'ring-sky-400/30',
-          warning: 'ring-amber-400/30',
+          info: 'ring-yellow-400/30',
+          warning: 'ring-yellow-400/40',
           danger: 'ring-rose-400/35',
         };
 
         return (
           <div
             key={t.id}
-            className={`animate-toast-in pointer-events-auto flex items-center gap-3 rounded-2xl bg-[#0B1437]/95 px-4 py-3 text-white ring-1 backdrop-blur-xl shadow-[0_18px_36px_-8px_rgba(15,27,76,0.45)] ${ringMap[t.tone]}`}
+            className={`animate-toast-in pointer-events-auto flex items-center gap-3 rounded-2xl bg-[#07142B]/96 px-4 py-3 text-white ring-1 backdrop-blur-xl shadow-[0_18px_36px_-8px_rgba(7,20,43,0.55)] ${ringMap[t.tone]}`}
           >
             {iconMap[t.tone]}
             <div className="min-w-0 flex-1">

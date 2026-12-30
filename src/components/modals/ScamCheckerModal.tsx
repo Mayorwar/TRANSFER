@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldAlert, ShieldCheck, AlertTriangle, X, Search, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ShieldAlert, ShieldCheck, AlertTriangle, X, Search, Activity, CheckCircle2 } from 'lucide-react';
 import { analyzeScamInput, ScamVerdict } from '../../utils/format';
 import { ModalPortal } from '../ModalPortal';
 
@@ -48,8 +48,8 @@ export const ScamCheckerModal: React.FC<Props> = ({ open, onClose }) => {
   return (
     <ModalPortal>
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4">
-      <div className="animate-sheet-up flex max-h-[88vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-3xl bg-[#F6F8FC] shadow-2xl sm:rounded-3xl">
-        <div className="flex items-center justify-between bg-[#0F1B4C] px-5 py-4 text-white">
+      <div className="animate-sheet-up flex max-h-[88vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-3xl bg-[#F3F6FB] shadow-2xl sm:rounded-3xl">
+        <div className="flex items-center justify-between bg-[#0B2249] px-5 py-4 text-white">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#059669]/20 text-[#34D399]">
               <ShieldAlert className="h-5 w-5" />
@@ -69,7 +69,7 @@ export const ScamCheckerModal: React.FC<Props> = ({ open, onClose }) => {
         </div>
 
         <div className="overflow-y-auto p-5">
-          <label className="block text-[12px] font-semibold text-[#0B1226]">
+          <label className="block text-[12px] font-semibold text-[#07142B]">
             Paste phone number, link, or suspicious SMS / WhatsApp alert
           </label>
           <textarea
@@ -77,11 +77,11 @@ export const ScamCheckerModal: React.FC<Props> = ({ open, onClose }) => {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="e.g. 07019948419, bit.ly/cbn-grant, or fake credit alert..."
-            className="mt-2 w-full rounded-2xl border border-slate-200 bg-white p-3.5 text-[13px] text-[#0B1226] placeholder:text-zinc-400 focus:border-[#2563EB] focus:outline-none"
+            className="mt-2 w-full rounded-2xl border border-slate-200 bg-white p-3.5 text-[13px] text-[#07142B] placeholder:text-zinc-400 focus:border-[#0B2249] focus:outline-none"
           />
 
           <div className="mt-2.5">
-            <p className="text-[11px] font-medium text-[#64748B]">Quick test cases:</p>
+            <p className="text-[11px] font-medium text-[#526480]">Quick test cases:</p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {SAMPLE_CHECKS.map((sample) => (
                 <button
@@ -91,7 +91,7 @@ export const ScamCheckerModal: React.FC<Props> = ({ open, onClose }) => {
                     setInput(sample.value);
                     runCheck(sample.value);
                   }}
-                  className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0B1226] transition hover:border-[#2563EB] hover:text-[#047857]"
+                  className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#07142B] transition hover:border-[#0B2249] hover:text-[#047857]"
                 >
                   {sample.label}
                 </button>
@@ -103,16 +103,16 @@ export const ScamCheckerModal: React.FC<Props> = ({ open, onClose }) => {
             type="button"
             onClick={() => runCheck()}
             disabled={!input.trim() || scanning}
-            className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0F1B4C] py-3.5 text-[14px] font-bold text-white shadow-sm transition hover:bg-[#18181B] active:scale-[0.99] disabled:opacity-45"
+            className="tf-btn-primary mt-4 flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-[14px] font-bold text-[#FACC15] disabled:opacity-45"
           >
             {scanning ? (
               <>
-                <Sparkles className="h-4 w-4 animate-spin text-[#34D399]" />
+                <Activity className="h-4 w-4 animate-pulse text-[#FACC15]" />
                 Scanning Trust Graph...
               </>
             ) : (
               <>
-                <Search className="h-4 w-4 text-[#34D399]" />
+                <Search className="h-4 w-4 text-[#FACC15]" />
                 Check Real or Fake
               </>
             )}
@@ -149,12 +149,12 @@ export const ScamCheckerModal: React.FC<Props> = ({ open, onClose }) => {
                         ? 'REAL / VERIFIED'
                         : 'CAUTION'}
                     </span>
-                    <h4 className="mt-1 text-[14px] font-bold text-[#0B1226]">{result.headline}</h4>
+                    <h4 className="mt-1 text-[14px] font-bold text-[#07142B]">{result.headline}</h4>
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-[10px] text-[#64748B]">Confidence</p>
-                  <p className="tabular-nums text-[14px] font-extrabold text-[#0B1226]">{result.confidence}%</p>
+                  <p className="text-[10px] text-[#526480]">Confidence</p>
+                  <p className="tabular-nums text-[14px] font-extrabold text-[#07142B]">{result.confidence}%</p>
                 </div>
               </div>
 
@@ -177,7 +177,7 @@ export const ScamCheckerModal: React.FC<Props> = ({ open, onClose }) => {
                 ))}
               </div>
 
-              <div className="mt-3 rounded-xl bg-[#0F1B4C] px-3 py-2.5 text-[11.5px] text-white/90">
+              <div className="mt-3 rounded-xl bg-[#0B2249] px-3 py-2.5 text-[11.5px] text-white/90">
                 <span className="font-semibold text-[#34D399]">Safety Tip: </span>
                 {result.actionTip}
               </div>

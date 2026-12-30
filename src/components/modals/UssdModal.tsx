@@ -27,7 +27,7 @@ export const UssdModal: React.FC<Props> = ({ open, onClose }) => {
   return (
     <ModalPortal>
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-xs sm:items-center sm:p-4">
-      <div className="animate-sheet-up w-full max-w-[430px] overflow-hidden rounded-t-3xl bg-[#0F1B4C] text-white shadow-2xl sm:rounded-3xl">
+      <div className="animate-sheet-up w-full max-w-[430px] overflow-hidden rounded-t-3xl bg-[#0B2249] text-white shadow-2xl sm:rounded-3xl">
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#059669]/20 text-[#34D399]">

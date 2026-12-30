@@ -66,8 +66,8 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
   return (
     <ModalPortal>
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4">
-      <div className="animate-sheet-up max-h-[88vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F6F8FC] shadow-2xl sm:rounded-3xl">
-        <div className="flex items-center justify-between bg-[#0F1B4C] px-5 py-4 text-white">
+      <div className="animate-sheet-up max-h-[88vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F3F6FB] shadow-2xl sm:rounded-3xl">
+        <div className="flex items-center justify-between bg-[#0B2249] px-5 py-4 text-white">
           <div>
             <h3 className="text-[15px] font-bold">Create Group Vault</h3>
             <p className="text-[11px] text-white/60">Smart-locked • Zero invite links</p>
@@ -79,20 +79,20 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
 
         <form onSubmit={handleSubmit} className="space-y-4 p-5">
           <div>
-            <label className="text-[11.5px] font-semibold text-[#0B1226]">Vault Mode</label>
+            <label className="text-[11.5px] font-semibold text-[#07142B]">Vault Mode</label>
             <div className="mt-1.5 grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setMode('ajo')}
                 className={`rounded-2xl border p-3 text-left transition ${
                   mode === 'ajo'
-                    ? 'border-[#09090B] bg-[#0F1B4C] text-white'
-                    : 'border-slate-200 bg-white text-[#0B1226]'
+                    ? 'border-[#09090B] bg-[#0B2249] text-white'
+                    : 'border-slate-200 bg-white text-[#07142B]'
                 }`}
               >
                 <Users className={`h-4 w-4 ${mode === 'ajo' ? 'text-[#34D399]' : 'text-[#059669]'}`} />
                 <p className="mt-1.5 text-[12.5px] font-bold">Rotational Circle</p>
-                <p className={`text-[10.5px] ${mode === 'ajo' ? 'text-white/65' : 'text-[#64748B]'}`}>
+                <p className={`text-[10.5px] ${mode === 'ajo' ? 'text-white/65' : 'text-[#526480]'}`}>
                   Ajo / Esusu payout turns
                 </p>
               </button>
@@ -102,13 +102,13 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
                 onClick={() => setMode('target')}
                 className={`rounded-2xl border p-3 text-left transition ${
                   mode === 'target'
-                    ? 'border-[#09090B] bg-[#0F1B4C] text-white'
-                    : 'border-slate-200 bg-white text-[#0B1226]'
+                    ? 'border-[#09090B] bg-[#0B2249] text-white'
+                    : 'border-slate-200 bg-white text-[#07142B]'
                 }`}
               >
                 <Target className={`h-4 w-4 ${mode === 'target' ? 'text-[#34D399]' : 'text-[#059669]'}`} />
                 <p className="mt-1.5 text-[12.5px] font-bold">Target Pool</p>
-                <p className={`text-[10.5px] ${mode === 'target' ? 'text-white/65' : 'text-[#64748B]'}`}>
+                <p className={`text-[10.5px] ${mode === 'target' ? 'text-white/65' : 'text-[#526480]'}`}>
                   Aso-ebi, Estate Bills, Trips
                 </p>
               </button>
@@ -116,44 +116,44 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
           </div>
 
           <div>
-            <label className="text-[11.5px] font-semibold text-[#0B1226]">Vault Name</label>
+            <label className="text-[11.5px] font-semibold text-[#07142B]">Vault Name</label>
             <input
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={mode === 'ajo' ? 'e.g. Lekki Founders Monthly Ajo' : 'e.g. Chika Wedding Aso-Ebi Pool'}
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] text-[#07142B] focus:border-[#0B2249] focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-[11.5px] font-semibold text-[#0B1226]">Per Member (₦)</label>
+              <label className="text-[11.5px] font-semibold text-[#07142B]">Per Member (₦)</label>
               <input
                 type="text"
                 inputMode="numeric"
                 value={contributionStr}
                 onChange={(e) => setContributionStr(e.target.value.replace(/[^\d]/g, ''))}
-                className="tabular-nums mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[14px] font-bold text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
+                className="tabular-nums mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[14px] font-bold text-[#07142B] focus:border-[#0B2249] focus:outline-none"
               />
             </div>
             <div>
-              <label className="text-[11.5px] font-semibold text-[#0B1226]">Members / Slots</label>
+              <label className="text-[11.5px] font-semibold text-[#07142B]">Members / Slots</label>
               <input
                 type="number"
                 min={2}
                 max={50}
                 value={memberCountStr}
                 onChange={(e) => setMemberCountStr(e.target.value)}
-                className="tabular-nums mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[14px] font-bold text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
+                className="tabular-nums mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[14px] font-bold text-[#07142B] focus:border-[#0B2249] focus:outline-none"
               />
             </div>
           </div>
 
           {mode === 'ajo' && (
             <div className="tf-card space-y-2.5 p-3.5">
-              <label className="block text-[11.5px] font-bold text-[#0B1226]">
+              <label className="block text-[11.5px] font-bold text-[#07142B]">
                 Rotational Payment Plan
               </label>
               <div className="grid grid-cols-2 gap-1.5">
@@ -170,7 +170,7 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
                     className={`rounded-xl border px-3 py-2 text-left transition ${
                       ajoFrequency === opt.id
                         ? 'border-[#059669] bg-emerald-50 text-emerald-900'
-                        : 'border-slate-200 bg-[#F6F8FC] text-[#52525B]'
+                        : 'border-slate-200 bg-[#F3F6FB] text-[#52525B]'
                     }`}
                   >
                     <p className="text-[12px] font-bold">{opt.label}</p>
@@ -184,7 +184,7 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
                 <select
                   value={ajoPayoutDay}
                   onChange={(e) => setAjoPayoutDay(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-[#F6F8FC] px-3 py-2 text-[12.5px] font-semibold text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-[#F3F6FB] px-3 py-2 text-[12.5px] font-semibold text-[#07142B] focus:border-[#0B2249] focus:outline-none"
                 >
                   {(ajoFrequency === 'weekly' ? WEEKLY_PAYOUT_DAYS : MONTHLY_PAYOUT_DAYS).map((day) => (
                     <option key={day} value={day}>
@@ -217,11 +217,11 @@ export const CreateVaultModal: React.FC<{ open: boolean; onClose: () => void }> 
           {mode === 'ajo' && (
             <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3">
               <div className="pr-3">
-                <p className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#0B1226]">
+                <p className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#07142B]">
                   <ShieldCheck className="h-4 w-4 text-[#059669]" />
                   Default Insurance (+1.5%)
                 </p>
-                <p className="text-[11px] text-[#64748B]">
+                <p className="text-[11px] text-[#526480]">
                   Covers missed slots automatically on payout day
                 </p>
               </div>
@@ -312,8 +312,8 @@ export const InviteVaultModal: React.FC<{
   return (
     <ModalPortal>
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4">
-      <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F6F8FC] shadow-2xl sm:rounded-3xl">
-        <div className="flex items-center justify-between bg-[#0F1B4C] px-5 py-4 text-white">
+      <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F3F6FB] shadow-2xl sm:rounded-3xl">
+        <div className="flex items-center justify-between bg-[#0B2249] px-5 py-4 text-white">
           <div>
             <h3 className="text-[15px] font-bold">Add / Join Members</h3>
             <p className="text-[11px] text-[#34D399]">Anti-Phishing Policy: Zero Invite Links</p>
@@ -329,7 +329,7 @@ export const InviteVaultModal: React.FC<{
             No clickable URLs are ever generated. Scammers cannot clone your invite.
           </div>
 
-          <div className="grid grid-cols-3 gap-1 rounded-2xl bg-blue-100/65 p-1">
+          <div className="grid grid-cols-3 gap-1 rounded-2xl bg-[#0B2249]/10 p-1">
             {[
               { id: 'code' as const, label: '6-Digit Code', icon: KeyRound },
               { id: 'phone' as const, label: 'Phone Add', icon: UserPlus },
@@ -341,7 +341,7 @@ export const InviteVaultModal: React.FC<{
                   key={t.id}
                   onClick={() => setTab(t.id)}
                   className={`flex items-center justify-center gap-1 rounded-xl py-2 text-[11.5px] font-bold transition ${
-                    tab === t.id ? 'bg-white text-[#0B1226] shadow-xs' : 'text-[#52525B]'
+                    tab === t.id ? 'bg-white text-[#07142B] shadow-xs' : 'text-[#52525B]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -354,26 +354,26 @@ export const InviteVaultModal: React.FC<{
           {tab === 'code' && (
             <div className="mt-4 space-y-4">
               <div className="tf-card p-4 text-center">
-                <p className="text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
+                <p className="text-[11px] font-semibold tracking-wider text-[#526480] uppercase">
                   One-Time Join Code
                 </p>
-                <div className="font-mono-code mt-2 text-[34px] font-extrabold tracking-[0.18em] text-[#0B1226]">
+                <div className="font-mono-code mt-2 text-[34px] font-extrabold tracking-[0.18em] text-[#07142B]">
                   {vault.joinCode}
                 </div>
-                <p className="mt-1 text-[11px] text-[#64748B]">
+                <p className="mt-1 text-[11px] text-[#526480]">
                   Expires automatically in 15 mins • Single-group bound
                 </p>
                 <div className="mt-4 flex gap-2">
                   <button
                     onClick={handleCopyCode}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F1B4C] py-2.5 text-[12.5px] font-bold text-white transition active:scale-95"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0B2249] py-2.5 text-[12.5px] font-bold text-white transition active:scale-95"
                   >
                     <Copy className="h-3.5 w-3.5 text-[#34D399]" />
                     Copy Code
                   </button>
                   <button
                     onClick={() => regenerateJoinCode(vault.id)}
-                    className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[12.5px] font-bold text-[#0B1226] hover:bg-zinc-50"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[12.5px] font-bold text-[#07142B] hover:bg-zinc-50"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                     Rotate
@@ -382,7 +382,7 @@ export const InviteVaultModal: React.FC<{
               </div>
 
               <form onSubmit={handleJoinCode} className="tf-card p-4">
-                <p className="text-[12px] font-bold text-[#0B1226]">Join another circle with a 6-digit code</p>
+                <p className="text-[12px] font-bold text-[#07142B]">Join another circle with a 6-digit code</p>
                 <div className="mt-2 flex gap-2">
                   <input
                     type="text"
@@ -391,7 +391,7 @@ export const InviteVaultModal: React.FC<{
                     value={joinCodeInput}
                     onChange={(e) => setJoinCodeInput(e.target.value)}
                     placeholder="e.g. 512904"
-                    className="font-mono-code min-w-0 flex-1 rounded-xl border border-slate-200 bg-[#F6F8FC] px-3 py-2 text-[13px] font-bold tracking-wider text-[#0B1226] placeholder:tracking-normal focus:border-[#2563EB] focus:outline-none"
+                    className="font-mono-code min-w-0 flex-1 rounded-xl border border-slate-200 bg-[#F3F6FB] px-3 py-2 text-[13px] font-bold tracking-wider text-[#07142B] placeholder:tracking-normal focus:border-[#0B2249] focus:outline-none"
                   />
                   <button
                     type="submit"
@@ -408,28 +408,28 @@ export const InviteVaultModal: React.FC<{
           {tab === 'phone' && (
             <form onSubmit={handleAddContact} className="tf-card mt-4 space-y-3 p-4">
               <div>
-                <label className="text-[11.5px] font-semibold text-[#0B1226]">Member Full Name</label>
+                <label className="text-[11.5px] font-semibold text-[#07142B]">Member Full Name</label>
                 <input
                   type="text"
                   required
                   value={phoneName}
                   onChange={(e) => setPhoneName(e.target.value)}
                   placeholder="e.g. Babatunde Raji"
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-[#F6F8FC] px-3.5 py-2.5 text-[13px] text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-[#F3F6FB] px-3.5 py-2.5 text-[13px] text-[#07142B] focus:border-[#0B2249] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="text-[11.5px] font-semibold text-[#0B1226]">Nigerian Phone Number</label>
+                <label className="text-[11.5px] font-semibold text-[#07142B]">Nigerian Phone Number</label>
                 <input
                   type="tel"
                   required
                   value={phoneNum}
                   onChange={(e) => setPhoneNum(e.target.value)}
                   placeholder="+234 803 000 0000"
-                  className="font-mono-code mt-1 w-full rounded-xl border border-slate-200 bg-[#F6F8FC] px-3.5 py-2.5 text-[13px] text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
+                  className="font-mono-code mt-1 w-full rounded-xl border border-slate-200 bg-[#F3F6FB] px-3.5 py-2.5 text-[13px] text-[#07142B] focus:border-[#0B2249] focus:outline-none"
                 />
               </div>
-              <p className="text-[11px] text-[#64748B]">
+              <p className="text-[11px] text-[#526480]">
                 Member receives an SMS + USSD *955# confirmation prompt linked to their NIN.
               </p>
               <button
@@ -443,8 +443,8 @@ export const InviteVaultModal: React.FC<{
 
           {tab === 'qr' && (
             <div className="tf-card mt-4 p-5 text-center">
-              <p className="text-[13px] font-bold text-[#0B1226]">In-Person Scan Only</p>
-              <p className="mt-0.5 text-[11px] text-[#64748B]">
+              <p className="text-[13px] font-bold text-[#07142B]">In-Person Scan Only</p>
+              <p className="mt-0.5 text-[11px] text-[#526480]">
                 Scan directly in person — cannot be forwarded as a link
               </p>
 
@@ -453,14 +453,14 @@ export const InviteVaultModal: React.FC<{
                   {cells.map((filled, idx) => (
                     <div
                       key={idx}
-                      className={`rounded-[1px] ${filled ? 'bg-[#0F1B4C]' : 'bg-transparent'}`}
+                      className={`rounded-[1px] ${filled ? 'bg-[#0B2249]' : 'bg-transparent'}`}
                     />
                   ))}
                 </div>
               </div>
 
               <div className="mt-3 flex items-center justify-center gap-2">
-                <span className="font-mono-code rounded-full bg-zinc-100 px-3 py-1 text-[12px] font-bold text-[#0B1226]">
+                <span className="font-mono-code rounded-full bg-zinc-100 px-3 py-1 text-[12px] font-bold text-[#07142B]">
                   PIN: {vault.joinCode}
                 </span>
                 <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
@@ -514,8 +514,8 @@ export const ExternalTransferSimModal: React.FC<{
   return (
     <ModalPortal>
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 backdrop-blur-xs sm:items-center sm:p-4">
-      <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F6F8FC] shadow-2xl sm:rounded-3xl">
-        <div className="flex items-center justify-between bg-[#0F1B4C] px-5 py-4 text-white">
+      <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F3F6FB] shadow-2xl sm:rounded-3xl">
+        <div className="flex items-center justify-between bg-[#0B2249] px-5 py-4 text-white">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#059669]/20 text-[#34D399]">
               <Building2 className="h-4 w-4" />
@@ -534,7 +534,7 @@ export const ExternalTransferSimModal: React.FC<{
           {pendingMembers.length === 0 ? (
             <div className="rounded-2xl bg-emerald-50 p-5 text-center">
               <CheckCircle2 className="mx-auto h-8 w-8 text-[#059669]" />
-              <p className="mt-2 text-[14px] font-bold text-[#0B1226]">Every member has paid!</p>
+              <p className="mt-2 text-[14px] font-bold text-[#07142B]">Every member has paid!</p>
               <p className="mt-1 text-[12px] text-[#52525B]">
                 All {vault.members.length} contributions in this vault have been received.
               </p>
@@ -584,13 +584,13 @@ export const ExternalTransferSimModal: React.FC<{
 
               <div className="tf-card space-y-3 p-4">
                 <div>
-                  <label className="text-[11.5px] font-semibold text-[#0B1226]">
+                  <label className="text-[11.5px] font-semibold text-[#07142B]">
                     Pending / Overdue Member
                   </label>
                   <select
                     value={activeMember?.id ?? ''}
                     onChange={(e) => setSelectedMemberId(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-200 bg-[#F6F8FC] px-3 py-2.5 text-[13px] font-semibold text-[#0B1226] focus:border-[#2563EB] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-slate-200 bg-[#F3F6FB] px-3 py-2.5 text-[13px] font-semibold text-[#07142B] focus:border-[#0B2249] focus:outline-none"
                   >
                     {pendingMembers.map((m) => (
                       <option key={m.id} value={m.id}>
@@ -601,7 +601,7 @@ export const ExternalTransferSimModal: React.FC<{
                 </div>
 
                 <div>
-                  <label className="text-[11.5px] font-semibold text-[#0B1226]">Sender&apos;s External Bank</label>
+                  <label className="text-[11.5px] font-semibold text-[#07142B]">Sender&apos;s External Bank</label>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {['GTBank', 'Zenith Bank', 'Access Bank', 'FirstBank', 'UBA'].map((b) => (
                       <button
@@ -610,8 +610,8 @@ export const ExternalTransferSimModal: React.FC<{
                         onClick={() => setSelectedBank(b)}
                         className={`rounded-xl px-2.5 py-1.5 text-[11.5px] font-bold transition ${
                           selectedBank === b
-                            ? 'bg-[#0F1B4C] text-white'
-                            : 'border border-slate-200 bg-[#F6F8FC] text-[#52525B]'
+                            ? 'bg-[#0B2249] text-white'
+                            : 'border border-slate-200 bg-[#F3F6FB] text-[#52525B]'
                         }`}
                       >
                         {b}

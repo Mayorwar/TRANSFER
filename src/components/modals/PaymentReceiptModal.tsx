@@ -108,7 +108,7 @@ export const PaymentReceiptModal: React.FC = () => {
   return (
     <ModalPortal>
       <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 backdrop-blur-xs sm:items-center sm:p-4">
-        <div className="animate-sheet-up flex max-h-[92vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-3xl bg-[#F6F8FC] shadow-2xl sm:rounded-3xl">
+        <div className="animate-sheet-up flex max-h-[92vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-3xl bg-[#F3F6FB] shadow-2xl sm:rounded-3xl">
           {/* Celebratory Sapphire Success Header */}
           <div className="tf-modal-header relative px-5 pt-5 pb-6 text-center text-white">
             <button
@@ -123,7 +123,7 @@ export const PaymentReceiptModal: React.FC = () => {
               <CheckCircle2 className="h-8 w-8 text-[#34D399]" />
             </div>
 
-            <p className="mt-3 text-[12px] font-bold tracking-wider text-sky-300 uppercase">
+            <p className="mt-3 text-[12px] font-bold tracking-wider text-[#FACC15] uppercase">
               {activeReceipt.status}
             </p>
             <h3 className="tabular-nums font-display mt-1 text-[32px] font-extrabold leading-none tracking-tight text-white">
@@ -137,12 +137,12 @@ export const PaymentReceiptModal: React.FC = () => {
           {/* Scrollable Body */}
           <div className="no-scrollbar flex-1 space-y-3.5 overflow-y-auto p-5">
             {/* Switch between Structured Details & Live Image Receipt Preview */}
-            <div className="grid grid-cols-2 gap-1 rounded-2xl bg-blue-100/65 p-1">
+            <div className="grid grid-cols-2 gap-1 rounded-2xl bg-[#0B2249]/10 p-1">
               <button
                 type="button"
                 onClick={() => setViewMode('summary')}
                 className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-[12px] font-bold transition ${
-                  viewMode === 'summary' ? 'bg-white text-[#0B1226] shadow-xs' : 'text-[#52525B]'
+                  viewMode === 'summary' ? 'bg-white text-[#07142B] shadow-xs' : 'text-[#52525B]'
                 }`}
               >
                 <ReceiptText className="h-3.5 w-3.5 text-[#059669]" />
@@ -152,7 +152,7 @@ export const PaymentReceiptModal: React.FC = () => {
                 type="button"
                 onClick={() => setViewMode('preview')}
                 className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-[12px] font-bold transition ${
-                  viewMode === 'preview' ? 'bg-white text-[#0B1226] shadow-xs' : 'text-[#52525B]'
+                  viewMode === 'preview' ? 'bg-white text-[#07142B] shadow-xs' : 'text-[#52525B]'
                 }`}
               >
                 <Eye className="h-3.5 w-3.5 text-[#059669]" />
@@ -163,49 +163,49 @@ export const PaymentReceiptModal: React.FC = () => {
             {viewMode === 'summary' ? (
               <div className="tf-card divide-y divide-slate-100 overflow-hidden text-[12.5px]">
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
-                  <span className="text-[#64748B]">Recipient</span>
-                  <span className="text-right font-bold text-[#0B1226]">{activeReceipt.recipientName}</span>
+                  <span className="text-[#526480]">Recipient</span>
+                  <span className="text-right font-bold text-[#07142B]">{activeReceipt.recipientName}</span>
                 </div>
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
-                  <span className="text-[#64748B]">Bank &amp; Account</span>
-                  <span className="font-mono-code text-right text-[12px] font-semibold text-[#0B1226]">
+                  <span className="text-[#526480]">Bank &amp; Account</span>
+                  <span className="font-mono-code text-right text-[12px] font-semibold text-[#07142B]">
                     {activeReceipt.recipientBank} • {activeReceipt.recipientAccount}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
-                  <span className="text-[#64748B]">Channel</span>
-                  <span className="font-semibold text-[#0B1226]">{activeReceipt.paymentChannel}</span>
+                  <span className="text-[#526480]">Channel</span>
+                  <span className="font-semibold text-[#07142B]">{activeReceipt.paymentChannel}</span>
                 </div>
                 {activeReceipt.narration?.trim() ? (
                   <div className="flex items-center justify-between gap-2 px-4 py-3">
-                    <span className="text-[#64748B]">Narration</span>
-                    <span className="max-w-[60%] truncate text-right font-medium text-[#0B1226]">
+                    <span className="text-[#526480]">Narration</span>
+                    <span className="max-w-[60%] truncate text-right font-medium text-[#07142B]">
                       {activeReceipt.narration}
                     </span>
                   </div>
                 ) : null}
                 {activeReceipt.roundUpAmount && activeReceipt.roundUpAmount > 0 ? (
                   <div className="flex items-center justify-between gap-2 px-4 py-3">
-                    <span className="text-[#64748B]">Optional Round-Up</span>
+                    <span className="text-[#526480]">Optional Round-Up</span>
                     <span className="tabular-nums font-semibold text-[#059669]">
                       +{formatNaira(activeReceipt.roundUpAmount, true)} saved
                     </span>
                   </div>
                 ) : null}
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
-                  <span className="text-[#64748B]">Reference</span>
+                  <span className="text-[#526480]">Reference</span>
                   <button
                     type="button"
                     onClick={handleCopyRef}
-                    className="font-mono-code inline-flex items-center gap-1 font-bold text-[#0B1226] hover:text-[#059669]"
+                    className="font-mono-code inline-flex items-center gap-1 font-bold text-[#07142B] hover:text-[#059669]"
                   >
                     {activeReceipt.reference}
                     <Copy className="h-3 w-3 text-[#059669]" />
                   </button>
                 </div>
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
-                  <span className="text-[#64748B]">Date &amp; Time</span>
-                  <span className="text-right text-[11.5px] font-medium text-[#0B1226]">
+                  <span className="text-[#526480]">Date &amp; Time</span>
+                  <span className="text-right text-[11.5px] font-medium text-[#07142B]">
                     {activeReceipt.timestamp}
                   </span>
                 </div>
@@ -227,7 +227,7 @@ export const PaymentReceiptModal: React.FC = () => {
                     className="w-full rounded-xl border border-zinc-100 object-contain"
                   />
                 ) : (
-                  <div className="p-6 text-center text-[12px] text-[#64748B]">
+                  <div className="p-6 text-center text-[12px] text-[#526480]">
                     Generating receipt preview...
                   </div>
                 )}
@@ -236,16 +236,16 @@ export const PaymentReceiptModal: React.FC = () => {
 
             {/* Dual Receipt Export Section: PDF & Image */}
             <div className="space-y-2 pt-0.5">
-              <p className="px-1 text-[11px] font-bold tracking-wider text-[#64748B] uppercase">
+              <p className="px-1 text-[11px] font-bold tracking-wider text-[#526480] uppercase">
                 Download Official Receipt
               </p>
               <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   onClick={handleDownloadPdf}
-                  className="flex items-center justify-center gap-2 rounded-2xl bg-[#0F1B4C] px-3 py-3 text-[12.5px] font-bold text-white shadow-xs transition hover:bg-[#1E3A8A] active:scale-[0.98]"
+                  className="flex items-center justify-center gap-2 rounded-2xl bg-[#0B2249] px-3 py-3 text-[12.5px] font-bold text-white shadow-xs transition hover:bg-[#13346B] active:scale-[0.98]"
                 >
-                  <FileText className="h-4 w-4 text-sky-300" />
+                  <FileText className="h-4 w-4 text-[#FACC15]" />
                   <span>{downloadedPdf ? 'PDF Saved ✓' : 'PDF Receipt'}</span>
                   <Download className="h-3.5 w-3.5 text-blue-200/75" />
                 </button>
@@ -267,7 +267,7 @@ export const PaymentReceiptModal: React.FC = () => {
               <button
                 type="button"
                 onClick={handleShare}
-                className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white py-3 text-[13px] font-bold text-[#0B1226] transition hover:border-[#2563EB] active:scale-[0.98]"
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white py-3 text-[13px] font-bold text-[#07142B] transition hover:border-[#0B2249] active:scale-[0.98]"
               >
                 <Share2 className="h-4 w-4 text-[#059669]" />
                 Share
@@ -275,7 +275,7 @@ export const PaymentReceiptModal: React.FC = () => {
               <button
                 type="button"
                 onClick={clearPaymentReceipt}
-                className="flex-1 rounded-2xl bg-zinc-200/80 py-3 text-[13px] font-bold text-[#0B1226] transition hover:bg-zinc-300/80 active:scale-[0.98]"
+                className="flex-1 rounded-2xl bg-zinc-200/80 py-3 text-[13px] font-bold text-[#07142B] transition hover:bg-zinc-300/80 active:scale-[0.98]"
               >
                 Done
               </button>

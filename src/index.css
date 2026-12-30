@@ -2,17 +2,16 @@
 
 @layer base {
   :root {
-    --tf-ink: #0B1226;
-    --tf-slate: #475569;
-    --tf-bg: #F6F8FC;
+    --tf-ink: #07142B;
+    --tf-navy: #0B2249;
+    --tf-navy-mid: #13346B;
+    --tf-slate: #526480;
+    --tf-bg: #F3F6FB;
     --tf-card: #FFFFFF;
-    --tf-border: #E2E8F5;
-    --tf-primary: #2563EB;
-    --tf-indigo: #4F46E5;
-    --tf-navy: #0F1B4C;
-    --tf-sky: #38BDF8;
+    --tf-border: #DCE5F2;
+    --tf-yellow: #FACC15;
+    --tf-yellow-deep: #CA8A04;
     --tf-emerald: #10B981;
-    --tf-amber: #F59E0B;
     --tf-red: #EF4444;
   }
 
@@ -22,8 +21,8 @@
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #EBF0FA;
-    color: #0B1226;
+    background-color: #08152E;
+    color: #07142B;
     margin: 0;
     padding: 0;
     -webkit-font-smoothing: antialiased;
@@ -44,14 +43,14 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Silky Pearl-White Surface Card with Subtle Sapphire Shadow */
+/* Crisp White Surface Card on Soft Ice-Blue Canvas */
 .tf-card {
   background: #ffffff;
-  border: 1px solid rgba(30, 58, 138, 0.075);
-  border-radius: 24px;
+  border: 1px solid rgba(11, 34, 73, 0.08);
+  border-radius: 22px;
   box-shadow:
-    0 1px 2px rgba(15, 27, 76, 0.03),
-    0 10px 28px -10px rgba(37, 99, 235, 0.08);
+    0 1px 2px rgba(7, 20, 43, 0.04),
+    0 10px 26px -10px rgba(11, 34, 73, 0.09);
 }
 
 .tf-card-interactive {
@@ -60,60 +59,75 @@
     border-color 0.2s ease;
 }
 .tf-card-interactive:hover {
-  border-color: rgba(37, 99, 235, 0.24);
+  border-color: rgba(234, 179, 8, 0.45);
   box-shadow:
-    0 4px 10px rgba(15, 27, 76, 0.04),
-    0 16px 34px -12px rgba(37, 99, 235, 0.16);
+    0 4px 10px rgba(7, 20, 43, 0.05),
+    0 16px 32px -12px rgba(11, 34, 73, 0.16);
 }
 
-/* Signature Holographic Sapphire-Cobalt Titanium Balance Card */
+/* Signature Midnight Dark Blue Balance Card with Subtle Warm Yellow Sheen */
 .tf-metal-card {
   background:
-    radial-gradient(120% 100% at 95% 4%, rgba(56, 189, 248, 0.42) 0%, rgba(79, 70, 229, 0.12) 45%, rgba(15, 27, 76, 0) 72%),
-    radial-gradient(95% 95% at 0% 100%, rgba(129, 140, 248, 0.36) 0%, rgba(30, 58, 138, 0) 58%),
-    radial-gradient(60% 60% at 76% 96%, rgba(251, 191, 36, 0.18) 0%, rgba(15, 27, 76, 0) 60%),
-    linear-gradient(142deg, #0D1B4C 0%, #1D4ED8 54%, #4338CA 100%);
+    radial-gradient(105% 95% at 96% 4%, rgba(250, 204, 21, 0.22) 0%, rgba(234, 179, 8, 0.05) 38%, rgba(7, 20, 43, 0) 68%),
+    radial-gradient(90% 90% at 4% 100%, rgba(30, 64, 138, 0.45) 0%, rgba(7, 20, 43, 0) 60%),
+    linear-gradient(148deg, #07142B 0%, #0C2550 56%, #143770 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 24px 48px -18px rgba(29, 78, 216, 0.55);
+    inset 0 1px 0 rgba(250, 204, 21, 0.22),
+    0 24px 48px -18px rgba(7, 20, 43, 0.65);
 }
 
-/* Luminous Cobalt-Indigo Auth Hero */
+/* Dark Blue & Subtle Yellow Auth Hero */
 .tf-auth-hero {
   background:
-    radial-gradient(115% 100% at 96% 6%, rgba(56, 189, 248, 0.38) 0%, rgba(79, 70, 229, 0.08) 48%, rgba(15, 27, 76, 0) 72%),
-    radial-gradient(85% 90% at 4% 100%, rgba(167, 139, 250, 0.28) 0%, rgba(15, 27, 76, 0) 58%),
-    linear-gradient(145deg, #0F1B4C 0%, #1E40AF 56%, #4F46E5 100%);
+    radial-gradient(110% 100% at 96% 6%, rgba(250, 204, 21, 0.22) 0%, rgba(234, 179, 8, 0.04) 40%, rgba(7, 20, 43, 0) 68%),
+    radial-gradient(85% 90% at 4% 100%, rgba(29, 78, 168, 0.35) 0%, rgba(7, 20, 43, 0) 60%),
+    linear-gradient(150deg, #07142B 0%, #0B2249 58%, #13346B 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 20px 42px -16px rgba(30, 64, 175, 0.52);
+    inset 0 1px 0 rgba(250, 204, 21, 0.2),
+    0 20px 42px -16px rgba(7, 20, 43, 0.58);
 }
 
-/* Deep Sapphire Modal Header */
+/* Deep Dark Blue Modal Header */
 .tf-modal-header {
   background:
-    radial-gradient(100% 120% at 95% 0%, rgba(56, 189, 248, 0.28) 0%, rgba(15, 27, 76, 0) 60%),
-    linear-gradient(135deg, #0B1437 0%, #1E3A8A 62%, #3730A3 100%);
+    radial-gradient(100% 120% at 95% 0%, rgba(250, 204, 21, 0.18) 0%, rgba(7, 20, 43, 0) 58%),
+    linear-gradient(135deg, #07142B 0%, #0B2249 62%, #13346B 100%);
 }
 
-/* Primary Electric Cobalt-to-Indigo Action Button */
+/* Primary Deep Dark Blue Action Button with Subtle Yellow Border Highlight */
 .tf-btn-primary,
 .tf-btn-emerald {
-  background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+  background: linear-gradient(135deg, #0B2249 0%, #153B7A 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 10px 22px -8px rgba(37, 99, 235, 0.55);
+    inset 0 1px 0 rgba(250, 204, 21, 0.28),
+    0 10px 22px -8px rgba(7, 20, 43, 0.55);
   transition: transform 0.15s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
 .tf-btn-primary:hover:not(:disabled),
 .tf-btn-emerald:hover:not(:disabled) {
-  filter: brightness(1.06);
+  filter: brightness(1.1);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    0 14px 26px -8px rgba(79, 70, 229, 0.6);
+    inset 0 1px 0 rgba(250, 204, 21, 0.4),
+    0 14px 26px -8px rgba(11, 34, 73, 0.62);
 }
 .tf-btn-primary:active:not(:disabled),
 .tf-btn-emerald:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Subtle Warm Yellow Accent CTA (Used on Dark Blue Hero Cards) */
+.tf-btn-yellow {
+  background: linear-gradient(135deg, #FDE047 0%, #FACC15 58%, #EAB308 100%);
+  color: #07142B;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 10px 22px -8px rgba(250, 204, 21, 0.45);
+  transition: transform 0.15s ease, filter 0.16s ease;
+}
+.tf-btn-yellow:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+.tf-btn-yellow:active:not(:disabled) {
   transform: scale(0.985);
 }
 
@@ -122,19 +136,19 @@
   transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
 .tf-input:focus {
-  border-color: #2563EB;
+  border-color: #0B2249;
   background-color: #ffffff;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 4px rgba(11, 34, 73, 0.1);
   outline: none;
 }
 
-/* Floating Glass Bottom Dock */
+/* Deep Midnight Dark Blue Floating Pill Bottom Dock */
 .tf-floating-dock {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(30, 58, 138, 0.09);
+  background: rgba(7, 20, 43, 0.94);
+  border: 1px solid rgba(250, 204, 21, 0.18);
   box-shadow:
-    0 12px 32px -8px rgba(15, 27, 76, 0.18),
-    0 2px 6px rgba(15, 27, 76, 0.06);
+    0 14px 36px -8px rgba(7, 20, 43, 0.48),
+    0 2px 6px rgba(7, 20, 43, 0.2);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
