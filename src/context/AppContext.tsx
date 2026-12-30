@@ -19,6 +19,7 @@ import { formatNaira, generateJoinCode, generateReceiptCode, getSoundboxPhrase }
 import { formatReceiptTimestamp, PaymentReceiptData } from '../utils/receiptGenerator';
 import {
   apiDispenseTransfer,
+  apiGetHealth,
   apiGetMe,
   apiLoadState,
   apiLogin,
@@ -198,6 +199,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const clientIdRef = useRef(`cli-${Math.random().toString(36).slice(2, 10)}`);
   const stateHydratedRef = useRef(false);
   const skipNextRemoteSaveRef = useRef(false);
+  const lastRemoteUpdatedAtRef = useRef<string | null>(null);
+  const seenCreditAlertIdRef = useRef<string | null>(null);
+  const isSavingRemoteRef = useRef(false);
 
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -237,8 +241,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           } else {
             const clean = createCleanUserState(me.user);
             setState(clean);
-            await apiSaveState(savedToken, clean, clientIdRef.current);
+            const saved = await apiSaveState(savedToken, clean, clientIdRef.current);
+            lastRemoteUpdatedAtRef.current = saved.savedAt;
           }
+          if (remote.updatedAt) lastRemoteUpdatedAtRef.current = remote.updatedAt;
+          if (remote.lastCreditAlert?.id) seenCreditAlertIdRef.current = remote.lastCreditAlert.id;
           stateHydratedRef.current = true;
           setLastSyncedAt(remote.updatedAt);
           setAuthStage('authenticated');
@@ -260,55 +267,121 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, []);
 
-  // Realtime SSE stream when authenticated
+  // Realtime Sync: Uses SSE locally (node server) OR smart 2.5s Supabase live sync on Vercel
   useEffect(() => {
     if (authStage !== 'authenticated' || !authToken) {
       setIsRealtimeConnected(false);
       return;
     }
 
-    const es = new EventSource(`/api/events?token=${encodeURIComponent(authToken)}`);
+    let cancelled = false;
+    let es: EventSource | null = null;
+    let pollTimer: number | null = null;
 
-    es.addEventListener('connected', () => {
+    const startSupabasePolling = () => {
       setIsRealtimeConnected(true);
-    });
-
-    es.addEventListener('state_update', (evt) => {
-      try {
-        const payload = JSON.parse((evt as MessageEvent).data) as {
-          state?: AppState;
-          sourceClientId?: string | null;
-          creditAlert?: { amount: number; fromName: string; ref: string };
-          timestamp?: string;
-        };
-        if (payload.sourceClientId && payload.sourceClientId === clientIdRef.current) {
+      const pollOnce = async () => {
+        if (cancelled || document.visibilityState !== 'visible' || isSavingRemoteRef.current) {
           return;
         }
-        if (payload.state) {
-          skipNextRemoteSaveRef.current = true;
-          setState(payload.state);
-          if (payload.timestamp) setLastSyncedAt(payload.timestamp);
-          if (payload.creditAlert) {
+        try {
+          const remote = await apiLoadState(authToken);
+          if (cancelled) return;
+          setIsRealtimeConnected(true);
+
+          const isNewer =
+            Boolean(remote.updatedAt) &&
+            remote.updatedAt !== lastRemoteUpdatedAtRef.current;
+
+          if (isNewer && remote.state) {
+            lastRemoteUpdatedAtRef.current = remote.updatedAt;
+            skipNextRemoteSaveRef.current = true;
+            setState(remote.state);
+            setLastSyncedAt(remote.updatedAt);
+          }
+
+          if (
+            remote.lastCreditAlert?.id &&
+            remote.lastCreditAlert.id !== seenCreditAlertIdRef.current
+          ) {
+            seenCreditAlertIdRef.current = remote.lastCreditAlert.id;
             pushToast(
-              `Credit Alert: +${formatNaira(payload.creditAlert.amount, true)}`,
-              `Received instantly from ${payload.creditAlert.fromName} • Ref ${payload.creditAlert.ref}`,
+              `Credit Alert: +${formatNaira(remote.lastCreditAlert.amount, true)}`,
+              `Received instantly from ${remote.lastCreditAlert.fromName} • Ref ${remote.lastCreditAlert.ref}`,
               'success'
             );
-          } else {
-            pushToast('Realtime Sync Received', 'Account state updated live from another session', 'info');
           }
+        } catch {
+          if (!cancelled) setIsRealtimeConnected(false);
         }
-      } catch {
-        // ignore malformed frames
-      }
-    });
+      };
 
-    es.onerror = () => {
-      setIsRealtimeConnected(false);
+      pollTimer = window.setInterval(pollOnce, 2500);
     };
 
+    const connectTransport = async () => {
+      try {
+        const health = await apiGetHealth();
+        if (cancelled) return;
+        if (health.backend === 'vercel-supabase') {
+          startSupabasePolling();
+          return;
+        }
+      } catch {
+        if (cancelled) return;
+      }
+
+      // Local Node backend: native EventSource SSE
+      es = new EventSource(`/api/events?token=${encodeURIComponent(authToken)}`);
+
+      es.addEventListener('connected', () => {
+        setIsRealtimeConnected(true);
+      });
+
+      es.addEventListener('state_update', (evt) => {
+        try {
+          const payload = JSON.parse((evt as MessageEvent).data) as {
+            state?: AppState;
+            sourceClientId?: string | null;
+            creditAlert?: { amount: number; fromName: string; ref: string };
+            timestamp?: string;
+          };
+          if (payload.sourceClientId && payload.sourceClientId === clientIdRef.current) {
+            return;
+          }
+          if (payload.state) {
+            skipNextRemoteSaveRef.current = true;
+            setState(payload.state);
+            if (payload.timestamp) {
+              lastRemoteUpdatedAtRef.current = payload.timestamp;
+              setLastSyncedAt(payload.timestamp);
+            }
+            if (payload.creditAlert) {
+              pushToast(
+                `Credit Alert: +${formatNaira(payload.creditAlert.amount, true)}`,
+                `Received instantly from ${payload.creditAlert.fromName} • Ref ${payload.creditAlert.ref}`,
+                'success'
+              );
+            } else {
+              pushToast('Realtime Sync Received', 'Account state updated live from another session', 'info');
+            }
+          }
+        } catch {
+          // ignore malformed frames
+        }
+      });
+
+      es.onerror = () => {
+        setIsRealtimeConnected(false);
+      };
+    };
+
+    connectTransport();
+
     return () => {
-      es.close();
+      cancelled = true;
+      if (es) es.close();
+      if (pollTimer !== null) window.clearInterval(pollTimer);
       setIsRealtimeConnected(false);
     };
   }, [authStage, authToken, pushToast]);
@@ -331,10 +404,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     const timer = window.setTimeout(() => {
+      isSavingRemoteRef.current = true;
       apiSaveState(authToken, state, clientIdRef.current)
-        .then((res) => setLastSyncedAt(res.savedAt))
+        .then((res) => {
+          lastRemoteUpdatedAtRef.current = res.savedAt;
+          setLastSyncedAt(res.savedAt);
+        })
         .catch(() => {
           // keep local state even if offline temporarily
+        })
+        .finally(() => {
+          isSavingRemoteRef.current = false;
         });
     }, 180);
 
@@ -405,8 +485,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           const freshState: AppState = createCleanUserState(res.user);
           skipNextRemoteSaveRef.current = true;
           setState(freshState);
-          await apiSaveState(authToken, freshState, clientIdRef.current);
+          const saved = await apiSaveState(authToken, freshState, clientIdRef.current);
+          lastRemoteUpdatedAtRef.current = saved.savedAt;
         }
+        if (remote.updatedAt) lastRemoteUpdatedAtRef.current = remote.updatedAt;
+        if (remote.lastCreditAlert?.id) seenCreditAlertIdRef.current = remote.lastCreditAlert.id;
         stateHydratedRef.current = true;
         setLastSyncedAt(new Date().toISOString());
         setAuthStage('authenticated');
@@ -432,6 +515,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(STORAGE_KEY);
     stateHydratedRef.current = false;
+    lastRemoteUpdatedAtRef.current = null;
+    seenCreditAlertIdRef.current = null;
     setAuthToken(null);
     setCurrentUser(null);
     setIsRealtimeConnected(false);
@@ -550,6 +635,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         });
 
         skipNextRemoteSaveRef.current = true;
+        lastRemoteUpdatedAtRef.current = res.savedAt;
         setState(res.senderState);
         setLastSyncedAt(res.savedAt);
 
@@ -1495,6 +1581,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         });
 
         skipNextRemoteSaveRef.current = true;
+        lastRemoteUpdatedAtRef.current = res.savedAt;
         setState(res.senderState);
         setLastSyncedAt(res.savedAt);
 

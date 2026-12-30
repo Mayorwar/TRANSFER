@@ -67,9 +67,30 @@ export async function apiLogout(token: string): Promise<void> {
   }).catch(() => {});
 }
 
+export interface CreditAlertPayload {
+  id: string;
+  amount: number;
+  fromName: string;
+  ref: string;
+  createdAt?: string;
+}
+
+export async function apiGetHealth(): Promise<{
+  status: string;
+  backend?: string;
+  usersCount?: number;
+}> {
+  return requestJson('/health', { method: 'GET' });
+}
+
 export async function apiLoadState(
   token: string
-): Promise<{ ok: boolean; state: AppState | null; updatedAt: string }> {
+): Promise<{
+  ok: boolean;
+  state: AppState | null;
+  lastCreditAlert?: CreditAlertPayload | null;
+  updatedAt: string;
+}> {
   return requestJson('/state', {
     method: 'GET',
     headers: { Authorization: `Bearer ${token}` },
