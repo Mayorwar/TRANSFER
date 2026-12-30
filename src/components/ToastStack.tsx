@@ -8,37 +8,37 @@ export const ToastStack: React.FC = () => {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="pointer-events-none fixed bottom-[88px] left-1/2 z-50 flex w-full max-w-[398px] -translate-x-1/2 flex-col gap-2 px-4 sm:absolute sm:bottom-[86px]">
+    <div className="pointer-events-none fixed bottom-[86px] left-1/2 z-50 flex w-full max-w-[396px] -translate-x-1/2 flex-col gap-2 px-4 sm:absolute sm:bottom-[84px]">
       {toasts.slice(0, 1).map((t) => {
-        const iconMap = {
-          success: <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-[#34D399]" />,
-          info: <Info className="h-4.5 w-4.5 shrink-0 text-red-400" />,
-          warning: <AlertTriangle className="h-4.5 w-4.5 shrink-0 text-amber-400" />,
-          danger: <XCircle className="h-4.5 w-4.5 shrink-0 text-red-400" />,
+        const accentBar = {
+          success: 'bg-emerald-500',
+          info: 'bg-[#B91C1C]',
+          warning: 'bg-amber-500',
+          danger: 'bg-red-500',
         };
-
-        const ringMap = {
-          success: 'ring-emerald-400/30',
-          info: 'ring-red-500/35',
-          warning: 'ring-amber-400/35',
-          danger: 'ring-red-500/45',
+        const iconMap = {
+          success: <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />,
+          info: <Info className="h-4 w-4 shrink-0 text-red-400" />,
+          warning: <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />,
+          danger: <XCircle className="h-4 w-4 shrink-0 text-red-400" />,
         };
 
         return (
           <div
             key={t.id}
-            className={`animate-toast-in pointer-events-auto flex items-center gap-3 rounded-2xl bg-[#09090B]/96 px-4 py-3 text-white ring-1 backdrop-blur-xl shadow-[0_18px_36px_-8px_rgba(0,0,0,0.6)] ${ringMap[t.tone]}`}
+            className="animate-toast-in pointer-events-auto relative flex items-center gap-3 overflow-hidden rounded-2xl border border-white/10 bg-[#0B0B0E]/96 py-3 pr-3.5 pl-4 text-white backdrop-blur-xl shadow-[0_20px_40px_-10px_rgba(0,0,0,0.65)]"
           >
+            <span className={`absolute top-2.5 bottom-2.5 left-1.5 w-[3px] rounded-full ${accentBar[t.tone]}`} />
             {iconMap[t.tone]}
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[12.5px] font-bold text-white">{t.title}</p>
+              <p className="truncate text-[12.5px] font-bold tracking-tight text-white">{t.title}</p>
               {t.description && (
-                <p className="mt-0.5 truncate text-[11px] text-zinc-300/80">{t.description}</p>
+                <p className="mt-0.5 truncate text-[11px] text-zinc-400">{t.description}</p>
               )}
             </div>
             <button
               onClick={() => dismissToast(t.id)}
-              className="rounded-full p-1 text-white/50 transition hover:bg-white/10 hover:text-white"
+              className="rounded-lg p-1 text-zinc-500 transition hover:bg-white/10 hover:text-white"
               aria-label="Dismiss notification"
             >
               <X className="h-3.5 w-3.5" />

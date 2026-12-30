@@ -138,26 +138,29 @@ export const SendMoneyModal: React.FC<Props> = ({ open, onClose }) => {
   return (
     <ModalPortal>
       <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4">
-        <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-3xl bg-[#F6F5F6] shadow-2xl sm:rounded-3xl">
-          <div className="tf-modal-header flex items-center justify-between px-5 py-4 text-white">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9.5 w-9.5 items-center justify-center rounded-xl bg-white/15 text-red-400 ring-1 ring-white/20">
-                <Send className="h-4 w-4" />
+        <div className="animate-sheet-up max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-t-[28px] bg-[#F5F4F4] shadow-2xl sm:rounded-[28px]">
+          <div className="tf-modal-header px-5 pt-3 pb-4 text-white">
+            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20 sm:hidden" />
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="flex h-9.5 w-9.5 items-center justify-center rounded-xl border border-white/12 bg-white/[0.08] text-red-400">
+                  <Send className="h-4 w-4" />
+                </div>
+                <div>
+                  <h3 className="font-display text-[15px] font-bold tracking-tight">Send Money</h3>
+                  <p className="tabular-nums text-[11px] text-zinc-400">
+                    Available: {formatNaira(state.balance, true)}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-[15px] font-bold">Instant Money Dispense</h3>
-                <p className="tabular-nums text-[11px] text-red-100/80">
-                  Available: {formatNaira(state.balance, true)}
-                </p>
-              </div>
+              <button
+                onClick={onClose}
+                className="rounded-xl border border-white/10 bg-white/[0.08] p-1.5 text-zinc-300 transition hover:bg-white/15 hover:text-white"
+                aria-label="Close send modal"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
-            <button
-              onClick={onClose}
-              className="rounded-full bg-white/12 p-1.5 text-white/85 hover:bg-white/22"
-              aria-label="Close send modal"
-            >
-              <X className="h-4 w-4" />
-            </button>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-3.5 p-5">

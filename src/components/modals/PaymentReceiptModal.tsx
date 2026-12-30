@@ -108,29 +108,30 @@ export const PaymentReceiptModal: React.FC = () => {
   return (
     <ModalPortal>
       <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 backdrop-blur-xs sm:items-center sm:p-4">
-        <div className="animate-sheet-up flex max-h-[92vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-3xl bg-[#F6F5F6] shadow-2xl sm:rounded-3xl">
-          {/* Celebratory Sapphire Success Header */}
-          <div className="tf-modal-header relative px-5 pt-5 pb-6 text-center text-white">
+        <div className="animate-sheet-up flex max-h-[92vh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-[28px] bg-[#F5F4F4] shadow-2xl sm:rounded-[28px]">
+          {/* Executive Obsidian-Crimson Success Header */}
+          <div className="tf-modal-header relative px-5 pt-4 pb-6 text-center text-white">
+            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20 sm:hidden" />
             <button
               onClick={clearPaymentReceipt}
               aria-label="Close receipt modal"
-              className="absolute top-4 right-4 rounded-full bg-white/14 p-1.5 text-white/85 transition hover:bg-white/24"
+              className="absolute top-4 right-4 rounded-xl border border-white/10 bg-white/[0.08] p-1.5 text-zinc-300 transition hover:bg-white/15 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-400/20 ring-4 ring-emerald-400/15">
-              <CheckCircle2 className="h-8 w-8 text-[#34D399]" />
+            <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl border border-emerald-400/25 bg-emerald-500/15">
+              <CheckCircle2 className="h-7 w-7 text-emerald-400" />
             </div>
 
-            <p className="mt-3 text-[12px] font-bold tracking-wider text-red-400 uppercase">
+            <p className="mt-3 text-[10.5px] font-bold tracking-[0.14em] text-emerald-400 uppercase">
               {activeReceipt.status}
             </p>
-            <h3 className="tabular-nums font-display mt-1 text-[32px] font-extrabold leading-none tracking-tight text-white">
+            <h3 className="tabular-nums font-display mt-1 text-[34px] font-extrabold leading-none tracking-tight text-white">
               {formatNaira(activeReceipt.amount, true)}
             </h3>
-            <p className="mt-1.5 text-[12px] text-red-100/80">
-              Sent to <span className="font-semibold text-white">{activeReceipt.recipientName}</span>
+            <p className="mt-1.5 text-[12px] text-zinc-400">
+              To <span className="font-semibold text-white">{activeReceipt.recipientName}</span>
             </p>
           </div>
 

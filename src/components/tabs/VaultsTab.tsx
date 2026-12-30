@@ -98,19 +98,19 @@ export const VaultsTab: React.FC = () => {
         </div>
 
         <div className="tf-card overflow-hidden p-6 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100/80 text-[#059669] ring-4 ring-emerald-50">
-            <Users className="h-6.5 w-6.5" />
+          <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl border border-black/[0.07] bg-[#F7F6F6] text-[#991B1B]">
+            <Users className="h-6 w-6" />
           </div>
-          <h3 className="font-display mt-3.5 text-[16px] font-extrabold text-[#09090B]">
+          <h3 className="font-display mt-3.5 text-[15.5px] font-extrabold text-[#0B0B0E]">
             Start a Transparent Group Vault
           </h3>
-          <p className="mt-1.5 text-[12px] leading-relaxed text-[#52525B]">
+          <p className="mt-1.5 text-[12px] leading-relaxed text-[#5A5A66]">
             Run a Weekly or Monthly Ajo Circle or shared Target Pool — smart-locked withdrawals and real-time member
             tracking with zero invite links.
           </p>
           <button
             onClick={() => setCreateOpen(true)}
-            className="tf-btn-emerald mt-4.5 flex w-full items-center justify-center gap-1.5 rounded-2xl py-3.5 text-[13.5px] font-bold text-white"
+            className="tf-btn-primary mt-4.5 flex w-full items-center justify-center gap-1.5 rounded-xl py-3.5 text-[13px] font-bold tracking-wide text-white"
           >
             <Plus className="h-4 w-4" />
             Create Your First Vault

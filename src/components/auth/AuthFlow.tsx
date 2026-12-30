@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   ScanFace,
   TrendingUp,
-  Zap,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
@@ -80,65 +79,65 @@ export const AuthFlow: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-1 flex-col justify-between px-4.5 pt-5 pb-6">
-      <div className="space-y-4">
-        {/* Deep Red & Obsidian Black Brand Hero */}
-        <div className="tf-auth-hero relative overflow-hidden rounded-[28px] p-5.5 text-white">
-          <div className="pointer-events-none absolute -top-14 -right-12 h-44 w-44 rounded-full border border-red-500/22" />
-          <div className="pointer-events-none absolute -top-6 -right-4 h-28 w-28 rounded-full border border-red-400/18" />
+    <div className="flex flex-1 flex-col justify-between px-5 pt-6 pb-6">
+      <div className="space-y-4.5">
+        {/* Executive Obsidian & Deep Crimson Brand Card */}
+        <div className="tf-auth-hero relative overflow-hidden rounded-[24px] p-5.5 text-white">
+          <div className="pointer-events-none absolute -top-16 -right-14 h-44 w-44 rounded-full border border-white/[0.06]" />
+          <div className="pointer-events-none absolute right-6 bottom-0 h-px w-28 bg-gradient-to-r from-transparent via-red-500/50 to-transparent" />
 
           <div className="relative flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#DC2626] to-[#991B1B] text-white shadow-md shadow-red-900/45 ring-1 ring-red-400/30">
-                <ArrowUpRight className="h-5.5 w-5.5 stroke-[2.8]" />
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-b from-[#B91C1C] to-[#7F1D1D] text-white shadow-sm ring-1 ring-white/15">
+                <ArrowUpRight className="h-5 w-5 stroke-[2.5]" />
               </div>
               <div>
-                <h1 className="font-display text-[17px] font-extrabold leading-none tracking-[0.09em] text-white">
+                <h1 className="font-display text-[15px] font-extrabold leading-none tracking-[0.18em] text-white">
                   TRANSFER
                 </h1>
-                <p className="mt-0.5 text-[11px] font-medium text-zinc-300/75">
-                  Digital Banking &amp; Escrow
+                <p className="mt-1 text-[10.5px] font-medium tracking-wide text-zinc-400">
+                  Private Digital Banking
                 </p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-red-500/20 px-2.5 py-1 text-[10px] font-bold text-red-300 ring-1 ring-red-400/30">
-              <Zap className="h-3 w-3" />
-              Live NGN
+            <span className="rounded-lg border border-white/12 bg-white/[0.06] px-2.5 py-1 font-mono-code text-[10px] font-semibold tracking-wider text-zinc-200">
+              NGN • LIVE
             </span>
           </div>
 
-          <div className="relative mt-4">
-            <p className="font-display text-[20px] font-extrabold leading-snug tracking-tight text-white">
-              {isSignup ? 'Banking built for speed & power.' : 'Welcome back to your vault.'}
+          <div className="relative mt-5">
+            <p className="font-display text-[21px] font-bold leading-[1.2] tracking-tight text-white">
+              {isSignup ? 'Precision banking, built on trust.' : 'Sign in to your private vault.'}
             </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10.5px] font-semibold text-white/95 ring-1 ring-white/10">
-                <TrendingUp className="h-3 w-3 text-red-400" />
-                ₦3,000 Welcome Credit
+            <div className="mt-3.5 flex items-center gap-4 border-t border-white/[0.08] pt-3 text-[11px] font-medium text-zinc-300">
+              <span className="inline-flex items-center gap-1.5">
+                <TrendingUp className="h-3.5 w-3.5 text-red-400" />
+                ₦3,000 Opening Credit
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10.5px] font-semibold text-white/95 ring-1 ring-white/10">
-                <ScanFace className="h-3 w-3 text-red-400" />
-                Face-ID Protected
+              <span className="h-3 w-px bg-white/15" />
+              <span className="inline-flex items-center gap-1.5">
+                <ScanFace className="h-3.5 w-3.5 text-red-400" />
+                Face Biometrics
               </span>
             </div>
           </div>
         </div>
 
-        {/* Crisp Segmented Login / Sign Up Switcher */}
-        <div className="grid grid-cols-2 gap-1 rounded-2xl bg-zinc-200/80 p-1">
+        {/* Clean Architectural Segmented Control */}
+        <div className="grid grid-cols-2 gap-1 rounded-xl border border-black/[0.06] bg-white p-1 shadow-2xs">
           <button
             type="button"
             onClick={() => {
               setAuthStage('login');
               setError(null);
             }}
-            className={`rounded-xl py-2.5 text-[13px] font-bold transition ${
+            className={`rounded-lg py-2.5 text-[12.5px] font-bold transition ${
               !isSignup
-                ? 'bg-[#09090B] text-white shadow-xs'
-                : 'text-[#52525B] hover:text-[#09090B]'
+                ? 'bg-[#0B0B0E] text-white shadow-2xs'
+                : 'text-[#5A5A66] hover:text-[#0B0B0E]'
             }`}
           >
-            Log In
+            Sign In
           </button>
           <button
             type="button"
@@ -147,39 +146,41 @@ export const AuthFlow: React.FC = () => {
               setError(null);
               setJustSignedUp(false);
             }}
-            className={`rounded-xl py-2.5 text-[13px] font-bold transition ${
+            className={`rounded-lg py-2.5 text-[12.5px] font-bold transition ${
               isSignup
-                ? 'bg-[#09090B] text-white shadow-xs'
-                : 'text-[#52525B] hover:text-[#09090B]'
+                ? 'bg-[#0B0B0E] text-white shadow-2xs'
+                : 'text-[#5A5A66] hover:text-[#0B0B0E]'
             }`}
           >
-            Create Account
+            Open Account
           </button>
         </div>
 
         {!isSignup && justSignedUp && (
-          <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-[12px] text-emerald-950">
+          <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50/80 p-3.5 text-[12px] text-emerald-950">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
             <div>
-              <p className="font-bold">Account created with ₦3,000.00!</p>
+              <p className="font-bold">Account ready with ₦3,000.00</p>
               <p className="mt-0.5 text-[11.5px] text-emerald-800">
-                Sign in below to complete Face Verification and enter your dashboard.
+                Sign in below to complete Face Verification and access your wallet.
               </p>
             </div>
           </div>
         )}
 
         {error && (
-          <div className="rounded-2xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[12px] font-semibold text-[#991B1B]">
+          <div className="rounded-xl border border-red-200 bg-red-50/80 px-3.5 py-2.5 text-[12px] font-semibold text-[#991B1B]">
             {error}
           </div>
         )}
 
         {/* ==================== LOGIN FORM ==================== */}
         {!isSignup && (
-          <form onSubmit={handleLogin} className="tf-card space-y-3.5 p-5">
+          <form onSubmit={handleLogin} className="tf-card space-y-4 p-5">
             <div>
-              <label className="text-[11.5px] font-semibold text-[#09090B]">Email or Phone Number</label>
+              <label className="text-[11px] font-semibold tracking-wide text-[#5A5A66] uppercase">
+                Email or Phone
+              </label>
               <div className="relative mt-1.5">
                 <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400" />
                 <input
@@ -188,13 +189,15 @@ export const AuthFlow: React.FC = () => {
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   placeholder="you@example.com or 08031234567"
-                  className="tf-input w-full rounded-xl border border-zinc-200 bg-[#F6F5F6] py-2.5 pr-3 pl-10 text-[13px] text-[#09090B]"
+                  className="tf-input w-full rounded-xl border border-zinc-200 bg-[#F8F7F7] py-2.5 pr-3 pl-10 text-[13px] font-medium text-[#0B0B0E]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-[11.5px] font-semibold text-[#09090B]">Password</label>
+              <label className="text-[11px] font-semibold tracking-wide text-[#5A5A66] uppercase">
+                Password
+              </label>
               <div className="relative mt-1.5">
                 <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400" />
                 <input
@@ -203,12 +206,12 @@ export const AuthFlow: React.FC = () => {
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="tf-input w-full rounded-xl border border-zinc-200 bg-[#F6F5F6] py-2.5 pr-10 pl-10 text-[13px] text-[#09090B]"
+                  className="tf-input w-full rounded-xl border border-zinc-200 bg-[#F8F7F7] py-2.5 pr-10 pl-10 text-[13px] font-medium text-[#0B0B0E]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowLoginPw((v) => !v)}
-                  className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-400 hover:text-[#B91C1C]"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-400 hover:text-[#0B0B0E]"
                   aria-label="Toggle password visibility"
                 >
                   {showLoginPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -216,17 +219,17 @@ export const AuthFlow: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 rounded-xl bg-red-50/80 px-3 py-2 text-[11px] font-medium text-[#7F1D1D] ring-1 ring-red-200/70">
-              <ScanFace className="h-4 w-4 shrink-0 text-[#DC2626]" />
-              <span>Quick biometric face verification unlocks your wallet after sign in.</span>
+            <div className="flex items-center gap-2.5 rounded-xl border border-black/[0.06] bg-[#F8F7F7] px-3 py-2.5 text-[11px] font-medium text-[#5A5A66]">
+              <ScanFace className="h-4 w-4 shrink-0 text-[#991B1B]" />
+              <span>Biometric face verification completes automatically after login.</span>
             </div>
 
             <button
               type="submit"
               disabled={submitting || !identifier.trim() || !loginPassword}
-              className="tf-btn-primary w-full rounded-2xl py-3.5 text-[14px] font-bold text-white disabled:opacity-45"
+              className="tf-btn-primary w-full rounded-xl py-3.5 text-[13.5px] font-bold tracking-wide text-white disabled:opacity-45"
             >
-              {submitting ? 'Checking Credentials...' : 'Log In & Verify Face'}
+              {submitting ? 'Verifying Credentials...' : 'Continue to Face Verification'}
             </button>
 
             <div className="border-t border-zinc-100 pt-3 text-center">
@@ -236,9 +239,9 @@ export const AuthFlow: React.FC = () => {
                   setAuthStage('signup');
                   setError(null);
                 }}
-                className="text-[12px] font-medium text-[#52525B] hover:text-[#B91C1C]"
+                className="text-[12px] font-medium text-[#5A5A66] hover:text-[#0B0B0E]"
               >
-                New to TRANSFER? <span className="font-bold text-[#B91C1C]">Create an account →</span>
+                New to TRANSFER? <span className="font-bold text-[#991B1B]">Open an account</span>
               </button>
             </div>
           </form>
@@ -246,9 +249,11 @@ export const AuthFlow: React.FC = () => {
 
         {/* ==================== SIGN UP FORM ==================== */}
         {isSignup && (
-          <form onSubmit={handleSignup} className="tf-card space-y-3 p-5">
+          <form onSubmit={handleSignup} className="tf-card space-y-3.5 p-5">
             <div>
-              <label className="text-[11.5px] font-semibold text-[#09090B]">Full Name</label>
+              <label className="text-[11px] font-semibold tracking-wide text-[#5A5A66] uppercase">
+                Full Name
+              </label>
               <div className="relative mt-1">
                 <User className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400" />
                 <input
@@ -257,13 +262,15 @@ export const AuthFlow: React.FC = () => {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Tunde Adebayo"
-                  className="tf-input w-full rounded-xl border border-zinc-200 bg-[#F6F5F6] py-2.5 pr-3 pl-10 text-[13px] text-[#09090B]"
+                  className="tf-input w-full rounded-xl border border-zinc-200 bg-[#F8F7F7] py-2.5 pr-3 pl-10 text-[13px] font-medium text-[#0B0B0E]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-[11.5px] font-semibold text-[#09090B]">Email Address</label>
+              <label className="text-[11px] font-semibold tracking-wide text-[#5A5A66] uppercase">
+                Email Address
+              </label>
               <div className="relative mt-1">
                 <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400" />
                 <input
@@ -272,14 +279,16 @@ export const AuthFlow: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="tunde@example.com"
-                  className="tf-input w-full rounded-xl border border-zinc-200 bg-[#F6F5F6] py-2.5 pr-3 pl-10 text-[13px] text-[#09090B]"
+                  className="tf-input w-full rounded-xl border border-zinc-200 bg-[#F8F7F7] py-2.5 pr-3 pl-10 text-[13px] font-medium text-[#0B0B0E]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="text-[11.5px] font-semibold text-[#09090B]">Phone Number</label>
+                <label className="text-[11px] font-semibold tracking-wide text-[#5A5A66] uppercase">
+                  Phone
+                </label>
                 <div className="relative mt-1">
                   <Phone className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
                   <input
@@ -288,12 +297,14 @@ export const AuthFlow: React.FC = () => {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="08031234567"
-                    className="tf-input font-mono-code w-full rounded-xl border border-zinc-200 bg-[#F6F5F6] py-2.5 pr-2.5 pl-8.5 text-[12.5px] text-[#09090B]"
+                    className="tf-input font-mono-code w-full rounded-xl border border-zinc-200 bg-[#F8F7F7] py-2.5 pr-2.5 pl-8.5 text-[12.5px] font-medium text-[#0B0B0E]"
                   />
                 </div>
               </div>
               <div>
-                <label className="text-[11.5px] font-semibold text-[#09090B]">BVN / NIN (Optional)</label>
+                <label className="text-[11px] font-semibold tracking-wide text-[#5A5A66] uppercase">
+                  BVN (Optional)
+                </label>
                 <input
                   type="text"
                   inputMode="numeric"
@@ -301,22 +312,24 @@ export const AuthFlow: React.FC = () => {
                   value={bvn}
                   onChange={(e) => setBvn(e.target.value.replace(/\D/g, '').slice(0, 11))}
                   placeholder="11-digit BVN"
-                  className="tf-input font-mono-code mt-1 w-full rounded-xl border border-zinc-200 bg-[#F6F5F6] px-3 py-2.5 text-[12.5px] text-[#09090B]"
+                  className="tf-input font-mono-code mt-1 w-full rounded-xl border border-zinc-200 bg-[#F8F7F7] px-3 py-2.5 text-[12.5px] font-medium text-[#0B0B0E]"
                 />
               </div>
             </div>
 
             <div>
               <div className="flex items-center justify-between">
-                <label className="text-[11.5px] font-semibold text-[#09090B]">Create Password</label>
+                <label className="text-[11px] font-semibold tracking-wide text-[#5A5A66] uppercase">
+                  Password
+                </label>
                 {signupPassword.length > 0 && (
                   <span
                     className={`text-[10.5px] font-bold ${
                       signupPassword.length >= 8
                         ? 'text-[#059669]'
                         : signupPassword.length >= 6
-                        ? 'text-amber-600'
-                        : 'text-[#DC2626]'
+                        ? 'text-amber-700'
+                        : 'text-[#B91C1C]'
                     }`}
                   >
                     {signupPassword.length >= 8
@@ -336,12 +349,12 @@ export const AuthFlow: React.FC = () => {
                   value={signupPassword}
                   onChange={(e) => setSignupPassword(e.target.value)}
                   placeholder="Minimum 6 characters"
-                  className="tf-input w-full rounded-xl border border-zinc-200 bg-[#F6F5F6] py-2.5 pr-10 pl-10 text-[13px] text-[#09090B]"
+                  className="tf-input w-full rounded-xl border border-zinc-200 bg-[#F8F7F7] py-2.5 pr-10 pl-10 text-[13px] font-medium text-[#0B0B0E]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowSignupPw((v) => !v)}
-                  className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-400 hover:text-[#B91C1C]"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-400 hover:text-[#0B0B0E]"
                   aria-label="Toggle signup password visibility"
                 >
                   {showSignupPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -352,18 +365,18 @@ export const AuthFlow: React.FC = () => {
             <button
               type="submit"
               disabled={submitting || !fullName.trim() || !email.trim() || !phone.trim() || signupPassword.length < 6}
-              className="tf-btn-primary mt-1 w-full rounded-2xl py-3.5 text-[14px] font-bold text-white disabled:opacity-45"
+              className="tf-btn-primary mt-1 w-full rounded-xl py-3.5 text-[13.5px] font-bold tracking-wide text-white disabled:opacity-45"
             >
-              {submitting ? 'Creating Your Account...' : 'Create Free Account'}
+              {submitting ? 'Creating Account...' : 'Create Account'}
             </button>
           </form>
         )}
       </div>
 
-      {/* Footer Security Trust Note */}
-      <div className="mt-5 flex items-center justify-center gap-1.5 text-[11px] font-medium text-[#52525B]">
-        <ShieldCheck className="h-3.5 w-3.5 text-[#B91C1C]" />
-        <span>CBN-Licensed • NDIC Insured • Encrypted Sync</span>
+      {/* Understated Institutional Footer */}
+      <div className="mt-6 flex items-center justify-center gap-1.5 text-[10.5px] font-semibold tracking-wider text-[#5A5A66] uppercase">
+        <ShieldCheck className="h-3.5 w-3.5 text-[#991B1B]" />
+        <span>CBN Licensed • NDIC Insured • 256-Bit Encrypted</span>
       </div>
     </div>
   );

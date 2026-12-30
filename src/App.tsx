@@ -70,23 +70,23 @@ export default function App() {
   const initials = getInitials(currentUser?.fullName);
 
   return (
-    <div className="min-h-screen w-full bg-[#09090B] sm:flex sm:items-center sm:justify-center sm:bg-[radial-gradient(ellipse_at_top_right,_rgba(185,28,28,0.34)_0%,_#14090B_38%,_#070709_100%)] sm:p-5">
-      {/* Deep Red & Black Executive Mobile Banking Frame */}
-      <div className="relative flex min-h-screen w-full max-w-[430px] flex-col bg-[#F6F5F6] sm:h-[860px] sm:max-h-[93vh] sm:min-h-0 sm:overflow-hidden sm:rounded-[42px] sm:border sm:border-red-500/20 sm:ring-1 sm:ring-white/10 sm:shadow-[0_36px_96px_-20px_rgba(0,0,0,0.85)]">
+    <div className="min-h-screen w-full bg-[#08080A] sm:flex sm:items-center sm:justify-center sm:bg-[radial-gradient(ellipse_at_top_right,_rgba(153,27,27,0.3)_0%,_#11090B_36%,_#060608_100%)] sm:p-5">
+      {/* Executive Mobile Banking Shell */}
+      <div className="relative flex min-h-screen w-full max-w-[430px] flex-col bg-[#F5F4F4] sm:h-[860px] sm:max-h-[93vh] sm:min-h-0 sm:overflow-hidden sm:rounded-[38px] sm:border sm:border-white/12 sm:ring-1 sm:ring-black/60 sm:shadow-[0_40px_100px_-24px_rgba(0,0,0,0.92)]">
         <ToastStack />
 
         {/* Checking Session Splash */}
         {authStage === 'checking' && (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3.5 p-8 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#09090B] to-[#7F1D1D] text-white shadow-lg shadow-red-950/35 ring-1 ring-red-500/30">
-              <Loader2 className="h-6 w-6 animate-spin text-red-400" />
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+            <div className="flex h-13 w-13 items-center justify-center rounded-2xl bg-[#0B0B0E] text-white shadow-lg ring-1 ring-red-900/40">
+              <Loader2 className="h-5.5 w-5.5 animate-spin text-[#B91C1C]" />
             </div>
             <div>
-              <p className="font-display text-[15px] font-extrabold tracking-[0.1em] text-[#09090B]">
+              <p className="font-display text-[14px] font-extrabold tracking-[0.18em] text-[#0B0B0E]">
                 TRANSFER
               </p>
-              <p className="mt-0.5 text-[12px] font-medium text-[#52525B]">
-                Connecting securely to your account...
+              <p className="mt-1 text-[12px] font-medium text-[#5A5A66]">
+                Establishing encrypted session...
               </p>
             </div>
           </div>
@@ -106,30 +106,33 @@ export default function App() {
           </main>
         )}
 
-        {/* Authenticated Realtime Banking App */}
+        {/* Authenticated Executive Banking App */}
         {authStage === 'authenticated' && (
           <>
-            <header className="z-30 flex shrink-0 items-center justify-between border-b border-black/[0.06] bg-white/90 px-4.5 py-3.5 backdrop-blur-xl">
+            <header className="z-30 flex shrink-0 items-center justify-between border-b border-black/[0.06] bg-white/92 px-5 py-3.5 backdrop-blur-xl">
               <button
                 onClick={() => setActiveTab('home')}
-                className="flex items-center gap-2.5 text-left transition active:scale-[0.98]"
+                className="flex items-center gap-3 text-left transition active:scale-[0.98]"
               >
-                <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#09090B] via-[#1C0A0D] to-[#991B1B] font-display text-[13px] font-extrabold text-white shadow-md shadow-red-950/25 ring-1 ring-red-500/30">
+                <div className="relative flex h-9.5 w-9.5 items-center justify-center rounded-xl bg-gradient-to-br from-[#0B0B0E] via-[#1B0B0D] to-[#7F1D1D] font-display text-[12px] font-extrabold tracking-wide text-white shadow-sm ring-1 ring-black/15">
                   {initials}
                   <span
                     title={isRealtimeConnected ? 'Realtime DB Sync Connected' : 'Syncing...'}
-                    className={`absolute -right-0.5 -bottom-0.5 h-3 w-3 rounded-full border-2 border-white ${
+                    className={`absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-[1.5px] border-white ${
                       isRealtimeConnected ? 'bg-emerald-500' : 'bg-zinc-400'
                     }`}
                   />
                 </div>
                 <div>
-                  <p className="text-[11px] font-medium text-[#52525B]">{getGreeting()},</p>
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-display text-[15px] font-extrabold leading-tight text-[#09090B]">
+                  <p className="text-[10.5px] font-medium tracking-wide text-[#5A5A66]">
+                    {getGreeting()}
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <span className="font-display text-[15px] font-extrabold leading-tight text-[#0B0B0E]">
                       {firstName}
                     </span>
-                    <span className="rounded-full bg-[#09090B] px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-red-400">
+                    <span className="h-3 w-px bg-zinc-200" />
+                    <span className="font-display text-[9.5px] font-extrabold tracking-[0.14em] text-[#991B1B]">
                       {state.brand}
                     </span>
                   </div>
@@ -139,17 +142,17 @@ export default function App() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setScamOpen(true)}
-                  className="flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1.5 text-[11.5px] font-bold text-[#991B1B] ring-1 ring-red-600/20 transition hover:bg-red-100/80 active:scale-95"
+                  className="flex items-center gap-1.5 rounded-xl border border-black/[0.08] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-[#0B0B0E] shadow-2xs transition hover:border-[#991B1B]/40 hover:bg-red-50/40 active:scale-95"
                   title="Real-Time Scam Radar"
                 >
-                  <Radar className="h-3.5 w-3.5 text-[#DC2626]" />
+                  <Radar className="h-3.5 w-3.5 text-[#991B1B]" />
                   Verify
                 </button>
                 <button
                   onClick={() => logoutUser()}
                   title="Sign out"
                   aria-label="Sign out"
-                  className="flex h-8.5 w-8.5 items-center justify-center rounded-full bg-zinc-100 text-[#09090B] ring-1 ring-black/8 transition hover:bg-red-50 hover:text-[#B91C1C] hover:ring-red-200 active:scale-95"
+                  className="flex h-8.5 w-8.5 items-center justify-center rounded-xl border border-black/[0.08] bg-white text-[#5A5A66] shadow-2xs transition hover:border-red-200 hover:bg-red-50 hover:text-[#991B1B] active:scale-95"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                 </button>
@@ -158,7 +161,7 @@ export default function App() {
 
             <main
               ref={mainRef}
-              className="no-scrollbar flex-1 overflow-y-auto px-4 pt-4 pb-28 sm:pb-24"
+              className="no-scrollbar flex-1 overflow-y-auto px-4.5 pt-4.5 pb-28 sm:pb-24"
             >
               <div key={activeTab} className="animate-tab-in">
                 {activeTab === 'home' && (
@@ -176,12 +179,12 @@ export default function App() {
               </div>
             </main>
 
-            {/* Obsidian Black Floating Pill Bottom Dock with Deep Red Active Pill */}
+            {/* Architectural Matte Obsidian Floating Dock */}
             <nav
               aria-label="Primary navigation"
-              className="pointer-events-none fixed right-0 bottom-0 left-0 z-40 mx-auto w-full max-w-[430px] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:absolute sm:bottom-0 sm:pb-3"
+              className="pointer-events-none fixed right-0 bottom-0 left-0 z-40 mx-auto w-full max-w-[430px] px-3.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:absolute sm:bottom-0 sm:pb-3.5"
             >
-              <div className="tf-floating-dock pointer-events-auto grid grid-cols-5 gap-1 rounded-[26px] p-1.5">
+              <div className="tf-floating-dock pointer-events-auto grid grid-cols-5 gap-1 rounded-[22px] p-1.5">
                 {NAV_TABS.map((tab) => {
                   const Icon = tab.icon;
                   const isActive = activeTab === tab.id;
@@ -190,24 +193,24 @@ export default function App() {
                     <button
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id)}
-                      className={`group relative flex flex-col items-center justify-center gap-1 rounded-[20px] py-2 transition-all active:scale-95 ${
+                      className={`group relative flex flex-col items-center justify-center gap-1 rounded-[16px] py-2 transition-all active:scale-95 ${
                         isActive
-                          ? 'bg-gradient-to-br from-[#DC2626] to-[#991B1B] text-white shadow-md shadow-red-600/35'
-                          : 'text-zinc-400 hover:bg-white/8 hover:text-white'
+                          ? 'bg-gradient-to-b from-[#991B1B] to-[#7F1D1D] text-white shadow-sm ring-1 ring-white/12'
+                          : 'text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-100'
                       }`}
                     >
                       <div className="relative flex items-center justify-center">
                         <Icon
-                          className={`h-[18px] w-[18px] transition-transform ${
-                            isActive ? 'scale-105 stroke-[2.3]' : 'stroke-[1.9] group-hover:scale-105'
+                          className={`h-[17px] w-[17px] transition-transform ${
+                            isActive ? 'stroke-[2.25]' : 'stroke-[1.85] group-hover:scale-105'
                           }`}
                         />
                         {showBadge && (
                           <span
                             className={`absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-extrabold ring-2 ${
                               isActive
-                                ? 'bg-white text-[#991B1B] ring-[#DC2626]'
-                                : 'bg-[#DC2626] text-white ring-[#09090B]'
+                                ? 'bg-white text-[#7F1D1D] ring-[#991B1B]'
+                                : 'bg-[#B91C1C] text-white ring-[#0B0B0E]'
                             }`}
                           >
                             {activeEscrowCount}
@@ -215,8 +218,8 @@ export default function App() {
                         )}
                       </div>
                       <span
-                        className={`text-[10px] leading-none ${
-                          isActive ? 'font-bold text-white' : 'font-semibold'
+                        className={`text-[10px] leading-none tracking-tight ${
+                          isActive ? 'font-bold text-white' : 'font-medium'
                         }`}
                       >
                         {tab.label}

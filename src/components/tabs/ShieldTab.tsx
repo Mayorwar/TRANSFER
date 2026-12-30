@@ -241,22 +241,22 @@ export const ShieldTab: React.FC = () => {
       {role === 'buyer' && (
         <div className="space-y-3.5">
           {displayedOrders.length === 0 ? (
-            <div className="tf-card p-7 text-center">
-              <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl bg-sky-50 text-sky-600 ring-4 ring-sky-50/70">
+            <div className="tf-card p-6 text-center">
+              <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl border border-black/[0.07] bg-[#F7F6F6] text-[#991B1B]">
                 <ShoppingBag className="h-6 w-6" />
               </div>
-              <h3 className="font-display mt-3 text-[15px] font-extrabold text-[#09090B]">
+              <h3 className="font-display mt-3.5 text-[15.5px] font-extrabold text-[#0B0B0E]">
                 No Buyer Shield Deals Yet
               </h3>
-              <p className="mt-1 text-[12px] leading-relaxed text-[#52525B]">
+              <p className="mt-1.5 text-[12px] leading-relaxed text-[#5A5A66]">
                 Funds stay safely locked in TRANSFER Escrow until delivery is verified — backed by a 7-day inspection
                 window and 15-day dispute protection.
               </p>
               <button
                 onClick={() => setLookupOpen(true)}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#09090B] px-4 py-2.5 text-[12px] font-bold text-white transition hover:bg-zinc-800 active:scale-95"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#0B0B0E] px-4.5 py-2.5 text-[12px] font-bold text-white transition hover:bg-zinc-800 active:scale-95"
               >
-                <Search className="h-3.5 w-3.5 text-[#34D399]" />
+                <Search className="h-3.5 w-3.5 text-red-400" />
                 Verify a Vendor First
               </button>
             </div>
