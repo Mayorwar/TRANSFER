@@ -398,28 +398,42 @@ export default async function handler(req, res) {
       const fullName = String(body.fullName || '').trim();
       const email = String(body.email || '').trim().toLowerCase();
       const phone = String(body.phone || '').replace(/[\s-]+/g, '');
+      const phoneDigits = phone.replace(/\D/g, '');
       const bvn = String(body.bvn || '').replace(/\D/g, '').slice(0, 11);
       const password = String(body.password || '');
 
       if (!fullName || !email || !phone || password.length < 6) {
         return sendJson(res, 400, {
           error:
-            'Please fill in full name, email, phone number, and a password (min 6 characters).',
+            'Please fill in full name, email, telephone number, and a password (min 6 characters).',
         });
       }
 
-      const [emailRes, phoneRes] = await Promise.all([
+      if (phoneDigits.length < 10) {
+        return sendJson(res, 400, {
+          error: 'Please enter a valid telephone number (at least 10 digits).',
+        });
+      }
+
+      // Use the last 10 digits of the telephone number as the user's TRANSFER account number
+      const accountNumber = phoneDigits.slice(-10);
+
+      const [emailRes, phoneRes, acctRes] = await Promise.all([
         sbRequest(`transfer_users?select=id&email=eq.${encodeURIComponent(email)}&limit=1`),
         sbRequest(`transfer_users?select=id&phone=eq.${encodeURIComponent(phone)}&limit=1`),
+        sbRequest(
+          `transfer_users?select=id&account_number=eq.${encodeURIComponent(accountNumber)}&limit=1`
+        ),
       ]);
 
       if (
         (Array.isArray(emailRes.data) && emailRes.data.length > 0) ||
-        (Array.isArray(phoneRes.data) && phoneRes.data.length > 0)
+        (Array.isArray(phoneRes.data) && phoneRes.data.length > 0) ||
+        (Array.isArray(acctRes.data) && acctRes.data.length > 0)
       ) {
         return sendJson(res, 409, {
           error:
-            'An account with this email or phone number already exists. Please log in.',
+            'An account with this email or telephone number already exists. Please log in.',
         });
       }
 
@@ -432,7 +446,7 @@ export default async function handler(req, res) {
           bvn.length === 11
             ? bvn
             : `222${String(Math.floor(10000000 + Math.random() * 89999999))}`,
-        account_number: generateNuban(),
+        account_number: accountNumber,
         password_hash: hashPassword(password),
         face_verified_at: null,
         created_at: new Date().toISOString(),
@@ -459,7 +473,7 @@ export default async function handler(req, res) {
 
       return sendJson(res, 201, {
         ok: true,
-        message: 'Account created and saved in Supabase. Please log in to continue.',
+        message: `Account created! Your account number is ${accountNumber}. Please log in to continue.`,
         user: mappedUser,
       });
     }
@@ -471,19 +485,28 @@ export default async function handler(req, res) {
       const password = String(body.password || '');
 
       if (!identifier || !password) {
-        return sendJson(res, 400, { error: 'Enter your email/phone and password.' });
+        return sendJson(res, 400, { error: 'Enter your email/telephone and password.' });
       }
 
       const cleanPhone = identifier.replace(/[\s-]+/g, '');
-      const [emailRes, phoneRes] = await Promise.all([
+      const idDigits = identifier.replace(/\D/g, '');
+      const maybeAcct = idDigits.length >= 10 ? idDigits.slice(-10) : '';
+
+      const queries = [
         sbRequest(`transfer_users?select=*&email=eq.${encodeURIComponent(identifier)}&limit=1`),
         sbRequest(`transfer_users?select=*&phone=eq.${encodeURIComponent(cleanPhone)}&limit=1`),
-      ]);
+      ];
+      if (maybeAcct) {
+        queries.push(
+          sbRequest(
+            `transfer_users?select=*&account_number=eq.${encodeURIComponent(maybeAcct)}&limit=1`
+          )
+        );
+      }
 
+      const results = await Promise.all(queries);
       const userRow =
-        (Array.isArray(emailRes.data) && emailRes.data[0]) ||
-        (Array.isArray(phoneRes.data) && phoneRes.data[0]) ||
-        null;
+        results.map((r) => (Array.isArray(r.data) ? r.data[0] : null)).find(Boolean) || null;
 
       if (!userRow || !verifyPassword(password, userRow.password_hash)) {
         return sendJson(res, 401, {

@@ -210,23 +210,35 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       const fullName = String(body.fullName || '').trim();
       const email = String(body.email || '').trim().toLowerCase();
-      const phone = String(body.phone || '').replace(/\s+/g, '');
+      const phone = String(body.phone || '').replace(/[\s-]+/g, '');
+      const phoneDigits = phone.replace(/\D/g, '');
       const bvn = String(body.bvn || '').replace(/\D/g, '').slice(0, 11);
       const password = String(body.password || '');
 
       if (!fullName || !email || !phone || password.length < 6) {
         return sendJson(res, 400, {
-          error: 'Please fill in full name, email, phone number, and a password (min 6 characters).',
+          error: 'Please fill in full name, email, telephone number, and a password (min 6 characters).',
         });
       }
 
+      if (phoneDigits.length < 10) {
+        return sendJson(res, 400, {
+          error: 'Please enter a valid telephone number (at least 10 digits).',
+        });
+      }
+
+      const accountNumber = phoneDigits.slice(-10);
+
       const db = loadDb();
       const duplicate = db.users.find(
-        (u) => u.email.toLowerCase() === email || u.phone === phone
+        (u) =>
+          u.email.toLowerCase() === email ||
+          u.phone === phone ||
+          u.accountNumber === accountNumber
       );
       if (duplicate) {
         return sendJson(res, 409, {
-          error: 'An account with this email or phone number already exists. Please log in.',
+          error: 'An account with this email or telephone number already exists. Please log in.',
         });
       }
 
@@ -236,7 +248,7 @@ const server = http.createServer(async (req, res) => {
         email,
         phone,
         bvn: bvn.length === 11 ? bvn : `222${String(Math.floor(10000000 + Math.random() * 89999999))}`,
-        accountNumber: generateNuban(),
+        accountNumber,
         passwordHash: hashPassword(password),
         faceVerifiedAt: null,
         createdAt: new Date().toISOString(),
@@ -248,7 +260,7 @@ const server = http.createServer(async (req, res) => {
 
       return sendJson(res, 201, {
         ok: true,
-        message: 'Account created and saved in database. Please log in to continue.',
+        message: `Account created! Your account number is ${accountNumber}. Please log in to continue.`,
         user: sanitizeUser(newUser),
       });
     }
@@ -260,13 +272,18 @@ const server = http.createServer(async (req, res) => {
       const password = String(body.password || '');
 
       if (!identifier || !password) {
-        return sendJson(res, 400, { error: 'Enter your email/phone and password.' });
+        return sendJson(res, 400, { error: 'Enter your email/telephone and password.' });
       }
 
       const db = loadDb();
-      const cleanPhone = identifier.replace(/\s+/g, '');
+      const cleanPhone = identifier.replace(/[\s-]+/g, '');
+      const idDigits = identifier.replace(/\D/g, '');
+      const maybeAcct = idDigits.length >= 10 ? idDigits.slice(-10) : '';
       const user = db.users.find(
-        (u) => u.email.toLowerCase() === identifier || u.phone === cleanPhone
+        (u) =>
+          u.email.toLowerCase() === identifier ||
+          u.phone === cleanPhone ||
+          (maybeAcct && u.accountNumber === maybeAcct)
       );
 
       if (!user || !verifyPassword(password, user.passwordHash)) {
